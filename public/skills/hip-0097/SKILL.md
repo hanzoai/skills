@@ -380,7 +380,7 @@ currently points at, and it MAY be rotated without the identity changing.
     {
       "id": "did:hanzo:dev#iam",
       "type": "OIDCProvider",
-      "serviceEndpoint": "https://hanzo.id"
+      "serviceEndpoint": "https://hanzo.ai"
     }
   ]
 }

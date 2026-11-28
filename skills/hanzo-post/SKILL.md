@@ -12,7 +12,7 @@ description: Run, extend, and automate Hanzo Post (post.hanzo.ai, hanzoai/post) 
 - **Repositories**: `github.com/hanzoai/post` & `github.com/hanzoai/postiz` (`~/work/hanzo/postiz`)
 - **Kubernetes Deployment**: `deployment/postiz` + `deployment/postiz-temporal` in namespace `hanzo` (`~/work/hanzo/universe/charts/app/values/hanzo/postiz.yaml`)
 - **Secrets**: Sealed in Hanzo KMS (`hanzo` org `/postiz`, `env: prod` -> `Secret/postiz-secrets`)
-- **Authentication**: Hanzo IAM OIDC (`https://hanzo.id`, client `hanzo-postiz`, `DISABLE_REGISTRATION=true`, policy `admin/hanzo-postiz`)
+- **Authentication**: Hanzo IAM OIDC (`https://hanzo.ai`, client `hanzo-postiz`, `DISABLE_REGISTRATION=true`, policy `admin/hanzo-postiz`)
 - **AI Copilot & Autopost**: Wired to `https://api.hanzo.ai/v1` via `HANZO_API_KEY` (`CopilotController`, `LoadToolsService`, `OpenaiService`, `AgentGraphService`, `AutopostService`)
 - **Media Storage**: Hanzo S3 (`https://s3.hanzo.ai`, bucket `postiz`, `CLOUDFLARE_KEY_PREFIX=media`, served at `https://post.hanzo.ai/uploads/<file>`)
 

@@ -9,7 +9,7 @@ Hanzo Registry is a **private Docker container registry** running Docker Distrib
 
 ### Why Hanzo Registry?
 
-- **IAM-integrated auth**: Token-based auth via `hanzo.id/v1/iam/registry/token`
+- **IAM-integrated auth**: Token-based auth via `hanzo.ai/v1/iam/registry/token`
 - **S3-backed storage**: object storage on hanzoai/s3, no PVC
 - **CORS-enabled**: Supports browser-based registry operations
 - **Delete support**: Image deletion enabled for cleanup workflows
@@ -37,7 +37,7 @@ Repo: `hanzoai/registry` (Apache 2.0).
 ## Hard requirements
 
 1. **Kubernetes cluster** (hanzo-k8s) with the `hanzo` namespace
-2. **Hanzo IAM** at hanzo.id for token-based authentication
+2. **Hanzo IAM** at hanzo.ai for token-based authentication
 3. **Signing certificate** (`signing.crt` / `signing.key`) as K8s secret `registry-signing-key`
 4. **S3 bucket** on hanzoai/s3 with credentials in the `s3-credentials` secret
 
@@ -48,7 +48,7 @@ Repo: `hanzoai/registry` (Apache 2.0).
 | Endpoint | `oci.hanzo.ai` |
 | Repository path | `oci.hanzo.ai/<org>/<app>` |
 | Internal port | 5000 (ClusterIP) |
-| Auth realm | `https://hanzo.id/v1/iam/registry/token` |
+| Auth realm | `https://hanzo.ai/v1/iam/registry/token` |
 | Auth service | `oci.hanzo.ai` |
 | Token issuer | `hanzo-iam` |
 | Storage | S3 (hanzoai/s3) |
@@ -117,7 +117,7 @@ make restart
 ### Auth Flow
 
 1. Docker client attempts to push/pull from `oci.hanzo.ai`
-2. Registry returns 401 with token realm URL (`hanzo.id/v1/iam/registry/token`)
+2. Registry returns 401 with token realm URL (`hanzo.ai/v1/iam/registry/token`)
 3. Client requests token from IAM, providing credentials
 4. IAM validates credentials and returns a signed JWT (issuer: `hanzo-iam`)
 5. Client retries with JWT in Authorization header
@@ -138,7 +138,7 @@ http:
     Access-Control-Allow-Methods: ['HEAD', 'GET', 'OPTIONS', 'DELETE']
 auth:
   token:
-    realm: https://hanzo.id/v1/iam/registry/token
+    realm: https://hanzo.ai/v1/iam/registry/token
     service: oci.hanzo.ai
     issuer: hanzo-iam
     rootcertbundle: /etc/registry-signing/signing.crt

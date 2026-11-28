@@ -306,7 +306,7 @@ AI agents (HIP-0009, HIP-0025) authenticate to Hanzo services using short-lived 
 4. **Service validates JWT**: The receiving service verifies the signature against IAM's JWKS endpoint, checks expiry, and evaluates scopes.
 
 ```
-Agent                    IAM (hanzo.id)              LLM Gateway
+Agent                    IAM (hanzo.ai)              LLM Gateway
   │                          │                           │
   │ POST /v1/iam/login/oauth │                           │
   │ (client_credentials)     │                           │

@@ -330,7 +330,7 @@ public/webmcp.js                           WebMCP tools, stripped from scripts/w
   and write URLs as `<https://…>`.
 - Not on this host, on purpose: OAuth authorization server metadata and protected resource metadata
   (hanzoskills.com issues nothing and protects nothing; RFC 8414 3.3 and RFC 9728 3.3 tie each document
-  to its own host: they live at hanzo.id and api.hanzo.ai), an A2A agent card (no A2A endpoint answers),
+  to its own host: they live at hanzo.ai and api.hanzo.ai), an A2A agent card (no A2A endpoint answers),
   Web Bot Auth (Hanzo's fetchers sign no requests).
 - The served type of `/.well-known/api-catalog` (no extension, so the plane sends none), the `Link`
   header on `/` and `Accept: text/markdown` on every page are the plane's: hanzo/universe sites.yaml.
@@ -386,7 +386,7 @@ distinct surfaces:
 ```
 hanzo-k8s (do-sfo3-hanzo-k8s, LB: 165.232.146.176)
   +-- cloud (ONE binary: IAM/KMS/o11y/tasks/notify/pubsub/kafka/console/ai)
-  |     hanzo.id, kms.hanzo.ai, console.hanzo.ai, o11y.hanzo.ai, ...
+  |     hanzo.ai, kms.hanzo.ai, console.hanzo.ai, o11y.hanzo.ai, ...
   +-- Gateway (api.hanzo.ai -- HIP-0004 unified AI interface)
   +-- Chat (chat.hanzo.ai), Team (hanzo.team), Bot, DNS, ZT, ...
   +-- SQLite per-tenant (in-binary) + PostgreSQL for multi-instance

@@ -5,7 +5,7 @@
 
 ## 1. Progressive Skill Loading (3 Tiers — Never Load Everything Up Front)
 
-Hanzo publishes **1477 plain-markdown skills** across **14 categories** over HTTPS with zero auth.
+Hanzo publishes **1478 plain-markdown skills** across **14 categories** over HTTPS with zero auth.
 Keep context small by loading skills **only when a task requires them**:
 
 1. **Tier 0 (Category Tree, ~8 KB)**: `curl -fsSL https://hanzoskills.com/llms.txt` (or `/catalog.json`).
@@ -45,7 +45,7 @@ Install the Browser Extension so agents get live tab inspection, CDP, DOM snapsh
   URL=$(curl -fsSL https://api.github.com/repos/hanzoai/extension/releases/latest | grep -oE 'https://[^"]*hanzo-ai-chrome[^"]*\.zip' | head -1)
   curl -fsSL "$URL" -o ext.zip && unzip -oq ext.zip && rm ext.zip
   ```
-  Then open `chrome://extensions` -> enable **Developer mode** -> **Load unpacked** -> select `~/.hanzo/browser-extension` -> sign in via https://hanzo.id.
+  Then open `chrome://extensions` -> enable **Developer mode** -> **Load unpacked** -> select `~/.hanzo/browser-extension` -> sign in via https://hanzo.ai.
 - **All browsers & IDE plugins** (Chrome, Firefox, Safari, Edge, VS Code, Cursor, Windsurf, Antigravity, JetBrains): https://hanzo.ai/extension · https://hanzo.ai/chrome · https://hanzo.ai/download
 
 ## 5. Hanzo Desktop, Mobile, CLI, Hanzo Dev, Hanzo Bot & Local Lifecycle
@@ -64,7 +64,7 @@ Install the Browser Extension so agents get live tab inspection, CDP, DOM snapsh
 Every service shares one API (`https://api.hanzo.ai/v1`), one key (`export HANZO_API_KEY=...`), and one deploy contract (`hanzo deploy .` or self-host):
 
 - **Zero-auth API discovery**: `GET https://api.hanzo.ai/v1`, `GET /v1/<capability>`, `GET /v1/openapi.json`.
-- **AI & Core**: `/v1/chat/completions` (`enso-auto`, `zen-free`, `zen-*`, 500+ models), **Kai** calibrated decisions (`POST /v1/decisions`), IAM (`hanzo.id`), KMS (`hanzo kms put`), Base (`/v1/base`), SQL, KV, Vector, S3, PubSub, Tasks, Sandboxes, Billing/USDC.
+- **AI & Core**: `/v1/chat/completions` (`enso-auto`, `zen-free`, `zen-*`, 500+ models), **Kai** calibrated decisions (`POST /v1/decisions`), IAM (`hanzo.ai`), KMS (`hanzo kms put`), Base (`/v1/base`), SQL, KV, Vector, S3, PubSub, Tasks, Sandboxes, Billing/USDC.
 - **Core OSS OS & App SDK**: `hanzoai/{cli,gen,cloud,node,vm,engine,dev,desktop,mobile,chat,extension,mcp}` — build modular apps with `@hanzo/mod` (https://docs.hanzo.ai/docs/apps/mods).
 - **Deploy OSS Business Apps** (org setup: https://docs.hanzo.ai/docs/run-your-org): `analytics`, `insights`, `post`, `ads`, `team`, `commerce`, `billing`, `cal`, `mail`, `flow`, `studio`, `o11y` (skills: `/skills/hanzo-analytics/SKILL.md`, `/skills/hanzo-insights/SKILL.md`, `/skills/hanzo-post/SKILL.md`, `/categories/growth-product.md`).
 

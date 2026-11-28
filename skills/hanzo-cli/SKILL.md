@@ -119,7 +119,7 @@ hanzo bot stop
 ## Environment Variables
 
 ```bash
-HANZO_IAM_URL=https://hanzo.id            # IAM endpoint
+HANZO_IAM_URL=https://hanzo.ai            # IAM endpoint
 HANZO_IAM_ORG=hanzo                        # Default organization
 HANZO_IAM_APP=app-hanzo                    # Default application
 HANZO_IAM_CLIENT_ID=...                    # OAuth client ID

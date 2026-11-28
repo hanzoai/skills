@@ -41,7 +41,7 @@ Based on the repository description and the broader Hanzo infrastructure archite
 - Rolling, blue-green, and canary deployment strategies
 
 ### Multi-Tenant Cluster Management
-- Organization-scoped cluster isolation via Hanzo IAM (`hanzo.id`)
+- Organization-scoped cluster isolation via Hanzo IAM (`hanzo.ai`)
 - RBAC policy templates mapped to IAM roles
 - Namespace provisioning per tenant with resource quotas
 - Network policy enforcement between tenants

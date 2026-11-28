@@ -52,7 +52,7 @@ HANZO_IAM_CERTIFICATE=path/to/cert.pem      # TLS cert (optional)
 
 | Org   | Endpoint                | Domain   |
 | ----- | ----------------------- | -------- |
-| HANZO | https://iam.hanzo.ai    | hanzo.id |
+| HANZO | https://iam.hanzo.ai    | hanzo.ai |
 | ZOO   | https://iam.zoo.dev     | zoo.id   |
 | LUX   | https://iam.lux.network | lux.id   |
 | PARS  | https://iam.pars.dev    | pars.id  |

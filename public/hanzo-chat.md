@@ -17,15 +17,15 @@ AI chat interface with multi-model support, MCP integration, agents, and RAG.
 
 ## Key Files
 - `api/server/` — Express backend (port 3080)
-- `api/strategies/openidStrategy.js` — OIDC SSO via hanzo.id (Host header injection for internal IAM rewrite)
+- `api/strategies/openidStrategy.js` — OIDC SSO via hanzo.ai (Host header injection for internal IAM rewrite)
 - `client/` — React frontend (Vite)
 - `packages/api/` — API client (@librechat/api)
 - `packages/mcp/` — MCP server integration
 - `librechat.yaml` / ConfigMap `chat-config` — runtime config
 
 ## Auth
-- SSO via hanzo.id OIDC (`OPENID_ISSUER=https://hanzo.id`, `OPENID_CLIENT_ID=hanzo-chat`)
-- `/oauth/openid` redirects to hanzo.id (302)
+- SSO via hanzo.ai OIDC (`OPENID_ISSUER=https://hanzo.ai`, `OPENID_CLIENT_ID=hanzo-chat`)
+- `/oauth/openid` redirects to hanzo.ai (302)
 - `ALLOW_EMAIL_LOGIN=false`, `ALLOW_REGISTRATION=false`
 - Social login: Google, GitHub, Wallet
 

@@ -72,7 +72,7 @@ environment = "production"
 
 [api]
 base_url = "https://api.hanzo.ai"
-iam_url = "https://hanzo.id"
+iam_url = "https://hanzo.ai"
 
 [sdk]
 # Polyglot SDK runtime paths (auto-detected)

@@ -18,7 +18,7 @@ Hanzo Platform is a **Kubernetes-native PaaS** (Platform as a Service) for deplo
 ## Hard requirements
 
 1. **Kubernetes cluster** with `hanzo-paas-sa` service account
-2. **IAM** configured at hanzo.id for authentication (provider `hanzo`, NOT `github`)
+2. **IAM** configured at hanzo.ai for authentication (provider `hanzo`, NOT `github`)
 3. **KMS** at kms.hanzo.ai for secrets (KMSSecret CRDs, never plaintext)
 4. **GHCR access** for container images
 5. **No nginx, no caddy** -- Hanzo Ingress (Traefik) handles routing
@@ -30,7 +30,7 @@ Hanzo Platform is a **Kubernetes-native PaaS** (Platform as a Service) for deplo
 |------|-------|
 | UI | `https://platform.hanzo.ai` |
 | API | `https://platform.hanzo.ai/v1` |
-| Auth | IAM via hanzo.id (OAuth2, provider=`hanzo`) |
+| Auth | IAM via hanzo.ai (OAuth2, provider=`hanzo`) |
 | Images | `ghcr.io/hanzoai/paas-{api,studio,monitor,sync,webhook}:latest` |
 | K8s SA | `hanzo-paas-sa` |
 | KMS Project | `hanzo-paas` (slug must be >= 5 chars) |
@@ -70,7 +70,7 @@ Hanzo Platform is a **Kubernetes-native PaaS** (Platform as a Service) for deplo
 Platform uses `provider=hanzo` via Better Auth generic OAuth.
 
 1. User clicks "Sign in with Hanzo" on platform.hanzo.ai
-2. Redirected to hanzo.id for authentication
+2. Redirected to hanzo.ai for authentication
 3. Token returned to platform via callback
 4. Token validated against IAM userinfo endpoint
 
@@ -80,15 +80,15 @@ Platform uses `provider=hanzo` via Better Auth generic OAuth.
 
 ```bash
 # IAM server endpoint
-IAM_ENDPOINT=https://hanzo.id
+IAM_ENDPOINT=https://hanzo.ai
 
 # IAM client credentials (per-app, sourced from KMS)
 IAM_CLIENT_ID=app-hanzo
 IAM_CLIENT_SECRET=secret
 
 # Optional: OIDC issuer, userinfo URL, signing cert
-IAM_ISSUER=https://hanzo.id
-IAM_USERINFO_URL=https://hanzo.id/v1/iam/oauth/userinfo
+IAM_ISSUER=https://hanzo.ai
+IAM_USERINFO_URL=https://hanzo.ai/v1/iam/oauth/userinfo
 IAM_ORG=hanzo
 IAM_APP=app-hanzo
 ```
@@ -156,7 +156,7 @@ services:
  ports:
  - "4000:4000"
  environment:
- IAM_ENDPOINT: https://hanzo.id
+ IAM_ENDPOINT: https://hanzo.ai
  KMS_ENDPOINT: https://kms.hanzo.ai
  DATABASE_URL: postgresql://user:pass@postgres:5432/paas
  REDIS_URL: redis://redis:6379

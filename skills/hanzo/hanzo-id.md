@@ -49,14 +49,14 @@ selects the tenant by the origin it is reached on.
 
 | Brand | `serverUrl` |
 |-------|-------------|
-| hanzo | `https://hanzo.id` |
+| hanzo | `https://hanzo.ai` |
 | lux | `https://lux.id` |
 | zoo | `https://zoolabs.id` (NOT `zoo.id`) |
 | pars | `https://pars.id` |
 | bootnode | `https://id.bootno.de` |
 
 `iam.hanzo.ai` is the **internal backend/admin host** — it is NOT the issuer
-and NOT a public `serverUrl`. The Hanzo-brand issuer is **`hanzo.id`**.
+and NOT a public `serverUrl`. The Hanzo-brand issuer is **`hanzo.ai`**.
 Discovery is host-relative, so keep `originFrontend` EMPTY in the server's
 `app.prod.conf` (see hanzo-iam.md).
 
@@ -87,7 +87,7 @@ Discovery is host-relative, so keep `originFrontend` EMPTY in the server's
 | Item | Value |
 |------|-------|
 | SDK package | `@hanzo/iam` (npm, 0.13.7) |
-| Login/issuer (hanzo) | `https://hanzo.id` |
+| Login/issuer (hanzo) | `https://hanzo.ai` |
 | Internal API/admin host | `https://iam.hanzo.ai` (not the issuer) |
 | Flow | Authorization code + PKCE `S256` (only) |
 | Scopes | `openid profile email` |
@@ -104,7 +104,7 @@ Discovery is host-relative, so keep `originFrontend` EMPTY in the server's
 import { configureIam } from "@hanzo/iam/browser"
 
 configureIam({
-  serverUrl: "https://hanzo.id",       // brand host (see table)
+  serverUrl: "https://hanzo.ai",       // brand host (see table)
   clientId: "hanzo-cloud",             // <org>-<app>
   redirectUri: "https://app.hanzo.ai/auth/callback", // exact registered URI
   scope: "openid profile email",
@@ -174,7 +174,7 @@ import { IamProvider } from "@hanzo/iam/nextauth"
 export const { handlers, auth } = NextAuth({
   providers: [
     IamProvider({
-      serverUrl: "https://hanzo.id",
+      serverUrl: "https://hanzo.ai",
       clientId: process.env.IAM_CLIENT_ID!,      // hanzo-<app>
       clientSecret: process.env.IAM_CLIENT_SECRET!, // from KMS
     }),
@@ -192,7 +192,7 @@ export const auth = betterAuth({
   // iamProvider wires the EXPLICIT /v1/iam/oauth/* endpoints.
   // NEVER genericOAuth({ discoveryUrl }) — a wrong path returns IAM's 200
   // HTML SPA catch-all (silent breakage, not a 404).
-  plugins: [iamProvider({ serverUrl: "https://hanzo.id", clientId, clientSecret })],
+  plugins: [iamProvider({ serverUrl: "https://hanzo.ai", clientId, clientSecret })],
 })
 ```
 
@@ -201,7 +201,7 @@ export const auth = betterAuth({
 ```typescript
 import { validateToken, getServerSession } from "@hanzo/iam/server"
 
-const claims = await validateToken(bearer, { serverUrl: "https://hanzo.id" })
+const claims = await validateToken(bearer, { serverUrl: "https://hanzo.ai" })
 const orgId = claims.owner   // "hanzo" | "lux" | "zoo" | "pars"
 ```
 
@@ -229,7 +229,7 @@ path sets them.
 | `genericOAuth({ discoveryUrl })` | `@hanzo/iam/betterauth` `iamProvider` (explicit endpoints) |
 | Legacy `/oauth/*`, `/login/oauth/*`, `/api/login/*`, `/api/get-app-login`, `/api/get-account` | `/v1/iam/oauth/*` + SDK `getUser()` |
 | Implicit flow | PKCE `S256` auth code |
-| `iam.hanzo.ai` as issuer/serverUrl | brand host (`hanzo.id`, …) |
+| `iam.hanzo.ai` as issuer/serverUrl | brand host (`hanzo.ai`, …) |
 | Hardcoding `organization` in the login payload | `client_id = <org>-<app>` (org is derived) |
 
 ## Troubleshooting

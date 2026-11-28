@@ -59,7 +59,7 @@ spec:
 
 ### Generated K8s resources
 
-Deployment, Service, optional Ingress (in practice Ingress is managed separately because IAM serves multi-tenant hostnames — `hanzo.id`, `lux.id`, `zoo.id`, `pars.id`, `id.hanzo.ai`, `id.lux.network`, `id.pars.network`, `id.ad.nexus`).
+Deployment, Service, optional Ingress (in practice Ingress is managed separately because IAM serves multi-tenant hostnames — `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id`, `id.hanzo.ai`, `id.lux.network`, `id.pars.network`, `id.ad.nexus`).
 
 ### Operator reconciler
 

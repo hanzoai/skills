@@ -38,7 +38,7 @@ Hanzo Database covers PostgreSQL (with pgvector), Redis, MongoDB, and Hanzo S3 c
 | Service | Database | Host |
 |---------|----------|------|
 | `postgres.hanzo.svc` | — | Shared PostgreSQL instance |
-| ↳ | `iam` | Hanzo IAM (hanzo.id) |
+| ↳ | `iam` | Hanzo IAM (hanzo.ai) |
 | ↳ | `cloud` | Cloud dashboard |
 | ↳ | `console` | Observability |
 | ↳ | `hanzo_cloud` | Cloud API |

@@ -36,7 +36,7 @@ Hanzo operates 40+ domains across four organizations (hanzo.ai, lux.network, zoo
 
 3. **No geo-routing**: All DNS queries resolve to the same IP regardless of location. A user in Frankfurt adds 80ms of latency hitting a New York endpoint.
 
-4. **No DNSSEC**: A compromised resolver can redirect `hanzo.id` to a phishing page. For an identity provider handling OAuth tokens, this is a compliance requirement, not a theoretical risk.
+4. **No DNSSEC**: A compromised resolver can redirect `hanzo.ai` to a phishing page. For an identity provider handling OAuth tokens, this is a compliance requirement, not a theoretical risk.
 
 5. **Manual certificate provisioning**: Wildcard TLS certificates require DNS-01 ACME challenges, which require programmatic DNS record creation. Without a DNS API, certificate renewal breaks at 3 AM.
 
@@ -188,7 +188,7 @@ Each organization manages its own zones. Zone ownership is enforced by the manag
 |------|-------------|---------|
 | `hanzo.ai` | hanzo | Core platform services |
 | `hanzo.app` | hanzo | Application frontend |
-| `hanzo.id` | hanzo | Identity and access management |
+| `hanzo.ai` | hanzo | Identity and access management |
 | `hanzo.network` | hanzo | Edge and CDN |
 | `lux.network` | lux | Blockchain services |
 | `lux.id` | lux | Lux identity |

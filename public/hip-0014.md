@@ -70,7 +70,7 @@ Dokploy's architecture is the simplest correct design: applications are Docker c
 
 Upstream Dokploy covers the common case well. Our fork adds capabilities specific to the Hanzo ecosystem that upstream cannot or will not support:
 
-1. **Hanzo IAM integration (HIP-26)**: Upstream Dokploy supports GitHub and GitLab OAuth for login. We need login via hanzo.id (our IAM provider) using the OAuth 2.0 Authorization Code Grant with PKCE. This requires a custom OAuth provider implementation in Better Auth, the authentication library Dokploy uses.
+1. **Hanzo IAM integration (HIP-26)**: Upstream Dokploy supports GitHub and GitLab OAuth for login. We need login via hanzo.ai (our IAM provider) using the OAuth 2.0 Authorization Code Grant with PKCE. This requires a custom OAuth provider implementation in Better Auth, the authentication library Dokploy uses.
 
 2. **KMS secret injection (HIP-27)**: Upstream Dokploy stores environment variables in its own SQL database. We need environment variables to be sourced from Hanzo KMS at deploy time, so that secrets are never stored in the Platform database and rotation in KMS propagates to all deployments automatically.
 
@@ -427,7 +427,7 @@ hanzo domains my-app remove ex.com   # Remove a domain
           │         │
  ┌────────┴──┐  ┌───┴────────┐    ┌─────────────┐
  │ SQL │  │   KV               │    │  Hanzo IAM  │
- │   :5432    │  │   :6379     │    │  hanzo.id   │
+ │   :5432    │  │   :6379     │    │  hanzo.ai   │
  │  platform  │  │  (queues)   │    │  (OAuth)    │
  └────────────┘  └────────────┘    └─────────────┘
                                    ┌─────────────┐

@@ -21,7 +21,7 @@ Visual workflow builder for AI applications. Fork of Langflow.
 - `uv.lock` — locked dependencies
 
 ## Key Config
-- `FLOW_SSO_ENABLED=true`, `FLOW_SSO_PROVIDER=oidc`, `FLOW_OIDC_ISSUER_URL=https://hanzo.id`
+- `FLOW_SSO_ENABLED=true`, `FLOW_SSO_PROVIDER=oidc`, `FLOW_OIDC_ISSUER_URL=https://hanzo.ai`
 - `LANGFLOW_CONFIG_DIR=/app/data` (writable dir for settings/SQLite)
 - `LANGFLOW_BACKEND_ONLY=true` (API-only mode, no embedded frontend)
 

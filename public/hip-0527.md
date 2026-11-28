@@ -471,7 +471,7 @@ Tags: **[IAM]** changes IAM, **[edge]** changes the identity boundary,
 | id `pages/Signup.tsx:12-19` | `/signup` ignores `invite` | reads it, or links go to `/join` **[bug]** |
 | team `hooks/useTiers.ts:48-57`, `:103-104` (same in ai app) | "superAdmin" = any member of eight paid orgs | `Sudo`; tier from subscriptions **[bug]** |
 | team `lib/auth/session.ts:172-212`, `:233-240` (ai app `:365-464`) | a second `orgs` decoder, `X-Org-Id` scope, `pick()` | token `org`; `POST /v1/iam/switch` |
-| team `lib/hanzo/team.ts:66-78`; `Contacts.tsx:586-587`; `Orgs.tsx:423-424` | browser-made invite code; `/signup?invite=` links hanzo.id drops | IAM-minted code; `/join` **[bug]** |
+| team `lib/hanzo/team.ts:66-78`; `Contacts.tsx:586-587`; `Orgs.tsx:423-424` | browser-made invite code; `/signup?invite=` links hanzo.ai drops | IAM-minted code; `/join` **[bug]** |
 | team `Orgs.tsx:369-373` (ai app `:352-356`); `Account.tsx:307` | `POST /v1/account/orgs`, a third way to create an org; a link to `/orgs/new`, which does not exist | `POST /v1/iam/organizations` |
 | team `Shell.tsx:2021-2022`, `:2206`; `lib/plans.ts:95-97` (ai app `plans.ts:102-104`, `Orgs.tsx:42-45`, `:386`) | acting org = display name, fallback `hanzo`; checkout names no org | token `org` |
 | ai app `components/account/AccountLayout.tsx:140`; `OrgSwitcher.tsx:163-165`, `:319-320` | a switch the AI client never hears; a `hanzo` fallback | one switch through IAM **[bug]** |

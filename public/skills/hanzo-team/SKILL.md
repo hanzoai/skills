@@ -18,7 +18,7 @@ Hanzo Team is the **collaboration platform** at `hanzo.team`. Upstream fork of h
 
 ## Hard requirements
 
-1. **IAM-only login**: `HIDE_LOCAL_LOGIN=true`, `DISABLE_SIGNUP=true` -- all auth through hanzo.id
+1. **IAM-only login**: `HIDE_LOCAL_LOGIN=true`, `DISABLE_SIGNUP=true` -- all auth through hanzo.ai
 2. **Rebrand is complete**: All `@hcengineering` references are `@hanzo`, all `hardcoreeng` are `hanzoai`
 3. **Front serves gzipped HTML**: When replacing `index.html`, MUST also replace `index.html.gz`
 4. **Network policy**: Must allow ingress to `front`, `playground`, `account` pods
@@ -82,9 +82,9 @@ DISABLE_SIGNUP=true
 
 ## IAM integration
 
-All authentication goes through hanzo.id. No local login forms, no signup flows.
+All authentication goes through hanzo.ai. No local login forms, no signup flows.
 
-The account service validates OIDC tokens from hanzo.id and maps them to team workspace memberships. Users must exist in IAM before they can access the team platform.
+The account service validates OIDC tokens from hanzo.ai and maps them to team workspace memberships. Users must exist in IAM before they can access the team platform.
 
 ## Deployment
 

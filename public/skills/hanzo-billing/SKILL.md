@@ -18,7 +18,7 @@ Hanzo Billing is a **multi-org billing portal** for managing subscriptions, paym
 
 ## Hard requirements
 
-1. **IAM configured** at hanzo.id (OIDC/PKCE auth)
+1. **IAM configured** at hanzo.ai (OIDC/PKCE auth)
 2. **Commerce API** at `api.hanzo.ai` for backend billing operations
 3. **Static export** -- no Node.js runtime in production (served via Traefik static plugin)
 4. **No nginx, no caddy** -- static serving handled by the container's built-in HTTP server
@@ -44,7 +44,7 @@ Auto-detects org from hostname with per-org IAM, branding, and theme:
 
 | Hostname | Org | IAM |
 |----------|-----|-----|
-| `billing.hanzo.ai` | hanzo | hanzo.id |
+| `billing.hanzo.ai` | hanzo | hanzo.ai |
 | `billing.lux.network` | lux | lux.id |
 | `billing.zoo.ngo` | zoo | zoo.id |
 | `billing.pars.id` | pars | pars.id |
@@ -70,7 +70,7 @@ Self-contained PKCE auth module -- no external auth package:
 ```typescript
 // Use the @hanzo/iam SDK (never hand-rolled). It performs, canonically:
 // 1. Generate code_verifier and code_challenge (PKCE S256)
-// 2. Redirect to hanzo.id/v1/iam/oauth/authorize with PKCE params
+// 2. Redirect to hanzo.ai/v1/iam/oauth/authorize with PKCE params
 // 3. Exchange code for token at /v1/iam/oauth/token
 // 4. Store token in httpOnly cookie
 ```

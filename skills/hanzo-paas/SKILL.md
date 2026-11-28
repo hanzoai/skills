@@ -32,7 +32,7 @@ Deploy and manage applications on Hanzo PaaS (platform.hanzo.ai). Supports Dokpl
 hanzo login
 
 # Or set environment variables
-export HANZO_IAM_URL=https://hanzo.id
+export HANZO_IAM_URL=https://hanzo.ai
 export HANZO_IAM_CLIENT_ID=your-client-id
 export HANZO_IAM_CLIENT_SECRET=your-client-secret
 ```
@@ -154,7 +154,7 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 ## Environment Variables
 
 ```bash
-HANZO_IAM_URL=https://hanzo.id           # IAM endpoint
+HANZO_IAM_URL=https://hanzo.ai           # IAM endpoint
 HANZO_IAM_CLIENT_ID=...                   # OAuth client ID
 HANZO_IAM_CLIENT_SECRET=...               # OAuth client secret
 HANZO_PLATFORM_URL=https://platform.hanzo.ai  # PaaS endpoint

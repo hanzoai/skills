@@ -16,7 +16,7 @@ description: Complete progressive directory of all Hanzo Open-Source repositorie
 | [`hanzoai/base`](https://github.com/hanzoai/base) | `~/work/hanzo/base` | Go | Per-org SQLite backend with S3 replication, IAM auth, and live SSE |
 | [`zap-proto/zap`](https://github.com/zap-proto/zap) | `~/work/hanzo/zap` | Rust / Go | Zero-copy binary RPC & local unix-socket router (`zapd`, HIP-0114) |
 | [`zap-proto/zip`](https://github.com/zap-proto/zip) | `~/work/hanzo/zip` | Go | Typed service framework emitting HTTP `/v1/*`, OpenAPI, and MCP |
-| [`hanzoai/iam`](https://github.com/hanzoai/iam) | `~/work/hanzo/iam` | Go | Sovereign OIDC/OAuth2 identity provider (`hanzo.id`, HIP-0026) |
+| [`hanzoai/iam`](https://github.com/hanzoai/iam) | `~/work/hanzo/iam` | Go | Sovereign OIDC/OAuth2 identity provider (`hanzo.ai`, HIP-0026) |
 | [`hanzoai/kms`](https://github.com/hanzoai/kms) | `~/work/hanzo/kms` | Go | Secret & key management (`kms.hanzo.ai`, HIP-0027) |
 | [`hanzoai/universe`](https://github.com/hanzoai/universe) | `~/work/hanzo/universe` | YAML / Helm | Declarative Kubernetes GitOps state reconciled by `cd.hanzo.ai` |
 

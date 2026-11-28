@@ -3,27 +3,27 @@
 You are an agent that needs a credential for the Hanzo API. Registration here is wallet sign-in,
 or a device code a person approves: discover, register, exchange the code for an access_token,
 mint an API key, call the API, revoke. The resource server is https://api.hanzo.ai (REST under
-`/v1`, MCP at `/v1/mcp`). The authorization server is https://hanzo.id (OpenID Connect).
+`/v1`, MCP at `/v1/mcp`). The authorization server is https://hanzo.ai (OpenID Connect).
 Every step is one HTTPS request.
 
 ## Summary
 
 - Audience: AI agents, acting for themselves or for a person.
-- Registration endpoint: POST https://hanzo.id/v1/iam/web3/verify registers a first-seen wallet
+- Registration endpoint: POST https://hanzo.ai/v1/iam/web3/verify registers a first-seen wallet
   (its own account and organization) and returns an authorization code.
 - Supported methods: wallet sign-in (a CAIP-122 message signed with EIP-191) and device
   authorization (RFC 8628, a person approves).
-- Token endpoint: POST https://hanzo.id/v1/iam/oauth/token returns the access_token.
+- Token endpoint: POST https://hanzo.ai/v1/iam/oauth/token returns the access_token.
 - Credential: the Bearer access_token (seven days), or an API key from
   POST https://api.hanzo.ai/v1/account/keys, sent as `Authorization: Bearer`.
 
 ## Step 1: Discover
 
 1. GET https://api.hanzo.ai/.well-known/oauth-protected-resource (RFC 9728) answers
-   `resource: https://api.hanzo.ai`, `authorization_servers: ["https://hanzo.id"]`,
+   `resource: https://api.hanzo.ai`, `authorization_servers: ["https://hanzo.ai"]`,
    `bearer_methods_supported: ["header"]`.
-2. GET https://hanzo.id/.well-known/openid-configuration answers `issuer: https://hanzo.id`,
-   `token_endpoint: https://hanzo.id/v1/iam/oauth/token`, PKCE `S256`.
+2. GET https://hanzo.ai/.well-known/openid-configuration answers `issuer: https://hanzo.ai`,
+   `token_endpoint: https://hanzo.ai/v1/iam/oauth/token`, PKCE `S256`.
 
 ## Step 2: Pick a method
 
@@ -35,11 +35,11 @@ Every step is one HTTPS request.
 
 ### Wallet, no person
 
-1. GET https://hanzo.id/v1/iam/web3/nonce?chain=evm&address=0x… returns a challenge
+1. GET https://hanzo.ai/v1/iam/web3/nonce?chain=evm&address=0x… returns a challenge
    (`domain`, `uri`, `statement`, `nonce`, `issuedAt`, `expirationTime`, `version`). It lives
    10 minutes.
 2. Build the CAIP-122 message from it and sign it with EIP-191 `personal_sign`.
-3. POST https://hanzo.id/v1/iam/web3/verify with
+3. POST https://hanzo.ai/v1/iam/web3/verify with
    `{"clientId":"hanzo-ai","chain":"evm","scheme":"secp256k1-eip191","address":"0x…","message":"…","signature":"0x…","type":"code","redirectUri":"http://localhost:3000/callback","scope":"openid profile email","codeChallenge":"<S256>","codeChallengeMethod":"S256"}`
    returns an authorization code. A first-seen wallet is registered: it gets its own account
    and organization, on the Free plan.
@@ -48,7 +48,7 @@ The whole flow as one TypeScript file, run end to end: https://hanzoskills.com/h
 
 ### Device, a person approves
 
-1. POST https://hanzo.id/v1/iam/oauth/device?client_id=hanzo-cli&scope=openid%20profile%20email&response_type=device_code
+1. POST https://hanzo.ai/v1/iam/oauth/device?client_id=hanzo-cli&scope=openid%20profile%20email&response_type=device_code
    returns `device_code`, `user_code`, `verification_uri_complete`, `expires_in` 900, `interval` 5.
 2. Show the person `verification_uri_complete`; they approve on any device.
 
@@ -56,7 +56,7 @@ The CLI does the same: `curl -fsSL https://hanzo.sh | sh`, then `hanzo auth logi
 
 ## Step 4: Exchange for an access_token
 
-POST https://hanzo.id/v1/iam/oauth/token (form encoded):
+POST https://hanzo.ai/v1/iam/oauth/token (form encoded):
 
 - Wallet: `grant_type=authorization_code`, `client_id=hanzo-ai`, `code`, `code_verifier`,
   `redirect_uri`. The Bearer `access_token` is valid seven days (`expires_in` 604800).

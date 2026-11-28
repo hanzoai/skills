@@ -443,7 +443,7 @@ Unified authentication supporting multiple LLM providers with provider-specific 
 class AuthProvider(Enum):
     ANTHROPIC = "anthropic"   # PKCE authorization code
     OPENAI = "openai"         # Device code flow
-    HANZO = "hanzo"           # PKCE authorization code via hanzo.id
+    HANZO = "hanzo"           # PKCE authorization code via hanzo.ai
 
 @dataclass
 class ProviderCredential:

@@ -15,7 +15,7 @@ Hanzo Relay (crate name: `hanzo-relay`, internally `hanzo-tunnel`) is a **Rust l
 - **Service exposure**: Expose local HTTP/WS/TCP ports through the tunnel (like ngrok)
 - **Auto-reconnect**: Exponential backoff with configurable limits
 - **LAN discovery**: Optional mDNS for local network peer discovery (feature-gated)
-- **Auth**: JWT from hanzo.id or API keys (`sk-hanzo-...`)
+- **Auth**: JWT from hanzo.ai or API keys (`sk-hanzo-...`)
 
 ### Tech Stack
 
@@ -146,7 +146,7 @@ pub enum AppKind {
 
 ```rust
 pub enum AuthToken {
- Jwt { token: String }, // JWT from hanzo.id
+ Jwt { token: String }, // JWT from hanzo.ai
  ApiKey { key: String }, // sk-hanzo-... API key
 }
 

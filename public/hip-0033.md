@@ -58,7 +58,7 @@ published.
 
 ### Why IAM authorizes the pull, and there is no registry password
 
-Per-repository authorization happens at `hanzo.id/v1/iam/registry/token`
+Per-repository authorization happens at `hanzo.ai/v1/iam/registry/token`
 (HIP-0111): a client presents an IAM identity and receives a token scoped to the
 repository it asked for. There is no registry account, no shared push password
 and no per-repo credential to rotate — the same rule as everywhere else in the
@@ -257,7 +257,7 @@ What this HIP states about the push:
 1. **One destination.** The build pushes to `oci.hanzo.ai/<org>/<app>`. There is
    no second push, no mirror, and no `continue-on-error` publication lane.
 2. **The credential is an IAM token, obtained per repository.** The build
-   authenticates to `hanzo.id/v1/iam/registry/token` with its machine identity
+   authenticates to `hanzo.ai/v1/iam/registry/token` with its machine identity
    and receives a token scoped to the repository it named. No registry password
    exists to store, leak or rotate.
 3. **The push crosses the public ingress**, exactly as an outside client's would.

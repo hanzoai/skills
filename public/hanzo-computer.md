@@ -15,7 +15,7 @@ Hanzo Computer (`hanzoai/computer`) is an **ecommerce web application for purcha
 - Supabase schema exists for future production use (orders, customers, products, analytics)
 - Vercel serverless API functions in `api/` for email, invoices, and rate limiting
 - Payments redirect to Hanzo Billing (billing.hanzo.ai) -- no PCI data handled in-app
-- Auth via Hanzo IAM (hanzo.id) with client ID `app-computer`
+- Auth via Hanzo IAM (hanzo.ai) with client ID `app-computer`
 
 ### What it is NOT
 
@@ -43,7 +43,7 @@ Hanzo Computer (`hanzoai/computer`) is an **ecommerce web application for purcha
 | Styling | Tailwind CSS v4 |
 | Routing | React Router v7 |
 | Payments | Hanzo Billing (billing.hanzo.ai) |
-| Auth | Hanzo IAM (hanzo.id), client `app-computer` |
+| Auth | Hanzo IAM (hanzo.ai), client `app-computer` |
 | Dev | `npm run dev` (port 5173) |
 | Build | `npm run build` |
 | Test | `npm run test` (Playwright) |
@@ -142,7 +142,7 @@ npm run dev
 
 ```bash
 # Hanzo IAM
-VITE_IAM_URL=https://hanzo.id
+VITE_IAM_URL=https://hanzo.ai
 VITE_IAM_CLIENT_ID=app-computer
 
 # Commerce API
@@ -179,7 +179,7 @@ ADMIN_API_KEY=your-admin-key
 
 - `hanzo/hanzo-billing.md` -- Payment processing backend
 - `hanzo/hanzo-commerce.md` -- Commerce API
-- `hanzo/hanzo-iam.md` -- Authentication (hanzo.id)
+- `hanzo/hanzo-iam.md` -- Authentication (hanzo.ai)
 - `hanzo/hanzo-ui.md` -- Shared UI components
 
 ---

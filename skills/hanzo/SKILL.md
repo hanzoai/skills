@@ -12,18 +12,18 @@ The AI operating system for business. Building business software since 2014. Tec
 
 ## 3-step agent quickstart
 
-1. **Create a free account**: Headless EVM/Solana wallet sign-in at `https://hanzo.id`, email-code sign-up, `hanzo auth login`, or team sign-up at https://hanzo.ai.
+1. **Create a free account**: Headless EVM/Solana wallet sign-in at `https://hanzo.ai`, email-code sign-up, `hanzo auth login`, or team sign-up at https://hanzo.ai.
 2. **Mint a free API key**: `POST https://api.hanzo.ai/v1/account/keys` (`{"name":"agent","type":"secret"}`) or `hanzo account keys create --name agent --type secret`.
 3. **Test APIs & models (Enso, Kai, Zen)**: Call `POST https://api.hanzo.ai/v1/chat/completions` (`model: "enso-auto"` or `"zen-free"` / `zen-*`), call Kai at `POST https://api.hanzo.ai/v1/decisions`, or add `hanzo-mcp`. Full docs at https://docs.hanzo.ai/docs/agents.
 
 ## Start: no human required
 
-Identity is `https://hanzo.id`; the API is `https://api.hanzo.ai/v1`. One request a step, with its answer. In full: https://docs.hanzo.ai/docs/agents/headless
+Identity is `https://hanzo.ai`; the API is `https://api.hanzo.ai/v1`. One request a step, with its answer. In full: https://docs.hanzo.ai/docs/agents/headless
 
-1. Challenge: `GET https://hanzo.id/v1/iam/web3/nonce?chain=evm&address=0x…` -> `{"status":"ok","data":{"domain":"hanzo.id","uri":"https://hanzo.id/login","statement":"…","nonce":"<32 hex>","issuedAt":"…","expirationTime":"…","version":"1"}}`. It lives 10 minutes.
+1. Challenge: `GET https://hanzo.ai/v1/iam/web3/nonce?chain=evm&address=0x…` -> `{"status":"ok","data":{"domain":"hanzo.ai","uri":"https://hanzo.ai/login","statement":"…","nonce":"<32 hex>","issuedAt":"…","expirationTime":"…","version":"1"}}`. It lives 10 minutes.
 2. Sign: build the CAIP-122 message from `data` (as the file below does) and sign it with EIP-191 `personal_sign`. A Solana wallet asks with `chain=solana`, writes `Solana account` in the first line, signs the same bytes with Ed25519, and sends `"chain":"solana","scheme":"ed25519"` with the signature as base64 or `0x` hex (base58 answers `bad-signature`).
-3. Verify: `POST https://hanzo.id/v1/iam/web3/verify` `{"clientId":"hanzo-ai","chain":"evm","scheme":"secp256k1-eip191","address":"0x…","message":"…","signature":"0x…","type":"code","redirectUri":"http://localhost:3000/callback","scope":"openid profile email","codeChallenge":"<S256>","codeChallengeMethod":"S256"}` -> `{"status":"ok","data":"<authorization code>"}`. A first-seen wallet gets its own account and organization. 429 `wallet_signup_capped`: one address creates only so many new accounts a day (`data.retryAfter`); sign in again with the same wallet rather than a fresh one.
-4. Token: `POST https://hanzo.id/v1/iam/oauth/token` (form: `grant_type=authorization_code`, `client_id=hanzo-ai`, `code`, `code_verifier`, `redirect_uri`) -> `{"access_token":"…","id_token":"…","refresh_token":"…","token_type":"Bearer","expires_in":604800}`. Seven days.
+3. Verify: `POST https://hanzo.ai/v1/iam/web3/verify` `{"clientId":"hanzo-ai","chain":"evm","scheme":"secp256k1-eip191","address":"0x…","message":"…","signature":"0x…","type":"code","redirectUri":"http://localhost:3000/callback","scope":"openid profile email","codeChallenge":"<S256>","codeChallengeMethod":"S256"}` -> `{"status":"ok","data":"<authorization code>"}`. A first-seen wallet gets its own account and organization. 429 `wallet_signup_capped`: one address creates only so many new accounts a day (`data.retryAfter`); sign in again with the same wallet rather than a fresh one.
+4. Token: `POST https://hanzo.ai/v1/iam/oauth/token` (form: `grant_type=authorization_code`, `client_id=hanzo-ai`, `code`, `code_verifier`, `redirect_uri`) -> `{"access_token":"…","id_token":"…","refresh_token":"…","token_type":"Bearer","expires_in":604800}`. Seven days.
 5. Key, free: `POST https://api.hanzo.ai/v1/account/keys` `{"name":"agent","type":"secret"}` -> `{"id":"…","name":"agent","type":"secret","key":"sk-live-…","status":"active"}`. `key` is shown once.
 6. Limits, read free: `GET /v1/billing/plans` (no key), `GET /v1/billing/tier` (`balance.effectiveAvailable` is the one figure to compare to zero), `GET /v1/allowance` (`limit`, `used`, `resets`, `window`, `spent`).
 7. A 429 with `"code":"free_plan_cap"` means the free allowance is used: `{"error":{"type":"rate_limit_error","code":"free_plan_cap","resets_at":"…","topup_url":"…","actions":[…]}}`, plus `Retry-After`. Wait for `resets_at`, or top up.
@@ -39,7 +39,7 @@ The same flow as one file, run end to end:
 import { createHash, randomBytes } from 'node:crypto'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 
-const ID = 'https://hanzo.id'
+const ID = 'https://hanzo.ai'
 const API = 'https://api.hanzo.ai'
 const CLIENT = 'hanzo-ai'
 const REDIRECT = 'http://localhost:3000/callback'
@@ -139,7 +139,7 @@ Sign up free with a wallet. Get an API key free. A small free allowance to try i
 
 Base URL: https://api.hanzo.ai/v1 (chat completions in the OpenAI shape). Discover: GET https://api.hanzo.ai/v1 lists every capability, GET https://api.hanzo.ai/v1/<capability> its operations, and https://api.hanzo.ai/v1/openapi.json is the whole spec. No key needed for any of the three.
 
-1. Sign up with a wallet: GET https://hanzo.id/v1/iam/web3/nonce?chain=evm&address=<address>, sign the CAIP-122 message it describes with EIP-191 personal_sign, POST https://hanzo.id/v1/iam/web3/verify (clientId "hanzo-ai", chain "evm", scheme "secp256k1-eip191", type "code" with a PKCE challenge), then exchange the code at https://hanzo.id/v1/iam/oauth/token. A first-seen wallet gets its own account and organization. A Solana wallet asks with chain=solana, writes "Solana account" in the message, and sends chain "solana", scheme "ed25519" and its signature as base64, never base58.
+1. Sign up with a wallet: GET https://hanzo.ai/v1/iam/web3/nonce?chain=evm&address=<address>, sign the CAIP-122 message it describes with EIP-191 personal_sign, POST https://hanzo.ai/v1/iam/web3/verify (clientId "hanzo-ai", chain "evm", scheme "secp256k1-eip191", type "code" with a PKCE challenge), then exchange the code at https://hanzo.ai/v1/iam/oauth/token. A first-seen wallet gets its own account and organization. A Solana wallet asks with chain=solana, writes "Solana account" in the message, and sends chain "solana", scheme "ed25519" and its signature as base64, never base58.
 2. Get a key: POST https://api.hanzo.ai/v1/account/keys {"name":"agent","type":"secret"} with that token. The key is shown once.
 3. Read your allowance: GET https://api.hanzo.ai/v1/billing/tier with the key says your plan, what it allows and what is left; GET https://api.hanzo.ai/v1/billing/plans lists every plan and price.
 4. Top up: GET https://api.hanzo.ai/v1/billing/crypto/options, then POST https://api.hanzo.ai/v1/billing/crypto/deposit {"chain":"base","token":"usdc","amountCents":2000}. Send that token on that chain to the address it returns, and GET https://api.hanzo.ai/v1/billing/crypto/deposit/<id> until it says succeeded.
@@ -173,9 +173,9 @@ export HANZO_API_KEY="$(hanzo auth token)"    # 1-hour access token, sent as Bea
 The person approves the code on any device. The same device flow without the CLI:
 
 ```bash
-curl -X POST 'https://hanzo.id/v1/iam/oauth/device?client_id=hanzo-cli&scope=openid%20profile%20email&response_type=device_code'
+curl -X POST 'https://hanzo.ai/v1/iam/oauth/device?client_id=hanzo-cli&scope=openid%20profile%20email&response_type=device_code'
 # -> device_code, user_code, verification_uri_complete, expires_in 900, interval 5
-curl -X POST https://hanzo.id/v1/iam/oauth/token \
+curl -X POST https://hanzo.ai/v1/iam/oauth/token \
   -d "grant_type=urn:ietf:params:oauth:grant-type:device_code&client_id=hanzo-cli&device_code=$DEVICE_CODE"
 # repeat every 5 s until the person approves
 ```
@@ -184,7 +184,7 @@ On your own, with an inbox you can read. Every endpoint here answers and validat
 
 ```bash
 # 1. a 6-digit code: valid 10 minutes, 5 tries, resend after 30 s
-curl -X POST https://hanzo.id/v1/iam/verification-codes \
+curl -X POST https://hanzo.ai/v1/iam/verification-codes \
   -F type=email -F dest=you@example.com -F applicationId=admin/hanzo-ai
 
 # 2. a PKCE pair
@@ -192,11 +192,11 @@ verifier=$(openssl rand -hex 32)
 challenge=$(printf %s "$verifier" | openssl dgst -sha256 -binary | openssl base64 -A | tr '+/' '-_' | tr -d '=')
 
 # 3. sign in, creating the account -> {"data":"<authorization code>"}
-curl -X POST https://hanzo.id/v1/iam/login -H 'Content-Type: application/json' \
+curl -X POST https://hanzo.ai/v1/iam/login -H 'Content-Type: application/json' \
   -d '{"type":"code","organization":"hanzo","clientId":"hanzo-ai","username":"you@example.com","code":"123456","create":true,"terms":"terms-2026-09-30","aup":"aup-2026-09-30","redirectUri":"http://localhost:3000/callback","responseType":"code","scope":"openid profile email","codeChallenge":"'"$challenge"'","codeChallengeMethod":"S256"}'
 
 # 4. exchange the code -> access_token
-curl -X POST https://hanzo.id/v1/iam/oauth/token -d grant_type=authorization_code -d client_id=hanzo-ai \
+curl -X POST https://hanzo.ai/v1/iam/oauth/token -d grant_type=authorization_code -d client_id=hanzo-ai \
   -d code="$CODE" -d code_verifier="$verifier" -d redirect_uri=http://localhost:3000/callback
 ```
 

@@ -71,7 +71,7 @@ universe/
  stream/ # Kafka wire protocol gateway over PubSub
  cloud-sql/ # Serverless PostgreSQL (Neon-based: pageserver, safekeeper, compute)
  # --- Identity & Security ---
- iam/ # Hanzo IAM IAM (hanzo.id, lux.id, zoo.id, pars.id)
+ iam/ # Hanzo IAM IAM (hanzo.ai, lux.id, zoo.id, pars.id)
  kms/ # KMS / Hanzo KMS (kms.hanzo.ai)
  login/ # White-label login UI
  mpc/ # Multi-party computation (threshold signing, StatefulSet)
@@ -403,7 +403,7 @@ Individual service targets: `make traefik`, `make iam`, `make cloud`, `make anal
 
 | Domain | Service | Cluster |
 |--------|---------|---------|
-| hanzo.id, lux.id, zoo.id, pars.id, id.ad.nexus, id.bootno.de | IAM (Hanzo IAM) | hanzo-k8s |
+| hanzo.ai, lux.id, zoo.id, pars.id, id.ad.nexus, id.bootno.de | IAM (Hanzo IAM) | hanzo-k8s |
 | kms.hanzo.ai | KMS (Hanzo KMS) | hanzo-k8s |
 | api.hanzo.ai | API Gateway | hanzo-k8s |
 | console.hanzo.ai | Developer Console | hanzo-k8s |

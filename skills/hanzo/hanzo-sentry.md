@@ -5,13 +5,13 @@
 
 ## Overview
 
-Hanzo Sentry is a **self-hosted Sentry 24.2.0 deployment** for error tracking and performance monitoring across all Hanzo, Lux, Zoo, and Pars services. It is a fork of [getsentry/sentry](https://github.com/getsentry/sentry) with a custom Dockerfile branded for Hanzo, configured for OIDC SSO via hanzo.id, and deployed to the hanzo-k8s cluster.
+Hanzo Sentry is a **self-hosted Sentry 24.2.0 deployment** for error tracking and performance monitoring across all Hanzo, Lux, Zoo, and Pars services. It is a fork of [getsentry/sentry](https://github.com/getsentry/sentry) with a custom Dockerfile branded for Hanzo, configured for OIDC SSO via hanzo.ai, and deployed to the hanzo-k8s cluster.
 
 ### Why Hanzo Sentry?
 
 - **Self-hosted**: Full control over data, no SaaS dependency
 - **Multi-tenant**: Single instance serving four domains (hanzo, lux, pars, zoo)
-- **IAM integrated**: OIDC SSO login via hanzo.id (`app-sentry` client)
+- **IAM integrated**: OIDC SSO login via hanzo.ai (`app-sentry` client)
 - **Secrets via KMS**: All credentials synced from kms.hanzo.ai
 - **OTEL instrumented**: Exports traces to the shared OTEL collector
 - **Shared infrastructure**: Uses hanzo-sql (PostgreSQL) and shared Redis
@@ -43,7 +43,7 @@ Fork of `getsentry/sentry`. Local clone at `~/work/hanzo/sentry/`. The GitHub re
 1. **PostgreSQL** via `hanzo-sql.hanzo.svc` (database `sentry`)
 2. **Redis** via `redis.hanzo.svc` (cache, queues, rate limits, buffers)
 3. **KMS** at kms.hanzo.ai for secret sync (secret-key, db-password, oidc-client-secret)
-4. **IAM** at hanzo.id with `app-sentry` OIDC client for SSO
+4. **IAM** at hanzo.ai with `app-sentry` OIDC client for SSO
 
 ## Quick reference
 
@@ -59,7 +59,7 @@ Fork of `getsentry/sentry`. Local clone at `~/work/hanzo/sentry/`. The GitHub re
 | Deployments | `sentry-web` (2 replicas), `sentry-worker` (2 replicas), `sentry-cron` (1 replica) |
 | Database | `hanzo-sql.hanzo.svc:5432/sentry` |
 | Redis | `redis.hanzo.svc:6379` |
-| Auth | OIDC SSO via hanzo.id (`app-sentry`) |
+| Auth | OIDC SSO via hanzo.ai (`app-sentry`) |
 | KMS project | `hanzo-k8s-epiq`, path `/sentry` |
 | Local clone | `~/work/hanzo/sentry/` |
 | K8s manifests | `~/work/hanzo/universe/infra/k8s/sentry/` |
@@ -208,9 +208,9 @@ A single Sentry instance serves four domains via K8s Ingress. Each domain maps t
 
 ### Auth Flow
 
-SSO is via OIDC against hanzo.id:
+SSO is via OIDC against hanzo.ai:
 1. User visits `sentry.hanzo.ai` and clicks "SSO Login"
-2. Redirected to `hanzo.id` for authentication (client `app-sentry`)
+2. Redirected to `hanzo.ai` for authentication (client `app-sentry`)
 3. OIDC callback returns to Sentry with identity token
 4. Sentry creates/links user account and grants org membership
 
@@ -262,7 +262,7 @@ SENTRY_SECRET_KEY=<from KMS>
 
 # OIDC SSO
 SENTRY_OIDC_ENABLED=true
-SENTRY_OIDC_ISSUER=https://hanzo.id
+SENTRY_OIDC_ISSUER=https://hanzo.ai
 SENTRY_OIDC_CLIENT_ID=app-sentry
 SENTRY_OIDC_CLIENT_SECRET=<from KMS>
 
@@ -306,7 +306,7 @@ make test-js
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
-| OIDC login fails | `app-sentry` not configured in IAM | Create OIDC client at hanzo.id with redirect URI `https://sentry.hanzo.ai/auth/sso/` |
+| OIDC login fails | `app-sentry` not configured in IAM | Create OIDC client at hanzo.ai with redirect URI `https://sentry.hanzo.ai/auth/sso/` |
 | Redis connection error | Missing `SENTRY_REDIS_HOST` | Ensure `redis.hanzo.svc` is reachable in cluster |
 | `SENTRY_SECRET_KEY is undefined` | KMS sync not running | Verify `sentry-secrets` K8s secret exists in `hanzo` namespace |
 | Migration errors | DB not created | Run `sentry upgrade` to create tables and apply migrations |

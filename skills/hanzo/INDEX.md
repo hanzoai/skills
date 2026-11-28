@@ -14,7 +14,7 @@ Hanzo is a comprehensive AI ecosystem -- from frontier models (Zen MoDE) to prod
 - **Kustomize, not Helm** -- `kubectl kustomize . | kubectl apply -f -`
 - **No nginx, no caddy** -- Hanzo Ingress (Traefik) handles all routing
 - **Self-hosted runners only** -- Gitea Actions on git.hanzo.ai is native CI; GitHub is the OSS mirror
-- **IAM for all auth** -- hanzo.id, RFC 6749/OIDC endpoints only
+- **IAM for all auth** -- hanzo.ai, RFC 6749/OIDC endpoints only
 - **Universe is source of truth** -- all K8s manifests in `hanzoai/universe`
 - **Zen models: qwen3+ only** -- never qwen2, never reference upstream names
 - **luxfi packages** -- never go-ethereum, never ava-labs
@@ -60,7 +60,7 @@ Terraform provider for Hanzo infrastructure.
 ### Identity & Security (7 skills)
 
 **Hanzo ID** (`hanzo-id.md`)
-Identity at hanzo.id. Multi-org IAM, OIDC/OAuth2, 4 orgs (hanzo/lux/zoo/pars). RFC 6749 endpoints. Cloudflare Worker edge auth.
+Identity at hanzo.ai. Multi-org IAM, OIDC/OAuth2, 4 orgs (hanzo/lux/zoo/pars). RFC 6749 endpoints. Cloudflare Worker edge auth.
 
 **Hanzo KMS** (`hanzo-kms.md`)
 Secrets at kms.hanzo.ai. 9 Vault subsystems. KMSSecret CRDs for K8s sync. Universal Auth.

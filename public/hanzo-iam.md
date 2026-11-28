@@ -7,7 +7,7 @@
 
 ## Overview
 
-Hanzo IAM is the **server-side identity and access management service** for the Hanzo ecosystem. Written in Go (Beego framework) with a React admin UI, providing OAuth 2.0/OIDC/SAML/CAS/LDAP/SCIM/WebAuthn/TOTP/RADIUS authentication and authorization. Serves SSO across hanzo.id, lux.id, zoolabs.id, and pars.id. Includes built-in MCP (Model Context Protocol) server for AI agent identity management.
+Hanzo IAM is the **server-side identity and access management service** for the Hanzo ecosystem. Written in Go (Beego framework) with a React admin UI, providing OAuth 2.0/OIDC/SAML/CAS/LDAP/SCIM/WebAuthn/TOTP/RADIUS authentication and authorization. Serves SSO across hanzo.ai, lux.id, zoolabs.id, and pars.id. Includes built-in MCP (Model Context Protocol) server for AI agent identity management.
 
 ### Clean server vs retired fork
 
@@ -61,7 +61,7 @@ For **client-side OAuth flows** (login UI, token extraction, redirect handling),
 | Item | Value |
 |------|-------|
 | Admin UI | `https://iam.hanzo.ai` (internal) |
-| Login UI | `https://hanzo.id` (separate repo: hanzoai/id) |
+| Login UI | `https://hanzo.ai` (separate repo: hanzoai/id) |
 | API port | 8000 |
 | LDAP port | 389 (LDAPS: 636) |
 | RADIUS port | 1812 |
@@ -80,7 +80,7 @@ Brands are selected **host-based** (one deployment, many origins). The brand hos
 
 | Domain | Purpose |
 |--------|---------|
-| `hanzo.id` | Hanzo AI accounts (issuer) |
+| `hanzo.ai` | Hanzo AI accounts (issuer) |
 | `lux.id` | Lux Network accounts (issuer) |
 | `zoolabs.id` | Zoo Labs accounts (issuer) — NOT `zoo.id` |
 | `pars.id` | Pars accounts (issuer) |
@@ -109,9 +109,9 @@ services:
  environment:
  - DATABASE_URL=postgres://hanzo:hanzo@postgres:5432/iam?sslmode=disable
  - REDIS_URL=redis://redis:6379
- - IAM_ORIGIN=https://hanzo.id
+ - IAM_ORIGIN=https://hanzo.ai
  - ENABLE_MULTI_TENANT=true
- - ALLOWED_ORIGINS=hanzo.id,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
+ - ALLOWED_ORIGINS=hanzo.ai,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
  volumes:
  - ./init_data.json:/app/init_data.json:ro
  depends_on:
@@ -214,7 +214,7 @@ curl -X POST "https://iam.hanzo.ai/v1/iam/update-user" \
 └───────────────────────────┴────────────────┴─────────────────┘
  ↑ ↑ ↑
  ┌──────┴──────┐ ┌──────┴──────┐ ┌──────┴──────┐
- │ hanzo.id │ │ cloud. │ │ platform. │
+ │ hanzo.ai │ │ cloud. │ │ platform. │
  │ (login UI) │ │ hanzo.ai │ │ hanzo.ai │
  └─────────────┘ └─────────────┘ └─────────────┘
 ```
@@ -227,8 +227,8 @@ iam/
 ├── conf/ # Configuration files (INI format)
 │ ├── app.conf # Active config (gitignored in prod)
 │ ├── app.dev.conf # Docker dev (PostgreSQL)
-│ ├── app.prod.conf # Production (hanzo.id)
-│ ├── app.staging.conf # Staging (stg.hanzo.id)
+│ ├── app.prod.conf # Production (hanzo.ai)
+│ ├── app.staging.conf # Staging (stg.hanzo.ai)
 │ └── waf.conf # Coraza WAF rules
 ├── controllers/ # HTTP handlers (Beego controllers)
 │ ├── auth.go # OAuth2 authorization flows
@@ -362,7 +362,7 @@ dataSourceName = user=hanzo password=xxx host=postgres port=5432 sslmode=disable
 dbName = hanzo_iam
 redisEndpoint = redis:6379
 authState = "hanzo"
-origin = https://hanzo.id
+origin = https://hanzo.ai
 staticBaseUrl = "https://cdn.hanzo.ai"
 ldapServerPort = 389
 ldapsServerPort = 636
@@ -386,7 +386,7 @@ POSTGRES_DB=iam
 IAM_ORIGIN=https://iam.hanzo.ai
 ENCRYPTION_KEY=<32-byte-hex-key>
 ENABLE_MULTI_TENANT=true
-ALLOWED_ORIGINS=hanzo.id,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
+ALLOWED_ORIGINS=hanzo.ai,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
 
 # Per-org client secrets (override init_data.json placeholders)
 HANZO_CLIENT_SECRET=<generate-secret>
@@ -498,7 +498,7 @@ hand-rolled OAuth are forbidden. Full client contract: `hanzo/hanzo-id.md`.
 import { configureIam, startLogin, handleCallback, getUser } from "@hanzo/iam/browser"
 
 configureIam({
-  serverUrl: "https://hanzo.id",   // brand host / issuer
+  serverUrl: "https://hanzo.ai",   // brand host / issuer
   clientId: "hanzo-app",           // <org>-<app>
   redirectUri: "https://app.hanzo.ai/auth/callback",
 })
@@ -511,7 +511,7 @@ const user = await getUser()       // { sub, email, owner, ... }
 
 ```typescript
 import { validateToken } from "@hanzo/iam/server"
-const claims = await validateToken(bearer, { serverUrl: "https://hanzo.id" })
+const claims = await validateToken(bearer, { serverUrl: "https://hanzo.ai" })
 const orgID = claims.owner         // scope all queries to the org
 ```
 

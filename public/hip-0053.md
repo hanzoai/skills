@@ -817,7 +817,7 @@ func main() {
 
 ### Access Control
 
-Grafana integrates with Hanzo IAM (hanzo.id) via OAuth2 for single sign-on. Role mapping:
+Grafana integrates with Hanzo IAM (hanzo.ai) via OAuth2 for single sign-on. Role mapping:
 
 | IAM Role | Grafana Role | Access |
 |----------|-------------|--------|
@@ -832,9 +832,9 @@ enabled = true
 name = Hanzo IAM
 client_id = ${VISOR_OAUTH_CLIENT_ID}
 client_secret = ${VISOR_OAUTH_CLIENT_SECRET}
-auth_url = https://hanzo.id/oauth/authorize
-token_url = https://hanzo.id/oauth/token
-api_url = https://hanzo.id/v1/iam/userinfo
+auth_url = https://hanzo.ai/oauth/authorize
+token_url = https://hanzo.ai/oauth/token
+api_url = https://hanzo.ai/v1/iam/userinfo
 scopes = openid profile email
 role_attribute_path = contains(groups[*], 'admin') && 'Admin' || contains(groups[*], 'editor') && 'Editor' || 'Viewer'
 allow_sign_up = true

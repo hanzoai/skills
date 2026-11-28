@@ -112,7 +112,7 @@ Measured against production on 2026-10-26.
    answer on that key anyway (checked 2026-10-26). Keep the `sk-` key out of any
    file a repo tracks.
 7. **Hand the human what only they can do.** Give them these verbatim and stop
-   until they answer: sign in at `https://hanzo.id`, keys at
+   until they answer: sign in at `https://hanzo.ai/login`, keys at
    `https://console.hanzo.ai/api-keys`, add funds at `https://hanzo.ai/billing`
    (or `https://pay.hanzo.ai`), and the dashboard at `https://console.hanzo.ai`.
    An agent cannot create the first identity alone: the human signs in once
@@ -229,7 +229,7 @@ curl -fsSL https://hanzo.sh | sh          # hanzo, hanzo-mcp and dev
 curl -fsSL https://hanzo.sh/cli | sh      # the CLI alone
 ```
 
-**Sign in.** Identity is Hanzo IAM at `hanzo.id` — OIDC, not an API key in a
+**Sign in.** Identity is Hanzo IAM at `hanzo.ai` — OIDC, not an API key in a
 dotfile. Ask the operator which they want:
 
 ```bash
@@ -363,7 +363,7 @@ it only when the client speaks 2026-07-28.
 | **hanzo.codes** | code with an agent in your own repo |
 | **console.hanzo.ai** | the cloud console |
 | **api.hanzo.ai** | the one API, `/v1/*` |
-| **hanzo.id** | sign in and account management (IAM) |
+| **hanzo.ai/login** | sign in and account management (IAM) |
 | **pay.hanzo.ai** | top up |
 | **billing.hanzo.ai** | invoices and usage |
 | **hanzoskills.com** | this manifest, every skill, and all architecture standards |

@@ -21,7 +21,7 @@ This skill provides the unified, authoritative standard for building, configurin
    - `git.hanzo.ai` (the forge) reads `.hanzo/workflows` and `.github/workflows`.
    - Public mirrors (GitHub) read `.github/workflows`.
    - Always keep `.hanzo/workflows` synchronized with `.github/workflows` (e.g. symlinked via `ln -s ../.github/workflows .hanzo/workflows`) so pushes to both remotes trigger identical CI/CD.
-4. **Single Identity System**: Authentication and account/order management is powered by Hanzo ID (`https://hanzo.id`) via OIDC PKCE, and billing is managed at `https://billing.hanzo.ai`.
+4. **Single Identity System**: Authentication and account/order management is powered by Hanzo ID (`https://hanzo.ai`) via OIDC PKCE, and billing is managed at `https://billing.hanzo.ai`.
 5. **Standard Checkout Contract**: Pricing CTAs must link to:
    ```
    https://pay.hanzo.ai/?plan=<planId>&return=<returnUrl>
@@ -73,7 +73,7 @@ commerce:
     - stripe # STRICT RULE: No Stripe
 
 iam:
-  issuer: https://hanzo.id
+  issuer: https://hanzo.ai
   clientId: hanzo-agency
   billingPortal: https://billing.hanzo.ai
 
@@ -106,7 +106,7 @@ export default defineConfig({
     providers: ['square', 'crypto', 'wire'],
   },
   iam: {
-    issuer: 'https://hanzo.id',
+    issuer: 'https://hanzo.ai',
     clientId: 'hanzo-agency',
   },
 });
@@ -189,8 +189,8 @@ export function checkoutUrl(planId?: string, returnPath = '/payment-success'): s
 ```
 
 ### Account & Order Management
-- Users view orders, subscriptions, and payment history at `https://billing.hanzo.ai` or `https://hanzo.id`.
-- Single Sign-On and session management route through `https://hanzo.id` (`/v1/iam/oauth/authorize`).
+- Users view orders, subscriptions, and payment history at `https://billing.hanzo.ai` or `https://hanzo.ai`.
+- Single Sign-On and session management route through `https://hanzo.ai` (`/v1/iam/oauth/authorize`).
 
 ---
 
@@ -202,5 +202,5 @@ export function checkoutUrl(planId?: string, returnPath = '/payment-success'): s
 - [ ] All pricing buttons point to `checkoutUrl(planId)` resolving to `pay.hanzo.ai`.
 - [ ] Square sandbox credentials and environment match `GET /v1/commerce/org?org=hanzo`.
 - [ ] Google Analytics (`G-BCXWVKFL1K` or repo tag) tracks both initial load and SPA route changes.
-- [ ] Auth / Login buttons link to `https://hanzo.id` or use Hanzo IAM OIDC.
+- [ ] Auth / Login buttons link to `https://hanzo.ai` or use Hanzo IAM OIDC.
 - [ ] Calendar booking link points to official Google Calendar (`https://calendar.app.google/z1YsZQrqR4s6jQqD8`).

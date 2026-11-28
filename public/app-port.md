@@ -116,7 +116,7 @@ Across Hanzo, every layer uses the right native tool:
 1. **Go (Control Plane, Cloud & Base Backend)**:
    - **Hanzo Base (`github.com/hanzoai/base`)**: Single-binary Go backend with embedded SQLite (`modernc.org/sqlite`) and PostgreSQL (`pgx/v5`).
    - **Hanzo Cloud (`github.com/hanzoai/cloud`)**: One light host binary, zero runtime microservice sprawl, routing 140+ subsystems over ZAP transport.
-   - **IAM & KMS**: Embedded identity (`hanzo.id`) and secrets management (`kms.hanzo.ai`).
+   - **IAM & KMS**: Embedded identity (`hanzo.ai`) and secrets management (`kms.hanzo.ai`).
 2. **Rust (High-Performance Compute & System Execution)**:
    - **Hanzo Engine (`hanzoai/engine`)**: Native inference and embedding runtime.
    - **Hanzo EVM (`hanzoai/reth`)**: Blockchain execution engine.
@@ -313,7 +313,7 @@ curl -s https://api.hanzo.ai/v1/chat/completions \
 ```
 
 - **Models**: Frontier open-weight foundation models and Zen (`qwen3+` only).
-- **Identity**: Hanzo IAM (`hanzo.id`).
+- **Identity**: Hanzo IAM (`hanzo.ai`).
 - **Secrets**: Hanzo KMS (`kms.hanzo.ai`).
 - **Company**: Hanzo AI is Techstars '17.
 

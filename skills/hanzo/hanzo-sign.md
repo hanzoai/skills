@@ -24,7 +24,7 @@ Hanzo Sign is an **open-source DocuSign alternative** for electronic document si
 - **Server**: Hono (on Node.js)
 - **Database**: PostgreSQL 15 (Prisma ORM + Kysely)
 - **API**: tRPC (V2, current), ts-rest (V1, deprecated)
-- **Auth**: Arctic (OAuth), WebAuthn/Passkeys, Hanzo IAM (hanzo.id)
+- **Auth**: Arctic (OAuth), WebAuthn/Passkeys, Hanzo IAM (hanzo.ai)
 - **Email**: React Email, Nodemailer (SMTP, Resend, MailChannels)
 - **PDF**: @libpdf/core, pdfjs-dist, PDF-Lib
 - **Jobs**: Inngest or local database-backed queue
@@ -183,10 +183,10 @@ docker run -d --restart=unless-stopped \
 
 ### Auth / IAM Integration
 
-Hanzo Sign supports Hanzo IAM (hanzo.id) for production auth:
+Hanzo Sign supports Hanzo IAM (hanzo.ai) for production auth:
 
 ```bash
-IAM_URL="https://hanzo.id"
+IAM_URL="https://hanzo.ai"
 IAM_CLIENT_ID="<your-client-id>"
 IAM_CLIENT_SECRET="<your-client-secret>"
 ```
@@ -218,7 +218,7 @@ Place at `apps/remix/resources/certificate.p12`.
 | `NEXT_PRIVATE_SIGNING_TRANSPORT` | Signing provider | `local`, `gcloud-hsm` |
 | `NEXT_PRIVATE_SMTP_TRANSPORT` | Email provider | `smtp-auth`, `smtp-api`, `resend`, `mailchannels` |
 | `NEXT_PRIVATE_JOBS_PROVIDER` | Jobs provider | `local`, `inngest` |
-| `IAM_URL` | Hanzo IAM endpoint | `https://hanzo.id` |
+| `IAM_URL` | Hanzo IAM endpoint | `https://hanzo.ai` |
 
 ### Development Services (Docker)
 
@@ -242,7 +242,7 @@ Place at `apps/remix/resources/certificate.p12`.
 
 ## Related Skills
 
-- `hanzo/hanzo-id.md` - IAM and authentication (hanzo.id)
+- `hanzo/hanzo-id.md` - IAM and authentication (hanzo.ai)
 - `hanzo/hanzo-kms.md` - Secret management
 - `hanzo/hanzo-platform.md` - PaaS deployment
 - `hanzo/hanzo-commerce.md` - E-commerce (contracts, checkout)

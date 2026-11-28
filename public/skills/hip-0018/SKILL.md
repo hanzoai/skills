@@ -154,7 +154,7 @@ This decouples payment processing from service delivery. If Commerce is briefly 
                +----------------------------------------------+
                |           Hanzo IAM (HIP-26)                 |
                |     (user balances, transactions)            |
-               |            hanzo.id :8000                    |
+               |            hanzo.ai :8000                    |
                +----------------------------------------------+
                       ^              ^
                       |              |

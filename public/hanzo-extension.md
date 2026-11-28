@@ -71,7 +71,7 @@ no hand-rolled OAuth, no legacy `/login/oauth/*`. See `hanzo/hanzo-id.md`.
 import { configureIam, getLoginUrl, handleCallback, getUser } from "@hanzo/iam/browser"
 
 configureIam({
-  serverUrl: "https://hanzo.id",       // issuer / brand host (not iam.hanzo.ai)
+  serverUrl: "https://hanzo.ai",       // issuer / brand host (not iam.hanzo.ai)
   clientId: "hanzo-extension",         // <org>-<app>
   redirectUri: chrome.identity.getRedirectURL("callback"),
   scope: "openid profile email",

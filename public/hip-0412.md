@@ -65,8 +65,8 @@ spec:
   authPolicies:
     - name: iam-jwt
       type: jwt
-      iamEndpoint: https://hanzo.id
-      jwksUrl: https://hanzo.id/.well-known/jwks
+      iamEndpoint: https://hanzo.ai
+      jwksUrl: https://hanzo.ai/.well-known/jwks
 ```
 
 ### Generated K8s resources

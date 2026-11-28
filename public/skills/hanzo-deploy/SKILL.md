@@ -132,7 +132,7 @@ universe/infra/k8s/
  dns/ # CoreDNS
  flow/ # workflow builder
  gateway/ # API gateway (KrakenD)
- iam/ # hanzo.id (Hanzo IAM)
+ iam/ # hanzo.ai (Hanzo IAM)
  kms/ # kms.hanzo.ai (Hanzo KMS)
  monitoring/ # Prometheus/Grafana
  o11y/ # Hanzo o11y observability

@@ -159,7 +159,7 @@ spec:
 |------|----------------|------|---------|
 | `api.hanzo.ai` | API Gateway (HIP-44) | 8080 | hanzo-k8s |
 | `llm.hanzo.ai` | LLM Gateway (HIP-4) | 4000 | hanzo-k8s |
-| `hanzo.id` | Hanzo IAM | 8000 | hanzo-k8s |
+| `hanzo.ai` | Hanzo IAM | 8000 | hanzo-k8s |
 | `lux.id` | Hanzo IAM | 8000 | hanzo-k8s |
 | `zoo.id` | Hanzo IAM | 8000 | hanzo-k8s |
 | `pars.id` | Hanzo IAM | 8000 | hanzo-k8s |
@@ -596,7 +596,7 @@ arrives.
 |-----|-------------|
 | **HIP-4** (LLM Gateway) | Ingress routes `llm.hanzo.ai` traffic to LLM Gateway. Separate processes at different layers. |
 | **HIP-14** (Application Deployment) | Dokploy generates IngressRoute resources that Ingress watches and routes. |
-| **HIP-26** (IAM) | Ingress routes `hanzo.id`, `lux.id`, `zoo.id`, `pars.id` to IAM. No auth at the ingress layer; auth is handled by the API Gateway or services themselves. |
+| **HIP-26** (IAM) | Ingress routes `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id` to IAM. No auth at the ingress layer; auth is handled by the API Gateway or services themselves. |
 | **HIP-27** (KMS) | Ingress routes `kms.hanzo.ai` to KMS. TLS certificates for strict SSL mode are stored as K8s Secrets provisioned by CertManager. |
 | **HIP-132** (Telemetry) | Ingress exports Prometheus metrics consumed by Grafana dashboards. Access logs feed into the log aggregation pipeline. |
 | **HIP-106** (Cloud) | Ingress routes `cloud.hanzo.ai` and `cloud.lux.network` to their respective cloud services. |

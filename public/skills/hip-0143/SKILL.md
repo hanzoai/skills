@@ -77,7 +77,7 @@ key, no shared secret and no bearer invented for this boundary.
 A service mints one from the machine identity it already has:
 
 ```
-POST https://hanzo.id/v1/iam/oauth/token
+POST https://hanzo.ai/v1/iam/oauth/token
 Authorization: Basic base64(clientId:clientSecret)      # client_secret_basic
 grant_type=client_credentials&resource=hanzo-egress
 ```

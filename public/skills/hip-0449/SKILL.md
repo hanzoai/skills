@@ -34,7 +34,7 @@ Hanzo-native, no upstream.
 
 ## Ingress
 
-- Public hosts: `hanzo.id`, `lux.id`, `zoo.id`, `pars.id`, `id.ad.nexus`
+- Public hosts: `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id`, `id.ad.nexus`
 - Internal: `hanzo-login.hanzo.svc.cluster.local`
 
 ## Dependencies

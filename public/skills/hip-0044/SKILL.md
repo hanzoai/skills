@@ -172,7 +172,7 @@ case and MUST work.
 | `id` | `HANZO_CLIENT_ID` | — | IAM client id |
 | `secret` | `HANZO_CLIENT_SECRET` | — | IAM client secret |
 | `base` | `HANZO_BASE_URL` | `https://api.hanzo.ai` | the one endpoint |
-| `issuer` | `HANZO_ISSUER_URL` | `https://hanzo.id` | where IAM answers |
+| `issuer` | `HANZO_ISSUER_URL` | `https://hanzo.ai` | where IAM answers |
 | `resource` | `HANZO_RESOURCE` | the value of `base` | RFC 8707 audience |
 
 Requests MUST go to `base` with paths under `/v1/`. An SDK MUST NOT emit an

@@ -418,7 +418,7 @@ Scenario: hanzo-k8s is destroyed (provider outage). RTO: 1 hour.
 3. `backup-pg-restore --cluster hanzo-k8s --latest`
 4. `backup-kv-restore --cluster hanzo-k8s --latest`
 5. `backup-ch-restore --cluster hanzo-k8s --latest`
-6. Update DNS (hanzo.id, cloud.hanzo.ai, etc.) to new cluster IP.
+6. Update DNS (hanzo.ai, cloud.hanzo.ai, etc.) to new cluster IP.
 7. Verify all services via `/healthz` endpoints.
 
 #### Runbook 3: Model Artifact Recovery

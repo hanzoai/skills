@@ -174,7 +174,7 @@ DATABASE_URL=postgresql://hanzo:hanzo@postgres:5432/hanzo
 REDIS_URL=redis://redis:6379
 
 # IAM
-IAM_ENDPOINT=https://hanzo.id
+IAM_ENDPOINT=https://hanzo.ai
 IAM_CLIENT_ID=app-hanzo
 IAM_CLIENT_SECRET=secret
 

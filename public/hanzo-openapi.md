@@ -75,7 +75,7 @@ Repo: `hanzoai/openapi` (1.8MB, 3 stars).
 ### Platform and Identity
 | Service | Spec | Endpoint |
 |---------|------|----------|
-| IAM | `iam/openapi.yaml` | `hanzo.id` |
+| IAM | `iam/openapi.yaml` | `hanzo.ai` |
 | Commerce | `commerce/openapi.yaml` | `commerce.hanzo.ai` |
 | Gateway | `gateway/openapi.yaml` | `api.hanzo.ai` |
 | Console | `console/openapi.yaml` | `console.hanzo.ai` |
@@ -193,8 +193,8 @@ curl -H "Authorization: Bearer hk-your-api-key" https://api.hanzo.ai/v1/models
 | Method | Use Case |
 |--------|----------|
 | API Key | Server-to-server (`Authorization: Bearer hk-...`) |
-| OAuth2 + PKCE | User-facing apps via `@hanzo/iam` (`hanzo.id/v1/iam/oauth/authorize`) |
-| Client Credentials | Service-to-service (`POST hanzo.id/v1/iam/oauth/token`) |
+| OAuth2 + PKCE | User-facing apps via `@hanzo/iam` (`hanzo.ai/v1/iam/oauth/authorize`) |
+| Client Credentials | Service-to-service (`POST hanzo.ai/v1/iam/oauth/token`) |
 | JWT | After OAuth login (`Authorization: Bearer eyJ...`) |
 
 ## Common Operations

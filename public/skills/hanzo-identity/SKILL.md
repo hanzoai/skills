@@ -12,7 +12,7 @@
 >
 > The `@lux.id` / `@zoo.id` display strings below are **on-chain DID
 > namespaces** (a chain's DID method), NOT the IAM issuer hosts (whose brand
-> serverUrls are `hanzo.id` / `lux.id` / `zoolabs.id` / `pars.id`).
+> serverUrls are `hanzo.ai` / `lux.id` / `zoolabs.id` / `pars.id`).
 
 ## Overview
 
@@ -46,7 +46,7 @@ alice.lux.id # Web subdomain
 | Lux | 96369 | `did:lux:` | `@lux.id` |
 | Pars | 494949 | `did:pars:` | `@pars.id` |
 | Zoo | 200200 | `did:zoo:` | `@zoo.id` |
-| Hanzo | 36963 | `did:hanzo:` | `@hanzo.id` |
+| Hanzo | 36963 | `did:hanzo:` | `@hanzo.ai` |
 
 ## When to use
 

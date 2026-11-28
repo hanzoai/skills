@@ -170,7 +170,7 @@ Console does not own data. It is a management proxy that delegates to specialize
 ```
 Console (console.hanzo.ai)
     |
-    |-- IAM (hanzo.id, HIP-26)
+    |-- IAM (hanzo.ai, HIP-26)
     |     |-- Organization CRUD
     |     |-- User management
     |     |-- Role/membership management
@@ -311,7 +311,7 @@ interface ServiceHealth {
 Monitored services:
 | Service | Health Endpoint | Expected Response |
 |---------|----------------|-------------------|
-| IAM | `https://hanzo.id/healthz` | `{"status": "ok"}` |
+| IAM | `https://hanzo.ai/healthz` | `{"status": "ok"}` |
 | KMS | `https://api.hanzo.ai/v1/kms/healthz` | `{"status": "ok"}` |
 | LLM Gateway | `https://llm.hanzo.ai/health` | `{"status": "ok"}` |
 | Cloud | `https://cloud.hanzo.ai/healthz` | `{"status": "ok"}` |
@@ -410,7 +410,7 @@ Per-organization configuration managed through Console:
 | Analytics | ClickHouse | High-volume trace data, fast aggregation queries |
 | Cache/Queue | the one shared KV | session cache, background job processing |
 | Storage | MinIO (S3-compatible) | File attachments, exported reports |
-| Auth | NextAuth.js with IAM provider | Delegates to hanzo.id for OAuth |
+| Auth | NextAuth.js with IAM provider | Delegates to hanzo.ai for OAuth |
 
 ### Production Deployment
 
@@ -425,7 +425,7 @@ services:
       - "3000:3000"
     environment:
       # Console holds an identity, not a database and not a key.
-      IAM_ENDPOINT: https://hanzo.id
+      IAM_ENDPOINT: https://hanzo.ai
       IAM_CLIENT_ID: hanzo-console
       IAM_CLIENT_SECRET: ${IAM_CLIENT_SECRET}   # KMS reference: hanzo/console/…@prod
       EGRESS_ADDRESS: egress.hanzo.ai:9653      # every outbound call (HIP-0143)
@@ -483,11 +483,11 @@ Console uses NextAuth.js with a custom IAM provider:
 
 ```
 1. User visits console.hanzo.ai
-2. NextAuth redirects to hanzo.id/oauth/authorize
+2. NextAuth redirects to hanzo.ai/oauth/authorize
    ?client_id=hanzo-console-client-id
    &redirect_uri=console.hanzo.ai/api/auth/callback/hanzo-iam
    &scope=openid profile email
-3. User authenticates at hanzo.id
+3. User authenticates at hanzo.ai
 4. IAM redirects back with authorization code
 5. Console exchanges code for tokens via IAM token endpoint
 6. Console validates JWT, checks admin role
@@ -580,7 +580,7 @@ Requests from non-allowlisted IPs receive a 403 Forbidden response. This is enfo
 
 ### MFA Enforcement
 
-Console requires MFA for all admin users. On first login, if a user does not have WebAuthn or TOTP configured, Console redirects them to hanzo.id to enroll a second factor before granting a session. This is enforced by checking the `mfaEnabled` claim in the IAM JWT.
+Console requires MFA for all admin users. On first login, if a user does not have WebAuthn or TOTP configured, Console redirects them to hanzo.ai to enroll a second factor before granting a session. This is enforced by checking the `mfaEnabled` claim in the IAM JWT.
 
 ### Audit Trail
 

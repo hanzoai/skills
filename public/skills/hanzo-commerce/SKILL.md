@@ -19,7 +19,7 @@ Hanzo Commerce is the **core product** of Hanzo AI -- a multi-tenant e-commerce 
 - **AI-powered**: Product recommendations via vector search (sqlite-vec / pgvector / Qdrant)
 - **Event-driven**: NATS/JetStream pub/sub + ClickHouse analytics pipeline
 - **KMS-first secrets**: All payment credentials via KMS (kms.hanzo.ai), zero plaintext
-- **IAM integrated**: Dual auth -- legacy access tokens + hanzo.id OIDC JWT
+- **IAM integrated**: Dual auth -- legacy access tokens + hanzo.ai OIDC JWT
 - **OpenAPI spec**: 88KB spec at `/openapi.yaml` covering all endpoints
 
 ### Tech Stack
@@ -38,7 +38,7 @@ Hanzo Commerce is the **core product** of Hanzo AI -- a multi-tenant e-commerce 
 | Tasks | Temporal SDK (billing workflows) |
 | ORM | hanzoai/orm v0.3.1 (generic CRUD, mixin.Model[T]) |
 | Analytics | ClickHouse (hanzoai/datastore-go) |
-| Auth | hanzo.id OIDC + legacy access tokens |
+| Auth | hanzo.ai OIDC + legacy access tokens |
 | Secrets | KMS (Hanzo KMS-compatible REST) |
 | Crypto | luxfi/crypto, luxfi/geth, btcsuite |
 | Image | `ghcr.io/hanzoai/commerce:latest` |
@@ -63,7 +63,7 @@ Use this skill when:
 
 1. **CGO_ENABLED=1** for all builds (SQLite requires it)
 2. **KMS credentials** for payment provider access in production
-3. **IAM** (hanzo.id) for JWT-based authentication
+3. **IAM** (hanzo.ai) for JWT-based authentication
 4. **PVC is ReadWriteOnce** -- deployment MUST use `strategy: Recreate`, not RollingUpdate
 5. **Never store payment credentials in plaintext** -- KMS is the single source of truth
 
@@ -120,7 +120,7 @@ Use this skill when:
 - Per-org PostgreSQL: tenant_id column isolation
 - `middleware.Namespace()` sets context namespace for all downstream queries
 - `"platform"` org returns empty namespace (admin bypass, documented)
-- Dual auth: legacy access tokens (org-bound) + IAM JWT (OIDC/JWKS via hanzo.id)
+- Dual auth: legacy access tokens (org-bound) + IAM JWT (OIDC/JWKS via hanzo.ai)
 
 ### Hook System
 
@@ -305,7 +305,7 @@ commerce/
 
  auth/ Authentication
  auth.go Auth helpers
- iam.go IAM (hanzo.id) OIDC/JWKS validation
+ iam.go IAM (hanzo.ai) OIDC/JWKS validation
  password/ Password hashing
 
  middleware/ HTTP Middleware
@@ -396,7 +396,7 @@ docker build --platform linux/amd64 -t ghcr.io/hanzoai/commerce:latest .
 | `KMS_PROJECT_ID` | - | KMS project ID |
 | `KMS_ENVIRONMENT` | `prod` | KMS environment |
 | `IAM_ENABLED` | `true` | Enable IAM JWT validation |
-| `IAM_ISSUER` | `https://hanzo.id` | IAM issuer URL |
+| `IAM_ISSUER` | `https://hanzo.ai` | IAM issuer URL |
 | `IAM_CLIENT_ID` | - | IAM client ID |
 | `IAM_CLIENT_SECRET` | - | IAM client secret |
 | `ANALYTICS_ENDPOINT` | - | Analytics collector HTTP URL |
@@ -535,7 +535,7 @@ docker push ghcr.io/hanzoai/commerce:latest
 
 ## Related Skills
 
-- `hanzo/hanzo-id.md` -- IAM and OIDC authentication (hanzo.id)
+- `hanzo/hanzo-id.md` -- IAM and OIDC authentication (hanzo.ai)
 - `hanzo/hanzo-kms.md` -- Secret management (kms.hanzo.ai)
 - `hanzo/hanzo-console.md` -- Admin console
 - `hanzo/hanzo-platform.md` -- PaaS deployment platform

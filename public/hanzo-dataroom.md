@@ -138,7 +138,7 @@ hanzoai/dataroom/
 | `POSTGRES_PRISMA_URL` | PostgreSQL connection (pooled) |
 | `POSTGRES_PRISMA_URL_NON_POOLING` | PostgreSQL connection (migrations) |
 | `NEXTAUTH_SECRET` | NextAuth session secret |
-| `IAM_URL` | Hanzo IAM URL (`https://hanzo.id`) |
+| `IAM_URL` | Hanzo IAM URL (`https://hanzo.ai`) |
 | `IAM_CLIENT_ID` | Hanzo IAM OAuth client ID |
 | `IAM_CLIENT_SECRET` | Hanzo IAM OAuth client secret |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob token (if using Vercel storage) |
@@ -176,7 +176,7 @@ docker run -p 3000:3000 --env-file .env hanzo-dataroom
 
 ## Related Skills
 
-- `hanzo/hanzo-iam.md` -- OAuth provider (Hanzo IAM at hanzo.id)
+- `hanzo/hanzo-iam.md` -- OAuth provider (Hanzo IAM at hanzo.ai)
 - `hanzo/hanzo-platform.md` -- PaaS deployment
 - `hanzo/hanzo-sql.md` -- PostgreSQL database
 

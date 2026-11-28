@@ -1,4 +1,4 @@
-# Systems & Core Engineering (551 skills)
+# Systems & Core Engineering (552 skills)
 
 > Languages, distributed systems, debugging, testing, code review, protocols, and build tools.
 > Tier 0 catalog: [llms.txt](https://hanzoskills.com/llms.txt) · [catalog.json](https://hanzoskills.com/catalog.json) · [JSON](https://hanzoskills.com/categories/engineering.json)
@@ -452,6 +452,7 @@ Fetch a single skill on demand: `curl -fsSL https://hanzoskills.com/skills/<id>/
 - [site-architecture](https://hanzoskills.com/skills/site-architecture/SKILL.md) — When the user wants to plan, map, or restructure their website's page hierarchy, navigation, URL structure, or internal linking. Also use when the user mentions "sitemap," "site map," "visual sitemap," "site structure...
 - [skill-creation](https://hanzoskills.com/skills/skill-creation/SKILL.md) — Creating new atomic skills for the skills system
 - [skill-creator](https://hanzoskills.com/skills/skill-creator/SKILL.md) — Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill...
+- [skill-distill](https://hanzoskills.com/skills/skill-distill/SKILL.md) — Distill a successful coding-agent session into a reproducible, tested Hanzo skill for a chosen model and agent harness. Use when asked to distill a session, teach a smaller model a workflow, or reproduce a successful ...
 - [skill-installer](https://hanzoskills.com/skills/skill-installer/SKILL.md) — Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private...
 - [skill-prompt-discovery](https://hanzoskills.com/skills/skill-prompt-discovery/SKILL.md) — User makes a request involving specific technologies or frameworks
 - [skill-prompt-planning](https://hanzoskills.com/skills/skill-prompt-planning/SKILL.md) — This skill enables analyzing user prompts, requests, and conversation patterns to identify gaps in the skills catalog and plan creation of new skills that would be genuinely useful.

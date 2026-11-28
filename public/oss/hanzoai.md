@@ -270,7 +270,7 @@ curl -fsSL https://hanzoskills.com/CLAUDE.md >> CLAUDE.md
 - [`hanzoai/ide`](https://forge.hanzo.ai/hanzoai/ide) — AI-native IDE built in Rust — Hanzo
 - [`hanzoai/id-static`](https://forge.hanzo.ai/hanzoai/id-static) — Zero-dependency static login page implementing PKCE OAuth2 for Hanzo ID.
 - [`hanzoai/idv`](https://forge.hanzo.ai/hanzoai/idv) — Pluggable identity verification — Jumio, Onfido, Plaid, LexisNexis, Intellicheck, IDMerit, Berbix
-- [`hanzoai/id-worker`](https://forge.hanzo.ai/hanzoai/id-worker) — Cloudflare Worker for hanzo.id that routes authentication to IAM and serves the marketing site.
+- [`hanzoai/id-worker`](https://forge.hanzo.ai/hanzoai/id-worker) — Cloudflare Worker for hanzo.ai that routes authentication to IAM and serves the marketing site.
 - [`hanzoai/index`](https://forge.hanzo.ai/hanzoai/index) — Search index in Rust: documents in, ranked results out. Full-text, vector, and hybrid retrieval.
 - [`hanzoai/infi.clickhouse_orm`](https://forge.hanzo.ai/hanzoai/infi.clickhouse_orm) — SUPERSEDED by hanzo-ds — the datastore family lives in the hanzo-ds org (go, mock, native, driver, connect, pool, sqlbuilder, sqlparser, js, rs, cpp). Kept only as a pre-debrand sn
 - [`hanzoai/ingress`](https://forge.hanzo.ai/hanzoai/ingress)

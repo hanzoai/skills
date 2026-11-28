@@ -86,7 +86,7 @@ Hanzo Ingress is a **Kubernetes-native L7 reverse proxy and load balancer** that
 |--------|-----------------|------|
 | `hanzo.ai` | hanzo-app | 3000 |
 | `api.hanzo.ai`, `llm.hanzo.ai` | Hanzo Gateway | 8000 |
-| `hanzo.id`, `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
+| `hanzo.ai` (`/v1/iam/*`), `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
 | `kms.hanzo.ai` | KMS (Hanzo KMS) | 8080 |
 | `platform.hanzo.ai` | Platform (Dokploy) | 3000 |
 | `console.hanzo.ai` | Console (Langfuse) | 3000 |

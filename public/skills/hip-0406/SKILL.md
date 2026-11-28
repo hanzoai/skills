@@ -45,7 +45,7 @@ metadata:
 spec:
   zones:
     - name: hanzo.ai
-    - name: hanzo.id
+    - name: hanzo.ai
   coredns:
     image: ghcr.io/hanzoai/dns:0.10.0
     replicas: 2
@@ -62,7 +62,7 @@ spec:
     syncInterval: 30s
   oidc:
     enabled: true
-    issuer: https://hanzo.id
+    issuer: https://hanzo.ai
     audience: app-dns
 ```
 

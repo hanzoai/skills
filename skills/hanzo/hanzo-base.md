@@ -202,7 +202,7 @@ Plugins extend Base via hooks on the `core.App` interface:
 | `migratecmd` | Database migration CLI commands |
 | `cloudsql` | Serverless PostgreSQL per-tenant provisioning |
 | `functions` | OpenFaaS serverless function integration |
-| `platform` | Multi-tenant IAM (hanzo.id) + KMS (kms.hanzo.ai) |
+| `platform` | Multi-tenant IAM (hanzo.ai) + KMS (kms.hanzo.ai) |
 | `scheduler` | Cron-based scheduled tasks |
 | `ghupdate` | GitHub self-update for releases |
 | `zap` | Binary protocol transport on port 9652 |

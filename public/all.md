@@ -60063,7 +60063,7 @@ Across Hanzo, every layer uses the right native tool:
 1. **Go (Control Plane, Cloud & Base Backend)**:
    - **Hanzo Base (`github.com/hanzoai/base`)**: Single-binary Go backend with embedded SQLite (`modernc.org/sqlite`) and PostgreSQL (`pgx/v5`).
    - **Hanzo Cloud (`github.com/hanzoai/cloud`)**: One light host binary, zero runtime microservice sprawl, routing 140+ subsystems over ZAP transport.
-   - **IAM & KMS**: Embedded identity (`hanzo.id`) and secrets management (`kms.hanzo.ai`).
+   - **IAM & KMS**: Embedded identity (`hanzo.ai`) and secrets management (`kms.hanzo.ai`).
 2. **Rust (High-Performance Compute & System Execution)**:
    - **Hanzo Engine (`hanzoai/engine`)**: Native inference and embedding runtime.
    - **Hanzo EVM (`hanzoai/reth`)**: Blockchain execution engine.
@@ -60260,7 +60260,7 @@ curl -s https://api.hanzo.ai/v1/chat/completions \
 ```
 
 - **Models**: Frontier open-weight foundation models and Zen (`qwen3+` only).
-- **Identity**: Hanzo IAM (`hanzo.id`).
+- **Identity**: Hanzo IAM (`hanzo.ai`).
 - **Secrets**: Hanzo KMS (`kms.hanzo.ai`).
 - **Company**: Hanzo AI is Techstars '17.
 
@@ -81100,18 +81100,18 @@ The AI operating system for business. Building business software since 2014. Tec
 
 ## 3-step agent quickstart
 
-1. **Create a free account**: Headless EVM/Solana wallet sign-in at `https://hanzo.id`, email-code sign-up, `hanzo auth login`, or team sign-up at https://hanzo.ai.
+1. **Create a free account**: Headless EVM/Solana wallet sign-in at `https://hanzo.ai`, email-code sign-up, `hanzo auth login`, or team sign-up at https://hanzo.ai.
 2. **Mint a free API key**: `POST https://api.hanzo.ai/v1/account/keys` (`{"name":"agent","type":"secret"}`) or `hanzo account keys create --name agent --type secret`.
 3. **Test APIs & models (Enso, Kai, Zen)**: Call `POST https://api.hanzo.ai/v1/chat/completions` (`model: "enso-auto"` or `"zen-free"` / `zen-*`), call Kai at `POST https://api.hanzo.ai/v1/decisions`, or add `hanzo-mcp`. Full docs at https://docs.hanzo.ai/docs/agents.
 
 ## Start: no human required
 
-Identity is `https://hanzo.id`; the API is `https://api.hanzo.ai/v1`. One request a step, with its answer. In full: https://docs.hanzo.ai/docs/agents/headless
+Identity is `https://hanzo.ai`; the API is `https://api.hanzo.ai/v1`. One request a step, with its answer. In full: https://docs.hanzo.ai/docs/agents/headless
 
-1. Challenge: `GET https://hanzo.id/v1/iam/web3/nonce?chain=evm&address=0x…` -> `{"status":"ok","data":{"domain":"hanzo.id","uri":"https://hanzo.id/login","statement":"…","nonce":"<32 hex>","issuedAt":"…","expirationTime":"…","version":"1"}}`. It lives 10 minutes.
+1. Challenge: `GET https://hanzo.ai/v1/iam/web3/nonce?chain=evm&address=0x…` -> `{"status":"ok","data":{"domain":"hanzo.ai","uri":"https://hanzo.ai/login","statement":"…","nonce":"<32 hex>","issuedAt":"…","expirationTime":"…","version":"1"}}`. It lives 10 minutes.
 2. Sign: build the CAIP-122 message from `data` (as the file below does) and sign it with EIP-191 `personal_sign`. A Solana wallet asks with `chain=solana`, writes `Solana account` in the first line, signs the same bytes with Ed25519, and sends `"chain":"solana","scheme":"ed25519"` with the signature as base64 or `0x` hex (base58 answers `bad-signature`).
-3. Verify: `POST https://hanzo.id/v1/iam/web3/verify` `{"clientId":"hanzo-ai","chain":"evm","scheme":"secp256k1-eip191","address":"0x…","message":"…","signature":"0x…","type":"code","redirectUri":"http://localhost:3000/callback","scope":"openid profile email","codeChallenge":"<S256>","codeChallengeMethod":"S256"}` -> `{"status":"ok","data":"<authorization code>"}`. A first-seen wallet gets its own account and organization. 429 `wallet_signup_capped`: one address creates only so many new accounts a day (`data.retryAfter`); sign in again with the same wallet rather than a fresh one.
-4. Token: `POST https://hanzo.id/v1/iam/oauth/token` (form: `grant_type=authorization_code`, `client_id=hanzo-ai`, `code`, `code_verifier`, `redirect_uri`) -> `{"access_token":"…","id_token":"…","refresh_token":"…","token_type":"Bearer","expires_in":604800}`. Seven days.
+3. Verify: `POST https://hanzo.ai/v1/iam/web3/verify` `{"clientId":"hanzo-ai","chain":"evm","scheme":"secp256k1-eip191","address":"0x…","message":"…","signature":"0x…","type":"code","redirectUri":"http://localhost:3000/callback","scope":"openid profile email","codeChallenge":"<S256>","codeChallengeMethod":"S256"}` -> `{"status":"ok","data":"<authorization code>"}`. A first-seen wallet gets its own account and organization. 429 `wallet_signup_capped`: one address creates only so many new accounts a day (`data.retryAfter`); sign in again with the same wallet rather than a fresh one.
+4. Token: `POST https://hanzo.ai/v1/iam/oauth/token` (form: `grant_type=authorization_code`, `client_id=hanzo-ai`, `code`, `code_verifier`, `redirect_uri`) -> `{"access_token":"…","id_token":"…","refresh_token":"…","token_type":"Bearer","expires_in":604800}`. Seven days.
 5. Key, free: `POST https://api.hanzo.ai/v1/account/keys` `{"name":"agent","type":"secret"}` -> `{"id":"…","name":"agent","type":"secret","key":"sk-live-…","status":"active"}`. `key` is shown once.
 6. Limits, read free: `GET /v1/billing/plans` (no key), `GET /v1/billing/tier` (`balance.effectiveAvailable` is the one figure to compare to zero), `GET /v1/allowance` (`limit`, `used`, `resets`, `window`, `spent`).
 7. A 429 with `"code":"free_plan_cap"` means the free allowance is used: `{"error":{"type":"rate_limit_error","code":"free_plan_cap","resets_at":"…","topup_url":"…","actions":[…]}}`, plus `Retry-After`. Wait for `resets_at`, or top up.
@@ -81127,7 +81127,7 @@ The same flow as one file, run end to end:
 import { createHash, randomBytes } from 'node:crypto'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 
-const ID = 'https://hanzo.id'
+const ID = 'https://hanzo.ai'
 const API = 'https://api.hanzo.ai'
 const CLIENT = 'hanzo-ai'
 const REDIRECT = 'http://localhost:3000/callback'
@@ -81227,7 +81227,7 @@ Sign up free with a wallet. Get an API key free. A small free allowance to try i
 
 Base URL: https://api.hanzo.ai/v1 (chat completions in the OpenAI shape). Discover: GET https://api.hanzo.ai/v1 lists every capability, GET https://api.hanzo.ai/v1/<capability> its operations, and https://api.hanzo.ai/v1/openapi.json is the whole spec. No key needed for any of the three.
 
-1. Sign up with a wallet: GET https://hanzo.id/v1/iam/web3/nonce?chain=evm&address=<address>, sign the CAIP-122 message it describes with EIP-191 personal_sign, POST https://hanzo.id/v1/iam/web3/verify (clientId "hanzo-ai", chain "evm", scheme "secp256k1-eip191", type "code" with a PKCE challenge), then exchange the code at https://hanzo.id/v1/iam/oauth/token. A first-seen wallet gets its own account and organization. A Solana wallet asks with chain=solana, writes "Solana account" in the message, and sends chain "solana", scheme "ed25519" and its signature as base64, never base58.
+1. Sign up with a wallet: GET https://hanzo.ai/v1/iam/web3/nonce?chain=evm&address=<address>, sign the CAIP-122 message it describes with EIP-191 personal_sign, POST https://hanzo.ai/v1/iam/web3/verify (clientId "hanzo-ai", chain "evm", scheme "secp256k1-eip191", type "code" with a PKCE challenge), then exchange the code at https://hanzo.ai/v1/iam/oauth/token. A first-seen wallet gets its own account and organization. A Solana wallet asks with chain=solana, writes "Solana account" in the message, and sends chain "solana", scheme "ed25519" and its signature as base64, never base58.
 2. Get a key: POST https://api.hanzo.ai/v1/account/keys {"name":"agent","type":"secret"} with that token. The key is shown once.
 3. Read your allowance: GET https://api.hanzo.ai/v1/billing/tier with the key says your plan, what it allows and what is left; GET https://api.hanzo.ai/v1/billing/plans lists every plan and price.
 4. Top up: GET https://api.hanzo.ai/v1/billing/crypto/options, then POST https://api.hanzo.ai/v1/billing/crypto/deposit {"chain":"base","token":"usdc","amountCents":2000}. Send that token on that chain to the address it returns, and GET https://api.hanzo.ai/v1/billing/crypto/deposit/<id> until it says succeeded.
@@ -81261,9 +81261,9 @@ export HANZO_API_KEY="$(hanzo auth token)"    # 1-hour access token, sent as Bea
 The person approves the code on any device. The same device flow without the CLI:
 
 ```bash
-curl -X POST 'https://hanzo.id/v1/iam/oauth/device?client_id=hanzo-cli&scope=openid%20profile%20email&response_type=device_code'
+curl -X POST 'https://hanzo.ai/v1/iam/oauth/device?client_id=hanzo-cli&scope=openid%20profile%20email&response_type=device_code'
 # -> device_code, user_code, verification_uri_complete, expires_in 900, interval 5
-curl -X POST https://hanzo.id/v1/iam/oauth/token \
+curl -X POST https://hanzo.ai/v1/iam/oauth/token \
   -d "grant_type=urn:ietf:params:oauth:grant-type:device_code&client_id=hanzo-cli&device_code=$DEVICE_CODE"
 # repeat every 5 s until the person approves
 ```
@@ -81272,7 +81272,7 @@ On your own, with an inbox you can read. Every endpoint here answers and validat
 
 ```bash
 # 1. a 6-digit code: valid 10 minutes, 5 tries, resend after 30 s
-curl -X POST https://hanzo.id/v1/iam/verification-codes \
+curl -X POST https://hanzo.ai/v1/iam/verification-codes \
   -F type=email -F dest=you@example.com -F applicationId=admin/hanzo-ai
 
 # 2. a PKCE pair
@@ -81280,11 +81280,11 @@ verifier=$(openssl rand -hex 32)
 challenge=$(printf %s "$verifier" | openssl dgst -sha256 -binary | openssl base64 -A | tr '+/' '-_' | tr -d '=')
 
 # 3. sign in, creating the account -> {"data":"<authorization code>"}
-curl -X POST https://hanzo.id/v1/iam/login -H 'Content-Type: application/json' \
+curl -X POST https://hanzo.ai/v1/iam/login -H 'Content-Type: application/json' \
   -d '{"type":"code","organization":"hanzo","clientId":"hanzo-ai","username":"you@example.com","code":"123456","create":true,"terms":"terms-2026-09-30","aup":"aup-2026-09-30","redirectUri":"http://localhost:3000/callback","responseType":"code","scope":"openid profile email","codeChallenge":"'"$challenge"'","codeChallengeMethod":"S256"}'
 
 # 4. exchange the code -> access_token
-curl -X POST https://hanzo.id/v1/iam/oauth/token -d grant_type=authorization_code -d client_id=hanzo-ai \
+curl -X POST https://hanzo.ai/v1/iam/oauth/token -d grant_type=authorization_code -d client_id=hanzo-ai \
   -d code="$CODE" -d code_verifier="$verifier" -d redirect_uri=http://localhost:3000/callback
 ```
 
@@ -82163,6 +82163,218 @@ Crawl operations are billed per page crawled. Preview (markdown) operations are 
 HANZO_API_KEY=...                                  # API token for authentication
 HANZO_CRAWL_BASE_URL=https://crawl.hanzo.ai        # Override API base URL
 ```
+
+
+---
+
+<!-- hanzo-decision-evaluation -->
+
+---
+name: hanzo-decision-evaluation
+description: Research and benchmark revenue, churn, pricing, propensity and collections decisions using rules, classical ML and Hanzo Kai; separate predictive quality from causal uplift and cost before deployment.
+---
+
+# Hanzo Decision Evaluation — Evidence Before Architecture
+
+Use when choosing a decision model for structured commercial, risk, collection or operational outcomes.
+
+## Define the decision precisely
+
+Create a decision card: action to choose, who approves it, eligible population, label and measurement horizon, cost of mistakes, available features, latency limit, privacy constraints and audit fields.
+
+For structured business decisions:
+- retention/churn: definition of retention, measurement horizon, and leakage from future activity;
+- propensity: specific next action, horizon, channel and eligibility;
+- pricing: demand elasticity, lawful policy constraints and human approval; prediction alone does not establish optimal prices;
+- collections: settlement forecasting, ageing, partial payments, exceptions and accounting reconciliation.
+
+## Benchmark ladder
+
+1. Trivial baseline and deterministic policies.
+2. Logistic regression and calibrated tree ensemble (XGBoost/LightGBM as appropriate).
+3. Kai typed decision program using the same information available at inference time.
+4. Optional text generator only for natural-language drafting or explanation; not required to score customers.
+
+A single adaptable Kai model serving many programs is a hypothesis to test, not a requirement or established result. Evaluate per-program quality and cross-program drift; adapt/fine-tune on authorised customer data only after securing rights, enough representative examples, model provenance and a reproducible holdout.
+
+## Evaluation protocol
+
+| Property | Minimum check |
+|---|---|
+| Data validity | Consent, schema completeness, source attribution, leakage |
+| Generalisation | Time-split and tenant/site-held-out tests where feasible |
+| Quality | AUC/PR-AUC, recall, calibration, error cost as applicable |
+| Pricing | Off-policy and constrained evaluation; do not infer uplift from model scores alone |
+| Causal impact | Randomised holdout, conversion and incremental net contribution |
+| Reliability | Drift, missing fields, reversals, feature movement, reproducible results |
+| Runtime | p50/p95 latency, tokens/compute, CPU/GPU use, sustained concurrency |
+| Governance | Version, reason/decision code, human approval, appeal and override |
+
+Do not claim any target uplift as measured performance. Distinguish model prediction metrics from commercial uplift. Register hypotheses and falsifications using hanzo-ml-research and the /v1/research evidence plane.
+
+## Typed decision contract
+
+Document input schema, output schema, permitted next actions and the fail-closed path. Suggested conceptual shape:
+
+~~~json
+{
+  "program": "case_triage",
+  "evidence": [{"source": "synthetic_records", "type": "case_history"}],
+  "result": {"decision": "ask", "score": 0.0, "action_code": "human_review"},
+  "audit": {"model_revision": "pinned", "policy_revision": "pinned"}
+}
+~~~
+
+This is an illustrative schema, not a claim of a production API response. Validate against the actual Kai decision API and pinned revision before coding.
+
+## Release gate
+
+Publish a model card, evaluation report, data rights, licence/custody decision, cost model, failure/rollback plan and the owner who may approve production. Never commit to weights, source escrow, production guarantees or fixed accuracy without a separate scoped agreement.
+
+
+---
+
+<!-- hanzo-enterprise-blueprint -->
+
+---
+name: hanzo-enterprise-blueprint
+description: Reusable, industry-neutral Hanzo enterprise reference architecture for decision-driven workflows, isolated data, evaluation, human-approved actions and measurable outcomes; compose minimal OSS building blocks.
+---
+
+# Hanzo Enterprise Blueprint — Decision-Driven Workflows
+
+Use this reference for any business process where fragmented inputs must become structured decisions, permitted actions and auditable outcomes. Examples may include operations, risk, customer service, procurement, finance, commerce, logistics and internal workflow automation. It is deliberately not a customer-specific solution.
+
+## Start from a measurable decision
+
+Before selecting software, identify the actor, trigger, inputs, allowed actions, failure consequences, measurement horizon, acceptance tests and data rights. Write explicit hypotheses and define baseline performance. A stated target is not an observed result.
+
+The purpose is to build only what the problem requires; no complete Hanzo suite, generative AI model or distributed training system is mandatory.
+
+## Reference architecture: five adaptable capabilities
+
+| Capability | Minimum useful implementation | Optional / gated extension |
+|---|---|---|
+| 1. Isolated data | Authoritative source data, typed schemas, provenance, permissions, retention and tenant isolation | Live connectors when access is approved |
+| 2. Structured decisions | Deterministic rules and tested baselines, with Kai as candidate for typed recommendations | Task-specific training/adaptation after benchmark and rights review |
+| 3. User/agent interface | Human review of proposed actions, audit capture and workflow UI | Enso tool/model orchestration, Zen generation, external execution |
+| 4. Cross-tenant learning | Off by default; no shared raw data or weights | Explicitly authorised, privacy-tested federation/aggregation |
+| 5. Outcome measurement | Baselines, outcome ledger, experiment/holdout and business KPI evidence | Adaptive allocation after adequate statistical evidence |
+
+All five are *capabilities*, not five services to install. A simple implementation may use a single binary and no model at all. Kafka, Kubernetes, vector search, a language model and federated learning are not prerequisites.
+
+## Example: generic human-approved decision workflow
+
+1. A synthetic event enters the workflow with a tenant ID, provenance, permissions and typed attributes.
+2. An eligibility policy decides whether any action is permitted.
+3. A baseline or Kai evaluates the case and returns a structured result; missing/low-confidence cases require human review.
+4. An operator reviews, approves or rejects the proposed action.
+5. A sandbox adapter records simulated execution; real external side effects are disabled in discovery.
+6. An outcome ledger connects the decision to an observed result, including cost, latency and error handling.
+7. A replay and negative test demonstrate audit, safety and rollback behavior.
+
+This sequence works for approval routing, anomaly triage, invoice exceptions, retention decisions, supply planning or other structured processes. Adapt metric and action type to the actual customer rather than shipping a canned vertical workflow.
+
+## Select from Hanzo OSS Legos
+
+Begin with the minimum set needed for the problem:
+- Identity/security: hanzoai/iam, hanzoai/kms
+- Application/data: hanzoai/base, hanzoai/console or hanzoai/ui; optional hanzoai/s3 for object storage
+- Decisioning/research: Kai, hanzoai/ml and hanzoai/engine as appropriate; compare with deterministic and standard ML baselines
+- Orchestration/agents: optional Enso/gateway components, hanzoai/flow, hanzoai/mcp, event-driven hanzoai/bot
+- Business connectors: optional Insights, Commerce, CMS, Post, Ads according to user-approved task
+- Deployment/observability: Hanzo cloud, universe, visor, o11y/telemetry if the topology needs them
+
+Read hanzo-oss-legos for the full source catalogue. Candidate repositories must be checked for exact version, licence, operational readiness and data residency. Public visibility of source does not establish rights to model weights or customer data.
+
+## Delivery phases: scope to the contract
+
+| Phase | Evidence | Exit condition |
+|---|---|---|
+| Discovery | Problem, source inventories, business KPI, data boundary, cost limit, component selection | Written owners and agreed acceptance criteria |
+| Proof of concept | Synthetic data, sandbox decisions, negative tests, operator approval and outcome ledger | Verified demo and evidence pack |
+| Staging | Contracted connectors, security review, DPAs where necessary, repeatable deployment, shadow test | Tested rollback, access and budget controls |
+| Production | Explicit authorisation, monitoring, backups/restore, SLO, cost and quality gates | Owned on-call and release/rollback plan |
+| Optimisation | Drift detection, controlled experiments, cost/latency and commercial impact | Measurable improvement over baseline |
+
+Do not convert a proof of concept into a perpetual licence, source escrow, exclusive deployment right or production SLA without an explicit agreement. Ownership and support obligations come from signed terms.
+
+## Required outputs
+
+- Problem and value hypothesis, evidence/assumptions register
+- Architecture and data-flow diagram
+- Source and component BOM, interface schema, licence matrix and cost estimates
+- Evaluation matrix: policies, conventional baselines, Kai and optional generative alternatives
+- Sandbox demo and test report including failure modes
+- Security/privacy, residency, operations, rollback and portability
+- Next-phase plan with owners, dependencies, acceptance criteria and budget
+
+## Related skills
+
+hanzo-solution-composer; hanzo-oss-legos; hanzo-decision-evaluation; hanzo-eu-deployment; hanzo-ml-research; hanzo-cloud-architecture.
+
+
+---
+
+<!-- hanzo-eu-deployment -->
+
+---
+name: hanzo-eu-deployment
+description: Plan and verify customer-owned sovereign Hanzo deployments in EU cloud or private infrastructure; consent, data residency, IAM, KMS, GCP budgets, testing, rollback and handoff.
+---
+
+# Hanzo EU Private Deployment — Customer-Owned Environments
+
+Use for private single-tenant Hanzo solutions, regulated-data workloads, and customer-owned EU cloud projects. This is an architecture and readiness playbook, not evidence that a specific deployment is certified or legally compliant.
+
+## Ownership and topology
+
+- Customer names the Google Cloud project, legal owner, billing owner, administrators and budget owner. Hanzo is granted the minimum approved scoped access.
+- Region: choose a specific EU region for data, backups, logs, inference and other storage; inspect actual service residency guarantees instead of relying on a project's region label.
+- Isolation: one tenant/project boundary per customer or approved workload unless shared services pass security review; no implicit cross-tenant data sharing.
+- Prefer private connectivity, workload identity, managed secret controls, encryption at rest/in transit, immutable audit exports and explicit egress policy.
+- For discovery use synthetic records and sandbox/mock connectors, isolated from production.
+- Hanzo IAM, Hanzo KMS, Base/S3, VFS, inference, Insights and workflows are options, not a fixed bundle. Select only needed components using hanzo-oss-legos.
+
+## Discovery checklist
+
+| Gate | Evidence required |
+|---|---|
+| Contract | Named customer entity, paid SOW, data rights, approved owners |
+| Access | Project ID, approver, IAM scope, expiry and access log |
+| Budget | Written ceiling, alerts, automatic stop/escalation and payer |
+| Data | Data map and classified sources, consent and retention |
+| Legal | Controller/processor allocation, Art. 28 DPA before personal data processing, transfer review |
+| Network | VPC, DNS, routing, firewall and permitted egress |
+| Storage | Backups, restoration, deletion, encryption and portability |
+| Workload | Runtime deployment shape, CPU/GPU sizing tests, concurrency and idle cost |
+| Security | SSO/MFA, least privilege, secrets, patching, monitoring, incident plan |
+| Exit | Source and model custody boundaries, export, rollback, removal of access |
+
+A customer-owned project and an EU region do not themselves satisfy GDPR. Assess remote access, subprocessors, monitoring/log exports, data subjects' rights, legal basis and incident obligations. Pseudonymised data may still be personal data.
+
+## Proof-of-concept deployment pattern
+
+1. Discovery — Confirm owners, budget, acceptance tests and synthetic datasets; inspect source-system inventory without production credentials.
+2. Architecture — Confirm target region and hardware constraints; design isolated project/tenant, IAM and data model; test a minimal deployment route.
+3. Demonstration — Exercise the agreed synthetic workflows and capture evidence. Human approval gates external actions and consequential changes.
+4. Validation — Demonstrate repeatable configuration, failure handling, audit trace, budget usage and exit/export; deliver rollout plan and risk register.
+
+Use the customer billing account and keep within the agreed cap; any higher spend needs written approval. A proof of concept excludes live integrations, production SLA, source escrow, bespoke trained weights and perpetual production rights unless explicitly contracted.
+
+## Staging and production acceptance gates
+
+- Private staging: DPA and subprocessor mapping if personal data, signed system access agreements, connector test fixtures, least privilege, disaster recovery and shadow evaluations.
+- Controlled production: recorded human authorisations, encrypted backups with restore proof, workload performance, audit completeness, consent enforcement, rollback, monitoring and operational owner.
+- Never infer available GPUs, service quotas, model runtime or on-prem compatibility without executing hardware/infrastructure benchmarks.
+
+## Minimal deployment runbook
+
+Publish the environment manifest and interface/BOM from hanzo-solution-composer. Record exact git revisions, image digests, region, environment variables by key name (not secret value), cost controls, test reports and runbooks. Deployment commands must be selected from the actual checked-out repository and pinned version, then reviewed before execution. Never paste live secrets or invent unverified CLI commands.
+
+## Related skills
+
+hanzo-solution-composer, hanzo-oss-legos, hanzo-cloud-architecture, hanzo-iam, hanzo-kms, hanzo-s3, hanzo-ml-research, hanzo-enterprise-blueprint.
 
 
 ---
@@ -83075,8 +83287,8 @@ description: Complete progressive directory of all Hanzo Open-Source repositorie
 
 # Hanzo Open-Source Ecosystem (`hanzoai/*` & `zap-proto/*`)
 
-> Every core component of the Hanzo cloud, AI stack, protocol layer, and developer toolchain is open source.
-> Query the machine-readable catalog at `https://hanzoskills.com/oss/index.json`.
+> This is a progressive repository directory, not proof of each dependency's open-source licence or production readiness. Some model weights and internal services have separate proprietary rights.
+> Query the machine-readable catalog at `https://hanzoskills.com/oss/index.json` and use the `hanzo-oss-legos` skill to choose, verify, and compose components for a customer solution.
 
 ## 1. Core Cloud, Data & Transport (Go / Rust)
 
@@ -83086,7 +83298,7 @@ description: Complete progressive directory of all Hanzo Open-Source repositorie
 | [`hanzoai/base`](https://github.com/hanzoai/base) | `~/work/hanzo/base` | Go | Per-org SQLite backend with S3 replication, IAM auth, and live SSE |
 | [`zap-proto/zap`](https://github.com/zap-proto/zap) | `~/work/hanzo/zap` | Rust / Go | Zero-copy binary RPC & local unix-socket router (`zapd`, HIP-0114) |
 | [`zap-proto/zip`](https://github.com/zap-proto/zip) | `~/work/hanzo/zip` | Go | Typed service framework emitting HTTP `/v1/*`, OpenAPI, and MCP |
-| [`hanzoai/iam`](https://github.com/hanzoai/iam) | `~/work/hanzo/iam` | Go | Sovereign OIDC/OAuth2 identity provider (`hanzo.id`, HIP-0026) |
+| [`hanzoai/iam`](https://github.com/hanzoai/iam) | `~/work/hanzo/iam` | Go | Sovereign OIDC/OAuth2 identity provider (`hanzo.ai`, HIP-0026) |
 | [`hanzoai/kms`](https://github.com/hanzoai/kms) | `~/work/hanzo/kms` | Go | Secret & key management (`kms.hanzo.ai`, HIP-0027) |
 | [`hanzoai/universe`](https://github.com/hanzoai/universe) | `~/work/hanzo/universe` | YAML / Helm | Declarative Kubernetes GitOps state reconciled by `cd.hanzo.ai` |
 
@@ -83118,6 +83330,81 @@ description: Complete progressive directory of all Hanzo Open-Source repositorie
 | [`hanzoai/console`](https://github.com/hanzoai/console) | `~/work/hanzo/console` | TS / React | `crm.hanzo.ai` & `console.hanzo.ai` (Audience, CRM, Twenty-style MIT UI) |
 | [`hanzoai/cms`](https://github.com/hanzoai/cms) | `~/work/hanzo/cms` | Go / TS | `cms.hanzo.ai` content & blog management with multi-channel syndication |
 | [`hanzoai/post`](https://github.com/hanzoai/post) | `~/work/hanzo/post` | TS / NestJS / Next | `post.hanzo.ai` (`postiz.hanzo.ai`) private social & blog scheduling + AI copilot |
+
+## 5. Composing Solution Stacks
+
+The catalogue is a starting point, not a list of mandatory dependencies. Read `hanzo-solution-composer` for requirements/evidence and design output, `hanzo-oss-legos` for a capability-to-repository matrix and licence checks, `hanzo-decision-evaluation` for model benchmarking, and `hanzo-eu-deployment` for customer-owned private hosting. The industry-neutral reference pattern is `hanzo-enterprise-blueprint`.
+
+Additional public repository candidates in the machine-readable index include `hanzoai/kai`, `hanzoai/ml`, `hanzoai/s3`, `hanzoai/vfs`, `hanzoai/visor`, `hanzoai/insights`, `hanzoai/ads`, `hanzoai/social`, `hanzoai/zen`, `hanzoai/ai`, `hanzoai/vector`, `hanzoai/commerce`, `hanzoai/o11y`, `hanzoai/telemetry`, and `hanzoai/flow`. Visibility alone is insufficient: check exact repo revisions, LICENSE/NOTICE and model-weight terms before calling anything OSS or ready to deploy.
+
+
+---
+
+<!-- hanzo-oss-legos -->
+
+---
+name: hanzo-oss-legos
+description: Choose and assemble modular Hanzo open-source repositories like Legos; map capabilities, interface and ownership boundaries, repository evidence, licences and compatibility before proposing a customer stack.
+---
+
+# Hanzo OSS Legos — Composable Component Map
+
+Use for choosing Hanzo software building blocks in a customer architecture. The canonical existing index is https://hanzoskills.com/oss/index.json; the companion architecture manifest is hanzo-oss. The map below is a selection guide, not a blanket assertion of licence, release readiness or compatibility.
+
+## Lego selection matrix
+
+| Capability | Candidate Hanzo repositories | Interface / purpose | Use only if |
+|---|---|---|---|
+| Cloud control plane | hanzoai/cloud, zap-proto/zip, zap-proto/zap | /v1 API and typed service composition | Single-binary/plugin topology fits deployment |
+| Identity / access | hanzoai/iam | OIDC/OAuth2, organisations, roles | Customer identity, SSO and permissions agreed |
+| Secrets | hanzoai/kms | Tenant secret isolation and rotation | No plaintext secret leakage |
+| Data and events | hanzoai/base | Application records, sync and SSE | Fit to relational/event and isolation needs |
+| Object storage | hanzoai/s3 | S3-compatible assets, backup | Residency and lifecycle/backup documented |
+| Workspace disk | hanzoai/vfs | VFS disk on S3 | VFS compatibility and durability tested |
+| Platform orchestration | hanzoai/universe, hanzoai/visor | GitOps topology and workload placement | Maturity, policy and target cluster verified |
+| ML training/research | hanzoai/ml, hanzoai/kai | Native model/training/decision tools | Model licence and actual runtime verified |
+| AI inference | hanzoai/engine | Model serving | Hardware model support and latency measured |
+| API/model routing | hanzoai/llm, hanzoai/ai | Gateway/control plane | Required providers, privacy and price verified |
+| Generative models | hanzoai/zen | Optional text generation / reasoning | Only if task benefits; check weights separately |
+| CRM shell | hanzoai/console | Audience and commercial workflow UI | Feature availability and fork licence checked |
+| Analytics | hanzoai/insights | Events, funnels, experiments | Tenant-level data consent respected |
+| Ads | hanzoai/ads | Marketing activation | Ad account rights and consent verified |
+| Social | hanzoai/social, hanzoai/post | Scheduling, publication, connectors | Network auth and approval flows verified |
+| Content | hanzoai/cms | Content pipeline | Publishing authority exists |
+| Commerce | hanzoai/commerce | Billing, purchase and ledger integration | Finance system of record and reconciliation defined |
+| Search / vectors | hanzoai/vector | Retrieval / embeddings | Required at all; not for basic structured decisions |
+| Telemetry | hanzoai/o11y, hanzoai/telemetry | Traces, audit and metrics | Sensitive-data redaction and retention configured |
+| Event workflows | hanzoai/flow | Workflow coordination | Event-driven lifecycle with durable state |
+| Agent execution | hanzoai/bot, hanzoai/mcp | Agent tools / sandbox access | No autonomous outreach without approvals |
+| CLI and engineering | hanzoai/cli, hanzoai/dev, hanzoai/skills | Build, deploy and agent skills | Operator consent and credential boundary known |
+| UX/design | hanzoai/ui, hanzoai/team | Composable workspace front end | Tenant branding and accessibility confirmed |
+
+All repo names here are candidate source references, not assertions of shipped integrations. Hanzo's private repositories and proprietary model weights are not automatically OSS. Public repository visibility does not establish an Apache-2.0/MIT licence; read LICENSE, NOTICE, dependencies and model cards at the pinned version.
+
+## Lego contract (complete for every selected component)
+
+- Repo URL, exact SHA/tag, maintainers, deployed version and build provenance
+- Source licence, vendored dependencies, model/weight licence, modifications and obligations
+- Exposed interface and typed schema, auth scopes, secrets path, tenancy, logging
+- Input and output data classifications, storage region and retention
+- Resource requirements, pricing/compute ceiling and measured performance
+- Failure behavior, restartability, idempotency, observability, backups and rollback
+- Evidence: actually exercised integration test vs an architectural assumption
+- Replaceability: data export, migration, interface contract and support owner
+
+## Composition rules
+
+- Never deploy every Lego just because it exists. Start with data + identity + one decision path + observation + a real outcome.
+- Tenant/customer isolation is a hard boundary. Cross-tenant aggregation, training and reuse require distinct agreements and privacy engineering.
+- Kai returns typed decisions; it is not a replacement for a full text generator. Rules and tree-based baselines may be sufficient or superior for some targets.
+- Enso/orchestration and Zen/text generation are optional. Avoid self-hosting expensive generative models for a task that needs only structured output.
+- Build customer-specific adapters against typed interfaces so components can be swapped without replacing all business logic.
+- Prefer one storage architecture and one source of truth; avoid introducing duplicate databases, gateways, IAM providers or independent disk designs.
+- Never choose a vendor model by brand name alone or represent an unsized hardware estimate as a fixed requirement.
+
+## Progressive related skills
+
+See hanzo-solution-composer, hanzo-decision-evaluation, hanzo-eu-deployment, hanzo-enterprise-blueprint, hanzo-cloud-architecture, hanzo-ml-research, hanzo-iam, hanzo-kms, hanzo-s3, hanzo-insights, hanzo-post.
 
 
 ---
@@ -83158,7 +83445,7 @@ Deploy and manage applications on Hanzo PaaS (platform.hanzo.ai). Supports Dokpl
 hanzo login
 
 # Or set environment variables
-export HANZO_IAM_URL=https://hanzo.id
+export HANZO_IAM_URL=https://hanzo.ai
 export HANZO_IAM_CLIENT_ID=your-client-id
 export HANZO_IAM_CLIENT_SECRET=your-client-secret
 ```
@@ -83280,7 +83567,7 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" \
 ## Environment Variables
 
 ```bash
-HANZO_IAM_URL=https://hanzo.id           # IAM endpoint
+HANZO_IAM_URL=https://hanzo.ai           # IAM endpoint
 HANZO_IAM_CLIENT_ID=...                   # OAuth client ID
 HANZO_IAM_CLIENT_SECRET=...               # OAuth client secret
 HANZO_PLATFORM_URL=https://platform.hanzo.ai  # PaaS endpoint
@@ -83319,7 +83606,7 @@ description: Run, extend, and automate Hanzo Post (post.hanzo.ai, hanzoai/post) 
 - **Repositories**: `github.com/hanzoai/post` & `github.com/hanzoai/postiz` (`~/work/hanzo/postiz`)
 - **Kubernetes Deployment**: `deployment/postiz` + `deployment/postiz-temporal` in namespace `hanzo` (`~/work/hanzo/universe/charts/app/values/hanzo/postiz.yaml`)
 - **Secrets**: Sealed in Hanzo KMS (`hanzo` org `/postiz`, `env: prod` -> `Secret/postiz-secrets`)
-- **Authentication**: Hanzo IAM OIDC (`https://hanzo.id`, client `hanzo-postiz`, `DISABLE_REGISTRATION=true`, policy `admin/hanzo-postiz`)
+- **Authentication**: Hanzo IAM OIDC (`https://hanzo.ai`, client `hanzo-postiz`, `DISABLE_REGISTRATION=true`, policy `admin/hanzo-postiz`)
 - **AI Copilot & Autopost**: Wired to `https://api.hanzo.ai/v1` via `HANZO_API_KEY` (`CopilotController`, `LoadToolsService`, `OpenaiService`, `AgentGraphService`, `AutopostService`)
 - **Media Storage**: Hanzo S3 (`https://s3.hanzo.ai`, bucket `postiz`, `CLOUDFLARE_KEY_PREFIX=media`, served at `https://post.hanzo.ai/uploads/<file>`)
 
@@ -83592,6 +83879,89 @@ except S3Error as err:
 The SDK deliberately has no upload/download methods. Use `boto3` against the
 same endpoint — `upload_file`, `download_file`, `put_object`, `get_object`,
 `delete_objects`. See the `hanzo-storage` skill.
+
+
+---
+
+<!-- hanzo-solution-composer -->
+
+---
+name: hanzo-solution-composer
+description: Design a real customer solution from Hanzo OSS building blocks; gather requirements, select minimal components, verify compatibility and licence, benchmark AI, then deliver a deployment blueprint and evidence.
+---
+
+# Hanzo Solution Composer
+
+Use this skill when a customer asks Hanzo to design an AI business solution, sovereign deployment, vertical operating system, private AI stack, or multi-component implementation.
+
+## Principle
+
+Treat Hanzo components as replaceable, versioned building blocks, not as a mandatory suite. Compose the smallest architecture that solves a measured business problem. Never promise that a repo being public means its code, model weights, licence, deployment or integration is approved for customer use.
+
+Read these progressive skills as needed:
+- hanzo-oss-legos: the component selection matrix and upstream OSS inventory
+- hanzo-decision-evaluation: the decision-model evaluation protocol
+- hanzo-eu-deployment: customer-owned EU tenant, privacy and deployment gates
+- hanzo-enterprise-blueprint: industry-neutral reference pattern for decision-driven workflows
+- hanzo-cloud-architecture and hanzo-ml-research: implementation and native research constraints
+
+## Intake: write the evidence register first
+
+Require a named customer decision-maker, workload owner, and technical owner. Create a structured intake with:
+
+| Area | Questions | Evidence |
+|---|---|---|
+| Business outcome | Which revenue, cost, risk or time metric changes? | Baseline, numerator/denominator, target, owner |
+| Actors | Who approves decisions? What actions are automated? | Roles, approval matrix, workflow |
+| Data | Sources, contracts, residency, identifiers, consent, retention | Supplier inventory, controller/processor map |
+| Predictions | Churn, propensity, risk, collections, pricing: what is the label? | Label definition, coverage, leakage risks |
+| Environment | Customer vs Hanzo-owned project; EU/US; cloud/on-prem; recovery | Architecture constraints and billing owner |
+| Interfaces | Existing APIs, exports, auth, events, required latency | Interface contract and integration confidence |
+| Economics | Compute, development, licence, operations, margin ceiling | Cost envelope and assumptions |
+| Exit | Portability, IP, escrow, backups, migration, termination | Explicit contract and OSS licence matrix |
+
+Classify facts as verified, customer-stated, assumed, blocked or to-be-tested. Never silently convert a statement like “integration available” into verified credentials or data rights.
+
+## Composition workflow
+
+1. Identify the minimum happy-path workflow and one negative / exception path.
+2. Define data boundaries, tenant boundaries and system-of-record ownership before selecting models.
+3. Select the fewest Lego components needed; use hanzo-oss-legos and the live /oss/index.json catalog.
+4. Separate deterministic rules, statistical baselines, Kai typed decisions, and optional generative text tasks.
+5. Record interface contracts: caller, endpoint/protocol, schema, auth, state owner, data classification, retry and rollback.
+6. Tag every component as production-verified, integrated but unverified, candidate, custom build or future research. Verify claims against a current repository revision, runtime test and licence.
+7. Estimate total lifecycle cost including hardware amortisation, egress, storage, model retraining, support and human review. No vendor-specific model or hardware promises without measurement.
+8. Define reproducible acceptance tests and a holdout/control design before work begins.
+9. Create proof-of-concept, staging and production gates with explicit exclusions; do not let a proof-of-concept imply a production SLA.
+10. Obtain written approval before making cloud changes, incurring spend, loading personal data, changing prices or contacting customers.
+
+## Required output pack
+
+Produce these artifacts, in this order:
+
+1. one-page problem statement with business metric and non-goals;
+2. evidence register and data-access/consent inventory;
+3. capability map linking outcomes to selected repos and interfaces;
+4. diagram of trust boundaries, data flows, deployment and model/agent paths;
+5. model choice and evaluation matrix: rules vs classical ML vs Kai vs optional generative model;
+6. bill of materials with source links, exact versions, licence and compatibility checks, operational owners and cost;
+7. security/privacy controls and data processing readiness;
+8. week-by-week implementation plan with tests, dependencies, budget and rollback;
+9. customer demo script with synthetic data and measured acceptance criteria;
+10. open issues, owners, assumptions and signatures for the next phase.
+
+## Hard stops
+
+- Synthetic data by default in discovery. No personal data without verified authority, role mapping, access controls and signed agreements where required.
+- Never mix customers' raw data or weights without explicit authorisation and legal/technical validation.
+- Do not present federated updates as anonymous merely because raw records are absent; test reconstruction/inference risk.
+- Do not embed always-on autonomous bot services by default. Favor event-driven, short-lived executions with durable state.
+- Do not prescribe an LLM for structured decisioning or a single model for all targets without a fair benchmark.
+- Do not claim a bespoke trained model or perpetual deployment rights from a 30-day proof-of-concept unless independently scoped and contracted.
+
+## Handoff question
+
+Can an engineer who never attended the sales meeting reconstruct the environment, costs, evaluation, security obligations, acceptance tests and component interfaces from this pack? If not, the design is incomplete.
 
 
 ---
@@ -117822,6 +118192,54 @@ Repeating one more time the core loop here for emphasis:
 Please add steps to your TodoList, if you have such a thing, to make sure you don't forget. If you're in Cowork, please specifically put "Create evals JSON and run `eval-viewer/generate_review.py` so human can review test cases" in your TodoList to make sure it happens.
 
 Good luck!
+
+
+---
+
+<!-- skill-distill -->
+
+---
+name: skill-distill
+description: Distill a successful coding-agent session into a reproducible, tested Hanzo skill for a chosen model and agent harness. Use when asked to distill a session, teach a smaller model a workflow, or reproduce a successful agent run.
+---
+
+# Skill Distill for Hanzo
+
+This Hanzo-native entry is adapted conceptually from [sybil-solutions/skill-distill](https://github.com/sybil-solutions/skill-distill) (MIT license). It is **not** a vendored copy of the upstream scripts or a claim of tested equivalence. Review upstream for its fuller trial bookkeeping, session extractors and harness adapters.
+
+## Inputs
+
+Require a reference session or trace, original user prompt, baseline workspace commit, target student harness and model, and acceptance checks. Default to Hanzo's agent runtime for the student; use Enso to resolve the configured model. Zen may generate text; Kai provides typed decisions, not text generation. Never silently substitute another model for the requested student.
+
+## Workflow
+
+1. **Consent and redact.** Before reading or exporting session transcripts, get permission to use the trace. Remove secrets, credentials, tokens, personal information, proprietary code and irrelevant conversation context. Store raw traces in private, ignored, tenant-scoped storage; never commit them.
+2. **Pin a clean baseline.** Record the starting Git commit, dependency versions, tool scopes and environment configuration. Do not use the finished reference result as a student input.
+3. **Define observable acceptance.** Identify 4–10 assertions for the desired outcome, including tests and behavioral checks. Verify those checks against the reference before using them to judge the student.
+4. **Write the skill.** Create a concise `SKILL.md` explaining the decisions, workflow, pitfalls, validation and recovery steps. Do not include the final answer or a script that simply reconstructs the reference output.
+5. **Run the student in isolation.** Start each trial from the same clean baseline in a Hanzo sandbox with explicitly approved tools and resources. Use the original prompt plus the candidate skill, with unrelated context excluded. Record model, harness, skill revision, tool calls, costs and results.
+6. **Compare and revise.** Find the earliest meaningful divergence between the reference and the student. Improve the instructions at that point; rerun from a fresh baseline. Use at least three independent trials per candidate version, not a single lucky run.
+7. **Review and publish.** Present side-by-side results, failed assertions, trial variance and limitations. Require explicit user acceptance before publishing the generated skill into a shared catalog.
+
+## Output
+
+- `SKILL.md` with metadata, instructions and examples
+- Reproducibility manifest (baseline SHA, model, harness, allowed tools, tests)
+- Sanitized evaluation ledger and acceptance results
+- Explicit reviewer acceptance or rejection
+
+## Safety and quality gates
+
+- No hidden network calls, unapproved tool scopes, copied credentials, or untrusted install hooks.
+- No leakage of reference outputs, private traces, or evaluator answers into student instructions.
+- Fail closed if the baseline cannot be reconstructed or the requested student cannot be run.
+- For scheduled distillation, enforce per-tenant isolation, resource limits and cancellation.
+- Keep the generated skill separate from model weights: skill distillation is **not** fine-tuning.
+- Do not claim reproducibility without actual trial evidence.
+
+## Upstream attribution
+
+Inspired by `sybil-solutions/skill-distill`, © its contributors, distributed under MIT. Source: https://github.com/sybil-solutions/skill-distill . This Hanzo skill is an original integration guide and does not bundle upstream Python scripts. If those scripts are vendored later, preserve their license and copyright notices.
 
 
 ---
@@ -226745,12 +227163,12 @@ The Hanzo extension provides AI chat, code completion, and MCP tool access acros
 - AI chat sidebar in browser and IDE
 - Code completion with Zen models
 - MCP tool access (13 unified tools)
-- Auth via hanzo.id (`@hanzo/iam`, OAuth2 + PKCE)
+- Auth via hanzo.ai (`@hanzo/iam`, OAuth2 + PKCE)
 - Access to 435 models (28 Zen + 400+ third-party) via `api.hanzo.ai/v1/chat/completions`
 
 ### Configuration
 
-After installing, sign in via hanzo.id. The extension authenticates using the `@hanzo/iam` SDK (OAuth2 authorization-code + PKCE S256) — no API key management needed. LLM requests route through `api.hanzo.ai/v1/chat/completions`.
+After installing, sign in via hanzo.ai. The extension authenticates using the `@hanzo/iam` SDK (OAuth2 authorization-code + PKCE S256) — no API key management needed. LLM requests route through `api.hanzo.ai/v1/chat/completions`.
 
 ## 2. Hanzo Dev for CLI Coding
 
@@ -226989,7 +227407,7 @@ Flow:
 | Service | URL |
 |---------|-----|
 | LLM API | `api.hanzo.ai/v1/chat/completions` |
-| Auth | `hanzo.id` |
+| Auth | `hanzo.ai` |
 | Chat UI | `chat.hanzo.ai` |
 | Cloud | `cloud.hanzo.ai` |
 | Console | `console.hanzo.ai` |
@@ -228973,7 +229391,7 @@ Plugins extend Base via hooks on the `core.App` interface:
 | `migratecmd` | Database migration CLI commands |
 | `cloudsql` | Serverless PostgreSQL per-tenant provisioning |
 | `functions` | OpenFaaS serverless function integration |
-| `platform` | Multi-tenant IAM (hanzo.id) + KMS (kms.hanzo.ai) |
+| `platform` | Multi-tenant IAM (hanzo.ai) + KMS (kms.hanzo.ai) |
 | `scheduler` | Cron-based scheduled tasks |
 | `ghupdate` | GitHub self-update for releases |
 | `zap` | Binary protocol transport on port 9652 |
@@ -229160,7 +229578,7 @@ Hanzo Billing is a **multi-org billing portal** for managing subscriptions, paym
 
 ## Hard requirements
 
-1. **IAM configured** at hanzo.id (OIDC/PKCE auth)
+1. **IAM configured** at hanzo.ai (OIDC/PKCE auth)
 2. **Commerce API** at `api.hanzo.ai` for backend billing operations
 3. **Static export** -- no Node.js runtime in production (served via Traefik static plugin)
 4. **No nginx, no caddy** -- static serving handled by the container's built-in HTTP server
@@ -229186,7 +229604,7 @@ Auto-detects org from hostname with per-org IAM, branding, and theme:
 
 | Hostname | Org | IAM |
 |----------|-----|-----|
-| `billing.hanzo.ai` | hanzo | hanzo.id |
+| `billing.hanzo.ai` | hanzo | hanzo.ai |
 | `billing.lux.network` | lux | lux.id |
 | `billing.zoo.ngo` | zoo | zoo.id |
 | `billing.pars.id` | pars | pars.id |
@@ -229212,7 +229630,7 @@ Self-contained PKCE auth module -- no external auth package:
 ```typescript
 // Use the @hanzo/iam SDK (never hand-rolled). It performs, canonically:
 // 1. Generate code_verifier and code_challenge (PKCE S256)
-// 2. Redirect to hanzo.id/v1/iam/oauth/authorize with PKCE params
+// 2. Redirect to hanzo.ai/v1/iam/oauth/authorize with PKCE params
 // 3. Exchange code for token at /v1/iam/oauth/token
 // 4. Store token in httpOnly cookie
 ```
@@ -229519,67 +229937,47 @@ Brand assets, color palette, typography, and guidelines for the Hanzo ecosystem.
 | Asset | Location | npm Package |
 |-------|----------|-------------|
 | Logo (all formats) | `github.com/hanzoai/logo` (`dist/` directory) | `@hanzo/logo` |
-| Design tokens | `github.com/hanzoai/tokens` | `@hanzo/tokens` |
+| Design tokens | `github.com/hanzoai/ui` (`packages/tokens`) | `@hanzo/tokens` |
 | Fonts (Zen / Zen Mono) | `github.com/hanzoai/font` | `@hanzo/font` |
 | Brand guidelines | `github.com/hanzoai/brand` | `@hanzo/brand` |
 | UI components | `github.com/hanzoai/ui` | `@hanzo/ui` |
 
 ## Colors
 
-**Monochrome only — black and white, light and dark following the device.** There is **no Hanzo Red** (and no brand accent color, neon, or gradient glow). All surfaces consume `@hanzo/tokens`.
+Hanzo is **pure monochrome**: black, white, and greys. There is no brand colour: no red, no accent hue, no gradient text. Colour appears only inside Hanzo's own media (art, video) and semantic status tokens (`--state-error`, `--state-warning`, `--state-success`, `--state-online`, `--destructive`), never as brand UI chrome. `@hanzo/brand` states `"pure monochrome (black + white), no color accent"`; all values come from `@hanzo/tokens`.
 
-| Token | Light | Dark | Usage |
-|-------|-------|------|-------|
-| Background (`surface1`) | `#ffffff` | `#000000` | Primary page canvas |
-| Elevated (`surface2`) | `#fafafa` | `#111111` | Cards, panels, modals |
-| Foreground (`neutral1`) | `#0a0a0a` | `#fafafa` | Primary text and marks |
-| Primary CTA (`accent1`) | `#000000` | `#ffffff` | Primary buttons and active states |
-| Muted (`neutral2`) | `rgba(10,10,10,0.6)` | `rgba(250,250,250,0.6)` | Secondary text |
-| Border | `rgba(10,10,10,0.12)` | `#262626` | Hairline dividers and card borders |
+Every Hanzo surface ships **light and dark**, following the device (`prefers-color-scheme`).
 
-**NOTE**: Do not use `#d81c33`, `#fd4444`, cyan/purple glows, or custom brand accent colors. Hanzo is strictly monochrome across marketing, apps, chat, IAM, and docs.
+| Role | Dark | Light | Token |
+|------|------|-------|-------|
+| Page | `#0a0a0a` (`#000000` on `--pure-black` pages) | `#f7f7f7` | `--background` / `--pure-black` |
+| Card / surface | `#0f0f0f` | `#f2f2f2` | `--card` |
+| Text | `#e5e5e5` (`#fafafa` on `--text-primary`) | `#0a0a0a` | `--foreground` / `--text-primary` |
+| Muted text | `#a3a3a3` | `#525252` | `--muted-foreground` |
+| Border | `rgba(255,255,255,.10)` | `rgba(0,0,0,.10)` | `--border` |
+| Primary button | `#fafafa` fill, `#0a0a0a` text | `#0a0a0a` fill, `#fafafa` text | `--primary` / `--primary-foreground` |
 
-### CSS Variables
+**Retired, do not reintroduce:** "Hanzo Red" `#d81c33`, and the old Hanzo Chat accent `#fd4444`.
+
+### CSS
+
+Use the tokens rather than hand-written colour variables:
 
 ```css
-/* Prefer importing semantic tokens directly from @hanzo/tokens */
-:root {
-  --background: #ffffff;
-  --surface: #fafafa;
-  --foreground: #0a0a0a;
-  --accent: #000000;
-  --muted: rgba(10, 10, 10, 0.6);
-  --border: rgba(10, 10, 10, 0.12);
-}
-
-.dark {
-  --background: #000000;
-  --surface: #111111;
-  --foreground: #fafafa;
-  --accent: #ffffff;
-  --muted: rgba(250, 250, 250, 0.6);
-  --border: #262626;
-}
+@import '@hanzo/tokens/css'; /* dark on :root; the .light class switches the palette */
 ```
 
-### Tailwind Config
+To follow the device, a tiny script toggles the `light` class on `<html>` from `matchMedia('(prefers-color-scheme: light)')` before first paint.
+
+### Tailwind
 
 ```typescript
-// tailwind.config.ts — consume @hanzo/tokens semantic variables
-export default {
-  theme: {
-    extend: {
-      colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        surface: "var(--surface)",
-        muted: "var(--muted)",
-        border: "var(--border)",
-      },
-    },
-  },
-}
+// Tailwind 3
+import { hanzoTheme } from "@hanzo/tokens/tailwind"
+export default { theme: { extend: hanzoTheme } }
 ```
+
+On Tailwind 4, map the semantic tokens in `@theme inline` (`--color-background: var(--background)`, `--color-foreground: var(--foreground)`, and so on).
 
 ## Logo
 
@@ -229637,7 +230035,7 @@ When rebranding a fork for the Hanzo ecosystem:
 
 1. **Display text only**: Replace user-visible strings, NOT code identifiers
 2. **Logo swap**: Direct SVG replacement, don't modify JS class names
-3. **Colors**: Map Tailwind config and CSS variables to monochrome `@hanzo/tokens` (black and white, light + dark)
+3. **Colors**: Replace the fork's accent with Hanzo's monochrome tokens (`@hanzo/tokens`). No red, no brand hue; preserve semantic status tokens only.
 4. **Translations**: Update i18n/localization files
 5. **URLs**: Update documentation links and API endpoints
 6. **Internal names**: Keep internal package names if they're npm dependencies
@@ -229652,7 +230050,7 @@ When rebranding a fork for the Hanzo ecosystem:
 | Renaming npm package imports | Build failure | Keep internal package names |
 | Changing CSS class names | Broken styles | Only change Tailwind theme values |
 | sed on i18n keys | Missing translations | Only change i18n values, not keys |
-| Using `#d81c33`, `#fd4444`, or neon accents | Off-brand | Monochrome black & white via `@hanzo/tokens` |
+| Adding a brand colour (e.g. `#d81c33`, `#fd4444`, neon) | Off-brand | Monochrome `@hanzo/tokens` only; colour only inside media and semantic status tokens |
 
 ## Product Names
 
@@ -229663,7 +230061,7 @@ When rebranding a fork for the Hanzo ecosystem:
 | Platform | Hanzo Platform | Not "Dokploy" |
 | Search | Hanzo Search | Not "Meilisearch" |
 | KMS | Hanzo KMS | Not "Hanzo KMS" |
-| IAM | Hanzo ID (hanzo.id) | Not "Hanzo IAM" |
+| IAM | Hanzo ID (hanzo.ai) | Not "Hanzo IAM" |
 | Studio | Hanzo Studio | Not "ComfyUI" |
 | Flow | Hanzo Flow | Not "Langflow" |
 | Insights | Hanzo Insights | Not "PostHog" |
@@ -229679,6 +230077,7 @@ When rebranding a fork for the Hanzo ecosystem:
 **Last Updated**: 2026-11-26
 **Category**: Hanzo Ecosystem
 **Related**: brand, design, colors, logo, guidelines
+
 
 ---
 
@@ -230181,15 +230580,15 @@ AI chat interface with multi-model support, MCP integration, agents, and RAG.
 
 ## Key Files
 - `api/server/` — Express backend (port 3080)
-- `api/strategies/openidStrategy.js` — OIDC SSO via hanzo.id (Host header injection for internal IAM rewrite)
+- `api/strategies/openidStrategy.js` — OIDC SSO via hanzo.ai (Host header injection for internal IAM rewrite)
 - `client/` — React frontend (Vite)
 - `packages/api/` — API client (@librechat/api)
 - `packages/mcp/` — MCP server integration
 - `librechat.yaml` / ConfigMap `chat-config` — runtime config
 
 ## Auth
-- SSO via hanzo.id OIDC (`OPENID_ISSUER=https://hanzo.id`, `OPENID_CLIENT_ID=hanzo-chat`)
-- `/oauth/openid` redirects to hanzo.id (302)
+- SSO via hanzo.ai OIDC (`OPENID_ISSUER=https://hanzo.ai`, `OPENID_CLIENT_ID=hanzo-chat`)
+- `/oauth/openid` redirects to hanzo.ai (302)
 - `ALLOW_EMAIL_LOGIN=false`, `ALLOW_REGISTRATION=false`
 - Social login: Google, GitHub, Wallet
 
@@ -230211,7 +230610,8 @@ pnpm run frontend
 ## Upstream
 - Fork of: danny-avila/LibreChat
 - Behind upstream: ~3,200 commits
-- Branding: Monochrome (`@hanzo/tokens`), Zen font, "Hanzo Chat" title, block-H logo (`@hanzo/logo`)
+- Branding: Hanzo monochrome via `@hanzo/tokens` (see `hanzo/hanzo-brand.md`), Zen font, "Hanzo Chat" title, block-H logo (`@hanzo/logo`). The fork's old red accent `#fd4444` is retired; replace it, don't copy it.
+
 
 ---
 
@@ -230562,7 +230962,7 @@ environment = "production"
 
 [api]
 base_url = "https://api.hanzo.ai"
-iam_url = "https://hanzo.id"
+iam_url = "https://hanzo.ai"
 
 [sdk]
 # Polyglot SDK runtime paths (auto-detected)
@@ -230745,7 +231145,7 @@ used to live at `hanzoai/cloud` was renamed to `hanzoai/ai` and mounts as the
 4. **Subsystems fail closed**: an embed without its required config refuses
    to mount. Disabled-by-default in production; deployments enable
    explicitly via `cfg.Enable` (flags/env).
-5. **IAM identity from hanzo.id**; org from the JWT `owner` claim; all data
+5. **IAM identity from hanzo.ai**; org from the JWT `owner` claim; all data
    scoped to org.
 
 ## Quick reference
@@ -231131,7 +231531,7 @@ Hanzo Commerce is the **core product** of Hanzo AI -- a multi-tenant e-commerce 
 - **AI-powered**: Product recommendations via vector search (sqlite-vec / pgvector / Qdrant)
 - **Event-driven**: NATS/JetStream pub/sub + ClickHouse analytics pipeline
 - **KMS-first secrets**: All payment credentials via KMS (kms.hanzo.ai), zero plaintext
-- **IAM integrated**: Dual auth -- legacy access tokens + hanzo.id OIDC JWT
+- **IAM integrated**: Dual auth -- legacy access tokens + hanzo.ai OIDC JWT
 - **OpenAPI spec**: 88KB spec at `/openapi.yaml` covering all endpoints
 
 ### Tech Stack
@@ -231150,7 +231550,7 @@ Hanzo Commerce is the **core product** of Hanzo AI -- a multi-tenant e-commerce 
 | Tasks | Temporal SDK (billing workflows) |
 | ORM | hanzoai/orm v0.3.1 (generic CRUD, mixin.Model[T]) |
 | Analytics | ClickHouse (hanzoai/datastore-go) |
-| Auth | hanzo.id OIDC + legacy access tokens |
+| Auth | hanzo.ai OIDC + legacy access tokens |
 | Secrets | KMS (Hanzo KMS-compatible REST) |
 | Crypto | luxfi/crypto, luxfi/geth, btcsuite |
 | Image | `ghcr.io/hanzoai/commerce:latest` |
@@ -231175,7 +231575,7 @@ Use this skill when:
 
 1. **CGO_ENABLED=1** for all builds (SQLite requires it)
 2. **KMS credentials** for payment provider access in production
-3. **IAM** (hanzo.id) for JWT-based authentication
+3. **IAM** (hanzo.ai) for JWT-based authentication
 4. **PVC is ReadWriteOnce** -- deployment MUST use `strategy: Recreate`, not RollingUpdate
 5. **Never store payment credentials in plaintext** -- KMS is the single source of truth
 
@@ -231232,7 +231632,7 @@ Use this skill when:
 - Per-org PostgreSQL: tenant_id column isolation
 - `middleware.Namespace()` sets context namespace for all downstream queries
 - `"platform"` org returns empty namespace (admin bypass, documented)
-- Dual auth: legacy access tokens (org-bound) + IAM JWT (OIDC/JWKS via hanzo.id)
+- Dual auth: legacy access tokens (org-bound) + IAM JWT (OIDC/JWKS via hanzo.ai)
 
 ### Hook System
 
@@ -231417,7 +231817,7 @@ commerce/
 
  auth/ Authentication
  auth.go Auth helpers
- iam.go IAM (hanzo.id) OIDC/JWKS validation
+ iam.go IAM (hanzo.ai) OIDC/JWKS validation
  password/ Password hashing
 
  middleware/ HTTP Middleware
@@ -231508,7 +231908,7 @@ docker build --platform linux/amd64 -t ghcr.io/hanzoai/commerce:latest .
 | `KMS_PROJECT_ID` | - | KMS project ID |
 | `KMS_ENVIRONMENT` | `prod` | KMS environment |
 | `IAM_ENABLED` | `true` | Enable IAM JWT validation |
-| `IAM_ISSUER` | `https://hanzo.id` | IAM issuer URL |
+| `IAM_ISSUER` | `https://hanzo.ai` | IAM issuer URL |
 | `IAM_CLIENT_ID` | - | IAM client ID |
 | `IAM_CLIENT_SECRET` | - | IAM client secret |
 | `ANALYTICS_ENDPOINT` | - | Analytics collector HTTP URL |
@@ -231647,7 +232047,7 @@ docker push ghcr.io/hanzoai/commerce:latest
 
 ## Related Skills
 
-- `hanzo/hanzo-id.md` -- IAM and OIDC authentication (hanzo.id)
+- `hanzo/hanzo-id.md` -- IAM and OIDC authentication (hanzo.ai)
 - `hanzo/hanzo-kms.md` -- Secret management (kms.hanzo.ai)
 - `hanzo/hanzo-console.md` -- Admin console
 - `hanzo/hanzo-platform.md` -- PaaS deployment platform
@@ -231919,7 +232319,7 @@ Hanzo Computer (`hanzoai/computer`) is an **ecommerce web application for purcha
 - Supabase schema exists for future production use (orders, customers, products, analytics)
 - Vercel serverless API functions in `api/` for email, invoices, and rate limiting
 - Payments redirect to Hanzo Billing (billing.hanzo.ai) -- no PCI data handled in-app
-- Auth via Hanzo IAM (hanzo.id) with client ID `app-computer`
+- Auth via Hanzo IAM (hanzo.ai) with client ID `app-computer`
 
 ### What it is NOT
 
@@ -231947,7 +232347,7 @@ Hanzo Computer (`hanzoai/computer`) is an **ecommerce web application for purcha
 | Styling | Tailwind CSS v4 |
 | Routing | React Router v7 |
 | Payments | Hanzo Billing (billing.hanzo.ai) |
-| Auth | Hanzo IAM (hanzo.id), client `app-computer` |
+| Auth | Hanzo IAM (hanzo.ai), client `app-computer` |
 | Dev | `npm run dev` (port 5173) |
 | Build | `npm run build` |
 | Test | `npm run test` (Playwright) |
@@ -232046,7 +232446,7 @@ npm run dev
 
 ```bash
 # Hanzo IAM
-VITE_IAM_URL=https://hanzo.id
+VITE_IAM_URL=https://hanzo.ai
 VITE_IAM_CLIENT_ID=app-computer
 
 # Commerce API
@@ -232083,7 +232483,7 @@ ADMIN_API_KEY=your-admin-key
 
 - `hanzo/hanzo-billing.md` -- Payment processing backend
 - `hanzo/hanzo-commerce.md` -- Commerce API
-- `hanzo/hanzo-iam.md` -- Authentication (hanzo.id)
+- `hanzo/hanzo-iam.md` -- Authentication (hanzo.ai)
 - `hanzo/hanzo-ui.md` -- Shared UI components
 
 ---
@@ -232887,7 +233287,7 @@ Hanzo Database covers PostgreSQL (with pgvector), Redis, MongoDB, and Hanzo S3 c
 | Service | Database | Host |
 |---------|----------|------|
 | `postgres.hanzo.svc` | — | Shared PostgreSQL instance |
-| ↳ | `iam` | Hanzo IAM (hanzo.id) |
+| ↳ | `iam` | Hanzo IAM (hanzo.ai) |
 | ↳ | `cloud` | Cloud dashboard |
 | ↳ | `console` | Observability |
 | ↳ | `hanzo_cloud` | Cloud API |
@@ -233286,7 +233686,7 @@ hanzoai/dataroom/
 | `POSTGRES_PRISMA_URL` | PostgreSQL connection (pooled) |
 | `POSTGRES_PRISMA_URL_NON_POOLING` | PostgreSQL connection (migrations) |
 | `NEXTAUTH_SECRET` | NextAuth session secret |
-| `IAM_URL` | Hanzo IAM URL (`https://hanzo.id`) |
+| `IAM_URL` | Hanzo IAM URL (`https://hanzo.ai`) |
 | `IAM_CLIENT_ID` | Hanzo IAM OAuth client ID |
 | `IAM_CLIENT_SECRET` | Hanzo IAM OAuth client secret |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob token (if using Vercel storage) |
@@ -233324,7 +233724,7 @@ docker run -p 3000:3000 --env-file .env hanzo-dataroom
 
 ## Related Skills
 
-- `hanzo/hanzo-iam.md` -- OAuth provider (Hanzo IAM at hanzo.id)
+- `hanzo/hanzo-iam.md` -- OAuth provider (Hanzo IAM at hanzo.ai)
 - `hanzo/hanzo-platform.md` -- PaaS deployment
 - `hanzo/hanzo-sql.md` -- PostgreSQL database
 
@@ -233707,7 +234107,7 @@ universe/infra/k8s/
  dns/ # CoreDNS
  flow/ # workflow builder
  gateway/ # API gateway (KrakenD)
- iam/ # hanzo.id (Hanzo IAM)
+ iam/ # hanzo.ai (Hanzo IAM)
  kms/ # kms.hanzo.ai (Hanzo KMS)
  monitoring/ # Prometheus/Grafana
  o11y/ # Hanzo o11y observability
@@ -234228,7 +234628,7 @@ Internal DNS (Hanzo DNS / CoreDNS)
 |--------|------|-------|---------|
 | `*.hanzo.ai` | A | `165.232.146.176` | Yes |
 | `*.hanzo.team` | A | `165.232.146.176` | Yes |
-| `hanzo.id` | A | `165.232.146.176` | Yes |
+| `hanzo.ai` | A | `165.232.146.176` | Yes |
 | `lux.id` | A | `165.232.146.176` | Yes |
 | `zoo.id` | A | `165.232.146.176` | Yes |
 | `pars.id` | A | `165.232.146.176` | Yes |
@@ -236667,7 +237067,7 @@ no hand-rolled OAuth, no legacy `/login/oauth/*`. See `hanzo/hanzo-id.md`.
 import { configureIam, getLoginUrl, handleCallback, getUser } from "@hanzo/iam/browser"
 
 configureIam({
-  serverUrl: "https://hanzo.id",       // issuer / brand host (not iam.hanzo.ai)
+  serverUrl: "https://hanzo.ai",       // issuer / brand host (not iam.hanzo.ai)
   clientId: "hanzo-extension",         // <org>-<app>
   redirectUri: chrome.identity.getRedirectURL("callback"),
   scope: "openid profile email",
@@ -237142,7 +237542,7 @@ Visual workflow builder for AI applications. Fork of Langflow.
 - `uv.lock` — locked dependencies
 
 ## Key Config
-- `FLOW_SSO_ENABLED=true`, `FLOW_SSO_PROVIDER=oidc`, `FLOW_OIDC_ISSUER_URL=https://hanzo.id`
+- `FLOW_SSO_ENABLED=true`, `FLOW_SSO_PROVIDER=oidc`, `FLOW_OIDC_ISSUER_URL=https://hanzo.ai`
 - `LANGFLOW_CONFIG_DIR=/app/data` (writable dir for settings/SQLite)
 - `LANGFLOW_BACKEND_ONLY=true` (API-only mode, no embedded frontend)
 
@@ -239593,7 +239993,7 @@ Based on the repository description and the broader Hanzo infrastructure archite
 - Rolling, blue-green, and canary deployment strategies
 
 ### Multi-Tenant Cluster Management
-- Organization-scoped cluster isolation via Hanzo IAM (`hanzo.id`)
+- Organization-scoped cluster isolation via Hanzo IAM (`hanzo.ai`)
 - RBAC policy templates mapped to IAM roles
 - Namespace provisioning per tenant with resource quotas
 - Network policy enforcement between tenants
@@ -239701,7 +240101,7 @@ Based on Hanzo conventions and the existing infrastructure patterns:
 
 ## Overview
 
-Hanzo IAM is the **server-side identity and access management service** for the Hanzo ecosystem. Written in Go (Beego framework) with a React admin UI, providing OAuth 2.0/OIDC/SAML/CAS/LDAP/SCIM/WebAuthn/TOTP/RADIUS authentication and authorization. Serves SSO across hanzo.id, lux.id, zoolabs.id, and pars.id. Includes built-in MCP (Model Context Protocol) server for AI agent identity management.
+Hanzo IAM is the **server-side identity and access management service** for the Hanzo ecosystem. Written in Go (Beego framework) with a React admin UI, providing OAuth 2.0/OIDC/SAML/CAS/LDAP/SCIM/WebAuthn/TOTP/RADIUS authentication and authorization. Serves SSO across hanzo.ai, lux.id, zoolabs.id, and pars.id. Includes built-in MCP (Model Context Protocol) server for AI agent identity management.
 
 ### Clean server vs retired fork
 
@@ -239755,7 +240155,7 @@ For **client-side OAuth flows** (login UI, token extraction, redirect handling),
 | Item | Value |
 |------|-------|
 | Admin UI | `https://iam.hanzo.ai` (internal) |
-| Login UI | `https://hanzo.id` (separate repo: hanzoai/id) |
+| Login UI | `https://hanzo.ai` (separate repo: hanzoai/id) |
 | API port | 8000 |
 | LDAP port | 389 (LDAPS: 636) |
 | RADIUS port | 1812 |
@@ -239774,7 +240174,7 @@ Brands are selected **host-based** (one deployment, many origins). The brand hos
 
 | Domain | Purpose |
 |--------|---------|
-| `hanzo.id` | Hanzo AI accounts (issuer) |
+| `hanzo.ai` | Hanzo AI accounts (issuer) |
 | `lux.id` | Lux Network accounts (issuer) |
 | `zoolabs.id` | Zoo Labs accounts (issuer) — NOT `zoo.id` |
 | `pars.id` | Pars accounts (issuer) |
@@ -239803,9 +240203,9 @@ services:
  environment:
  - DATABASE_URL=postgres://hanzo:hanzo@postgres:5432/iam?sslmode=disable
  - REDIS_URL=redis://redis:6379
- - IAM_ORIGIN=https://hanzo.id
+ - IAM_ORIGIN=https://hanzo.ai
  - ENABLE_MULTI_TENANT=true
- - ALLOWED_ORIGINS=hanzo.id,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
+ - ALLOWED_ORIGINS=hanzo.ai,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
  volumes:
  - ./init_data.json:/app/init_data.json:ro
  depends_on:
@@ -239908,7 +240308,7 @@ curl -X POST "https://iam.hanzo.ai/v1/iam/update-user" \
 └───────────────────────────┴────────────────┴─────────────────┘
  ↑ ↑ ↑
  ┌──────┴──────┐ ┌──────┴──────┐ ┌──────┴──────┐
- │ hanzo.id │ │ cloud. │ │ platform. │
+ │ hanzo.ai │ │ cloud. │ │ platform. │
  │ (login UI) │ │ hanzo.ai │ │ hanzo.ai │
  └─────────────┘ └─────────────┘ └─────────────┘
 ```
@@ -239921,8 +240321,8 @@ iam/
 ├── conf/ # Configuration files (INI format)
 │ ├── app.conf # Active config (gitignored in prod)
 │ ├── app.dev.conf # Docker dev (PostgreSQL)
-│ ├── app.prod.conf # Production (hanzo.id)
-│ ├── app.staging.conf # Staging (stg.hanzo.id)
+│ ├── app.prod.conf # Production (hanzo.ai)
+│ ├── app.staging.conf # Staging (stg.hanzo.ai)
 │ └── waf.conf # Coraza WAF rules
 ├── controllers/ # HTTP handlers (Beego controllers)
 │ ├── auth.go # OAuth2 authorization flows
@@ -240056,7 +240456,7 @@ dataSourceName = user=hanzo password=xxx host=postgres port=5432 sslmode=disable
 dbName = hanzo_iam
 redisEndpoint = redis:6379
 authState = "hanzo"
-origin = https://hanzo.id
+origin = https://hanzo.ai
 staticBaseUrl = "https://cdn.hanzo.ai"
 ldapServerPort = 389
 ldapsServerPort = 636
@@ -240080,7 +240480,7 @@ POSTGRES_DB=iam
 IAM_ORIGIN=https://iam.hanzo.ai
 ENCRYPTION_KEY=<32-byte-hex-key>
 ENABLE_MULTI_TENANT=true
-ALLOWED_ORIGINS=hanzo.id,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
+ALLOWED_ORIGINS=hanzo.ai,zoolabs.id,lux.id,pars.id,iam.hanzo.ai
 
 # Per-org client secrets (override init_data.json placeholders)
 HANZO_CLIENT_SECRET=<generate-secret>
@@ -240192,7 +240592,7 @@ hand-rolled OAuth are forbidden. Full client contract: `hanzo/hanzo-id.md`.
 import { configureIam, startLogin, handleCallback, getUser } from "@hanzo/iam/browser"
 
 configureIam({
-  serverUrl: "https://hanzo.id",   // brand host / issuer
+  serverUrl: "https://hanzo.ai",   // brand host / issuer
   clientId: "hanzo-app",           // <org>-<app>
   redirectUri: "https://app.hanzo.ai/auth/callback",
 })
@@ -240205,7 +240605,7 @@ const user = await getUser()       // { sub, email, owner, ... }
 
 ```typescript
 import { validateToken } from "@hanzo/iam/server"
-const claims = await validateToken(bearer, { serverUrl: "https://hanzo.id" })
+const claims = await validateToken(bearer, { serverUrl: "https://hanzo.ai" })
 const orgID = claims.owner         // scope all queries to the org
 ```
 
@@ -240295,6 +240695,7 @@ and `papers/`.
 **Related**: iam, iam, oauth2, oidc, saml, ldap, scim, webauthn, identity, authentication, authorization, sso
 **Prerequisites**: Go, Docker, PostgreSQL, OAuth2/OIDC concepts
 
+
 ---
 
 <!-- hanzo-id -->
@@ -240350,14 +240751,14 @@ selects the tenant by the origin it is reached on.
 
 | Brand | `serverUrl` |
 |-------|-------------|
-| hanzo | `https://hanzo.id` |
+| hanzo | `https://hanzo.ai` |
 | lux | `https://lux.id` |
 | zoo | `https://zoolabs.id` (NOT `zoo.id`) |
 | pars | `https://pars.id` |
 | bootnode | `https://id.bootno.de` |
 
 `iam.hanzo.ai` is the **internal backend/admin host** — it is NOT the issuer
-and NOT a public `serverUrl`. The Hanzo-brand issuer is **`hanzo.id`**.
+and NOT a public `serverUrl`. The Hanzo-brand issuer is **`hanzo.ai`**.
 Discovery is host-relative, so keep `originFrontend` EMPTY in the server's
 `app.prod.conf` (see hanzo-iam.md).
 
@@ -240388,7 +240789,7 @@ Discovery is host-relative, so keep `originFrontend` EMPTY in the server's
 | Item | Value |
 |------|-------|
 | SDK package | `@hanzo/iam` (npm, 0.13.7) |
-| Login/issuer (hanzo) | `https://hanzo.id` |
+| Login/issuer (hanzo) | `https://hanzo.ai` |
 | Internal API/admin host | `https://iam.hanzo.ai` (not the issuer) |
 | Flow | Authorization code + PKCE `S256` (only) |
 | Scopes | `openid profile email` |
@@ -240405,7 +240806,7 @@ Discovery is host-relative, so keep `originFrontend` EMPTY in the server's
 import { configureIam } from "@hanzo/iam/browser"
 
 configureIam({
-  serverUrl: "https://hanzo.id",       // brand host (see table)
+  serverUrl: "https://hanzo.ai",       // brand host (see table)
   clientId: "hanzo-cloud",             // <org>-<app>
   redirectUri: "https://app.hanzo.ai/auth/callback", // exact registered URI
   scope: "openid profile email",
@@ -240475,7 +240876,7 @@ import { IamProvider } from "@hanzo/iam/nextauth"
 export const { handlers, auth } = NextAuth({
   providers: [
     IamProvider({
-      serverUrl: "https://hanzo.id",
+      serverUrl: "https://hanzo.ai",
       clientId: process.env.IAM_CLIENT_ID!,      // hanzo-<app>
       clientSecret: process.env.IAM_CLIENT_SECRET!, // from KMS
     }),
@@ -240493,7 +240894,7 @@ export const auth = betterAuth({
   // iamProvider wires the EXPLICIT /v1/iam/oauth/* endpoints.
   // NEVER genericOAuth({ discoveryUrl }) — a wrong path returns IAM's 200
   // HTML SPA catch-all (silent breakage, not a 404).
-  plugins: [iamProvider({ serverUrl: "https://hanzo.id", clientId, clientSecret })],
+  plugins: [iamProvider({ serverUrl: "https://hanzo.ai", clientId, clientSecret })],
 })
 ```
 
@@ -240502,7 +240903,7 @@ export const auth = betterAuth({
 ```typescript
 import { validateToken, getServerSession } from "@hanzo/iam/server"
 
-const claims = await validateToken(bearer, { serverUrl: "https://hanzo.id" })
+const claims = await validateToken(bearer, { serverUrl: "https://hanzo.ai" })
 const orgId = claims.owner   // "hanzo" | "lux" | "zoo" | "pars"
 ```
 
@@ -240530,7 +240931,7 @@ path sets them.
 | `genericOAuth({ discoveryUrl })` | `@hanzo/iam/betterauth` `iamProvider` (explicit endpoints) |
 | Legacy `/oauth/*`, `/login/oauth/*`, `/api/login/*`, `/api/get-app-login`, `/api/get-account` | `/v1/iam/oauth/*` + SDK `getUser()` |
 | Implicit flow | PKCE `S256` auth code |
-| `iam.hanzo.ai` as issuer/serverUrl | brand host (`hanzo.id`, …) |
+| `iam.hanzo.ai` as issuer/serverUrl | brand host (`hanzo.ai`, …) |
 | Hardcoding `organization` in the login payload | `client_id = <org>-<app>` (org is derived) |
 
 ## Troubleshooting
@@ -240584,7 +240985,7 @@ Instructions are imperative and reference file paths, not any one agent.
 >
 > The `@lux.id` / `@zoo.id` display strings below are **on-chain DID
 > namespaces** (a chain's DID method), NOT the IAM issuer hosts (whose brand
-> serverUrls are `hanzo.id` / `lux.id` / `zoolabs.id` / `pars.id`).
+> serverUrls are `hanzo.ai` / `lux.id` / `zoolabs.id` / `pars.id`).
 
 ## Overview
 
@@ -240618,7 +241019,7 @@ alice.lux.id # Web subdomain
 | Lux | 96369 | `did:lux:` | `@lux.id` |
 | Pars | 494949 | `did:pars:` | `@pars.id` |
 | Zoo | 200200 | `did:zoo:` | `@zoo.id` |
-| Hanzo | 36963 | `did:hanzo:` | `@hanzo.id` |
+| Hanzo | 36963 | `did:hanzo:` | `@hanzo.ai` |
 
 ## When to use
 
@@ -240892,7 +241293,7 @@ Hanzo Ingress is a **Kubernetes-native L7 reverse proxy and load balancer** that
 |--------|-----------------|------|
 | `hanzo.ai` | hanzo-app | 3000 |
 | `api.hanzo.ai`, `llm.hanzo.ai` | Hanzo Gateway | 8000 |
-| `hanzo.id`, `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
+| `hanzo.ai` (`/v1/iam/*`), `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
 | `kms.hanzo.ai` | KMS (Hanzo KMS) | 8080 |
 | `platform.hanzo.ai` | Platform (Dokploy) | 3000 |
 | `console.hanzo.ai` | Console (Langfuse) | 3000 |
@@ -241295,7 +241696,7 @@ Hanzo runs all production services on **DOKS (DigitalOcean Kubernetes Service)**
 | `hanzo.ai` | hanzo-app | 3000 |
 | `api.hanzo.ai` | hanzo-gateway (KrakenD) | 8000 |
 | `llm.hanzo.ai` | hanzo-gateway | 8000 |
-| `hanzo.id`, `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
+| `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
 | `kms.hanzo.ai` | KMS (Hanzo KMS) | 8080 |
 | `platform.hanzo.ai` | Platform (Dokploy) | 3000 |
 | `console.hanzo.ai` | Console (Langfuse) | 3000 |
@@ -247766,7 +248167,7 @@ Repo: `hanzoai/openapi` (1.8MB, 3 stars).
 ### Platform and Identity
 | Service | Spec | Endpoint |
 |---------|------|----------|
-| IAM | `iam/openapi.yaml` | `hanzo.id` |
+| IAM | `iam/openapi.yaml` | `hanzo.ai` |
 | Commerce | `commerce/openapi.yaml` | `commerce.hanzo.ai` |
 | Gateway | `gateway/openapi.yaml` | `api.hanzo.ai` |
 | Console | `console/openapi.yaml` | `console.hanzo.ai` |
@@ -247884,8 +248285,8 @@ curl -H "Authorization: Bearer hk-your-api-key" https://api.hanzo.ai/v1/models
 | Method | Use Case |
 |--------|----------|
 | API Key | Server-to-server (`Authorization: Bearer hk-...`) |
-| OAuth2 + PKCE | User-facing apps via `@hanzo/iam` (`hanzo.id/v1/iam/oauth/authorize`) |
-| Client Credentials | Service-to-service (`POST hanzo.id/v1/iam/oauth/token`) |
+| OAuth2 + PKCE | User-facing apps via `@hanzo/iam` (`hanzo.ai/v1/iam/oauth/authorize`) |
+| Client Credentials | Service-to-service (`POST hanzo.ai/v1/iam/oauth/token`) |
 | JWT | After OAuth login (`Authorization: Bearer eyJ...`) |
 
 ## Common Operations
@@ -248738,7 +249139,7 @@ Hanzo Platform is a **Kubernetes-native PaaS** (Platform as a Service) for deplo
 ## Hard requirements
 
 1. **Kubernetes cluster** with `hanzo-paas-sa` service account
-2. **IAM** configured at hanzo.id for authentication (provider `hanzo`, NOT `github`)
+2. **IAM** configured at hanzo.ai for authentication (provider `hanzo`, NOT `github`)
 3. **KMS** at kms.hanzo.ai for secrets (KMSSecret CRDs, never plaintext)
 4. **GHCR access** for container images
 5. **No nginx, no caddy** -- Hanzo Ingress (Traefik) handles routing
@@ -248750,7 +249151,7 @@ Hanzo Platform is a **Kubernetes-native PaaS** (Platform as a Service) for deplo
 |------|-------|
 | UI | `https://platform.hanzo.ai` |
 | API | `https://platform.hanzo.ai/v1` |
-| Auth | IAM via hanzo.id (OAuth2, provider=`hanzo`) |
+| Auth | IAM via hanzo.ai (OAuth2, provider=`hanzo`) |
 | Images | `ghcr.io/hanzoai/paas-{api,studio,monitor,sync,webhook}:latest` |
 | K8s SA | `hanzo-paas-sa` |
 | KMS Project | `hanzo-paas` (slug must be >= 5 chars) |
@@ -248790,7 +249191,7 @@ Hanzo Platform is a **Kubernetes-native PaaS** (Platform as a Service) for deplo
 Platform uses `provider=hanzo` via Better Auth generic OAuth.
 
 1. User clicks "Sign in with Hanzo" on platform.hanzo.ai
-2. Redirected to hanzo.id for authentication
+2. Redirected to hanzo.ai for authentication
 3. Token returned to platform via callback
 4. Token validated against IAM userinfo endpoint
 
@@ -248800,15 +249201,15 @@ Platform uses `provider=hanzo` via Better Auth generic OAuth.
 
 ```bash
 # IAM server endpoint
-IAM_ENDPOINT=https://hanzo.id
+IAM_ENDPOINT=https://hanzo.ai
 
 # IAM client credentials (per-app, sourced from KMS)
 IAM_CLIENT_ID=app-hanzo
 IAM_CLIENT_SECRET=secret
 
 # Optional: OIDC issuer, userinfo URL, signing cert
-IAM_ISSUER=https://hanzo.id
-IAM_USERINFO_URL=https://hanzo.id/v1/iam/oauth/userinfo
+IAM_ISSUER=https://hanzo.ai
+IAM_USERINFO_URL=https://hanzo.ai/v1/iam/oauth/userinfo
 IAM_ORG=hanzo
 IAM_APP=app-hanzo
 ```
@@ -248876,7 +249277,7 @@ services:
  ports:
  - "4000:4000"
  environment:
- IAM_ENDPOINT: https://hanzo.id
+ IAM_ENDPOINT: https://hanzo.ai
  KMS_ENDPOINT: https://kms.hanzo.ai
  DATABASE_URL: postgresql://user:pass@postgres:5432/paas
  REDIS_URL: redis://redis:6379
@@ -249859,7 +250260,7 @@ Hanzo Registry is a **private Docker container registry** running Docker Distrib
 
 ### Why Hanzo Registry?
 
-- **IAM-integrated auth**: Token-based auth via `hanzo.id/v1/iam/registry/token`
+- **IAM-integrated auth**: Token-based auth via `hanzo.ai/v1/iam/registry/token`
 - **S3-backed storage**: object storage on hanzoai/s3, no PVC
 - **CORS-enabled**: Supports browser-based registry operations
 - **Delete support**: Image deletion enabled for cleanup workflows
@@ -249887,7 +250288,7 @@ Repo: `hanzoai/registry` (Apache 2.0).
 ## Hard requirements
 
 1. **Kubernetes cluster** (hanzo-k8s) with the `hanzo` namespace
-2. **Hanzo IAM** at hanzo.id for token-based authentication
+2. **Hanzo IAM** at hanzo.ai for token-based authentication
 3. **Signing certificate** (`signing.crt` / `signing.key`) as K8s secret `registry-signing-key`
 4. **S3 bucket** on hanzoai/s3 with credentials in the `s3-credentials` secret
 
@@ -249898,7 +250299,7 @@ Repo: `hanzoai/registry` (Apache 2.0).
 | Endpoint | `oci.hanzo.ai` |
 | Repository path | `oci.hanzo.ai/<org>/<app>` |
 | Internal port | 5000 (ClusterIP) |
-| Auth realm | `https://hanzo.id/v1/iam/registry/token` |
+| Auth realm | `https://hanzo.ai/v1/iam/registry/token` |
 | Auth service | `oci.hanzo.ai` |
 | Token issuer | `hanzo-iam` |
 | Storage | S3 (hanzoai/s3) |
@@ -249967,7 +250368,7 @@ make restart
 ### Auth Flow
 
 1. Docker client attempts to push/pull from `oci.hanzo.ai`
-2. Registry returns 401 with token realm URL (`hanzo.id/v1/iam/registry/token`)
+2. Registry returns 401 with token realm URL (`hanzo.ai/v1/iam/registry/token`)
 3. Client requests token from IAM, providing credentials
 4. IAM validates credentials and returns a signed JWT (issuer: `hanzo-iam`)
 5. Client retries with JWT in Authorization header
@@ -249988,7 +250389,7 @@ http:
     Access-Control-Allow-Methods: ['HEAD', 'GET', 'OPTIONS', 'DELETE']
 auth:
   token:
-    realm: https://hanzo.id/v1/iam/registry/token
+    realm: https://hanzo.ai/v1/iam/registry/token
     service: oci.hanzo.ai
     issuer: hanzo-iam
     rootcertbundle: /etc/registry-signing/signing.crt
@@ -250054,7 +250455,7 @@ Hanzo Relay (crate name: `hanzo-relay`, internally `hanzo-tunnel`) is a **Rust l
 - **Service exposure**: Expose local HTTP/WS/TCP ports through the tunnel (like ngrok)
 - **Auto-reconnect**: Exponential backoff with configurable limits
 - **LAN discovery**: Optional mDNS for local network peer discovery (feature-gated)
-- **Auth**: JWT from hanzo.id or API keys (`sk-hanzo-...`)
+- **Auth**: JWT from hanzo.ai or API keys (`sk-hanzo-...`)
 
 ### Tech Stack
 
@@ -250185,7 +250586,7 @@ pub enum AppKind {
 
 ```rust
 pub enum AuthToken {
- Jwt { token: String }, // JWT from hanzo.id
+ Jwt { token: String }, // JWT from hanzo.ai
  ApiKey { key: String }, // sk-hanzo-... API key
 }
 
@@ -250735,13 +251136,13 @@ go test ./...
 
 ## Overview
 
-Hanzo Sentry is a **self-hosted Sentry 24.2.0 deployment** for error tracking and performance monitoring across all Hanzo, Lux, Zoo, and Pars services. It is a fork of [getsentry/sentry](https://github.com/getsentry/sentry) with a custom Dockerfile branded for Hanzo, configured for OIDC SSO via hanzo.id, and deployed to the hanzo-k8s cluster.
+Hanzo Sentry is a **self-hosted Sentry 24.2.0 deployment** for error tracking and performance monitoring across all Hanzo, Lux, Zoo, and Pars services. It is a fork of [getsentry/sentry](https://github.com/getsentry/sentry) with a custom Dockerfile branded for Hanzo, configured for OIDC SSO via hanzo.ai, and deployed to the hanzo-k8s cluster.
 
 ### Why Hanzo Sentry?
 
 - **Self-hosted**: Full control over data, no SaaS dependency
 - **Multi-tenant**: Single instance serving four domains (hanzo, lux, pars, zoo)
-- **IAM integrated**: OIDC SSO login via hanzo.id (`app-sentry` client)
+- **IAM integrated**: OIDC SSO login via hanzo.ai (`app-sentry` client)
 - **Secrets via KMS**: All credentials synced from kms.hanzo.ai
 - **OTEL instrumented**: Exports traces to the shared OTEL collector
 - **Shared infrastructure**: Uses hanzo-sql (PostgreSQL) and shared Redis
@@ -250773,7 +251174,7 @@ Fork of `getsentry/sentry`. Local clone at `~/work/hanzo/sentry/`. The GitHub re
 1. **PostgreSQL** via `hanzo-sql.hanzo.svc` (database `sentry`)
 2. **Redis** via `redis.hanzo.svc` (cache, queues, rate limits, buffers)
 3. **KMS** at kms.hanzo.ai for secret sync (secret-key, db-password, oidc-client-secret)
-4. **IAM** at hanzo.id with `app-sentry` OIDC client for SSO
+4. **IAM** at hanzo.ai with `app-sentry` OIDC client for SSO
 
 ## Quick reference
 
@@ -250789,7 +251190,7 @@ Fork of `getsentry/sentry`. Local clone at `~/work/hanzo/sentry/`. The GitHub re
 | Deployments | `sentry-web` (2 replicas), `sentry-worker` (2 replicas), `sentry-cron` (1 replica) |
 | Database | `hanzo-sql.hanzo.svc:5432/sentry` |
 | Redis | `redis.hanzo.svc:6379` |
-| Auth | OIDC SSO via hanzo.id (`app-sentry`) |
+| Auth | OIDC SSO via hanzo.ai (`app-sentry`) |
 | KMS project | `hanzo-k8s-epiq`, path `/sentry` |
 | Local clone | `~/work/hanzo/sentry/` |
 | K8s manifests | `~/work/hanzo/universe/infra/k8s/sentry/` |
@@ -250938,9 +251339,9 @@ A single Sentry instance serves four domains via K8s Ingress. Each domain maps t
 
 ### Auth Flow
 
-SSO is via OIDC against hanzo.id:
+SSO is via OIDC against hanzo.ai:
 1. User visits `sentry.hanzo.ai` and clicks "SSO Login"
-2. Redirected to `hanzo.id` for authentication (client `app-sentry`)
+2. Redirected to `hanzo.ai` for authentication (client `app-sentry`)
 3. OIDC callback returns to Sentry with identity token
 4. Sentry creates/links user account and grants org membership
 
@@ -250992,7 +251393,7 @@ SENTRY_SECRET_KEY=<from KMS>
 
 # OIDC SSO
 SENTRY_OIDC_ENABLED=true
-SENTRY_OIDC_ISSUER=https://hanzo.id
+SENTRY_OIDC_ISSUER=https://hanzo.ai
 SENTRY_OIDC_CLIENT_ID=app-sentry
 SENTRY_OIDC_CLIENT_SECRET=<from KMS>
 
@@ -251036,7 +251437,7 @@ make test-js
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
-| OIDC login fails | `app-sentry` not configured in IAM | Create OIDC client at hanzo.id with redirect URI `https://sentry.hanzo.ai/auth/sso/` |
+| OIDC login fails | `app-sentry` not configured in IAM | Create OIDC client at hanzo.ai with redirect URI `https://sentry.hanzo.ai/auth/sso/` |
 | Redis connection error | Missing `SENTRY_REDIS_HOST` | Ensure `redis.hanzo.svc` is reachable in cluster |
 | `SENTRY_SECRET_KEY is undefined` | KMS sync not running | Verify `sentry-secrets` K8s secret exists in `hanzo` namespace |
 | Migration errors | DB not created | Run `sentry upgrade` to create tables and apply migrations |
@@ -251376,7 +251777,7 @@ Hanzo Sign is an **open-source DocuSign alternative** for electronic document si
 - **Server**: Hono (on Node.js)
 - **Database**: PostgreSQL 15 (Prisma ORM + Kysely)
 - **API**: tRPC (V2, current), ts-rest (V1, deprecated)
-- **Auth**: Arctic (OAuth), WebAuthn/Passkeys, Hanzo IAM (hanzo.id)
+- **Auth**: Arctic (OAuth), WebAuthn/Passkeys, Hanzo IAM (hanzo.ai)
 - **Email**: React Email, Nodemailer (SMTP, Resend, MailChannels)
 - **PDF**: @libpdf/core, pdfjs-dist, PDF-Lib
 - **Jobs**: Inngest or local database-backed queue
@@ -251535,10 +251936,10 @@ docker run -d --restart=unless-stopped \
 
 ### Auth / IAM Integration
 
-Hanzo Sign supports Hanzo IAM (hanzo.id) for production auth:
+Hanzo Sign supports Hanzo IAM (hanzo.ai) for production auth:
 
 ```bash
-IAM_URL="https://hanzo.id"
+IAM_URL="https://hanzo.ai"
 IAM_CLIENT_ID="<your-client-id>"
 IAM_CLIENT_SECRET="<your-client-secret>"
 ```
@@ -251570,7 +251971,7 @@ Place at `apps/remix/resources/certificate.p12`.
 | `NEXT_PRIVATE_SIGNING_TRANSPORT` | Signing provider | `local`, `gcloud-hsm` |
 | `NEXT_PRIVATE_SMTP_TRANSPORT` | Email provider | `smtp-auth`, `smtp-api`, `resend`, `mailchannels` |
 | `NEXT_PRIVATE_JOBS_PROVIDER` | Jobs provider | `local`, `inngest` |
-| `IAM_URL` | Hanzo IAM endpoint | `https://hanzo.id` |
+| `IAM_URL` | Hanzo IAM endpoint | `https://hanzo.ai` |
 
 ### Development Services (Docker)
 
@@ -251594,7 +251995,7 @@ Place at `apps/remix/resources/certificate.p12`.
 
 ## Related Skills
 
-- `hanzo/hanzo-id.md` - IAM and authentication (hanzo.id)
+- `hanzo/hanzo-id.md` - IAM and authentication (hanzo.ai)
 - `hanzo/hanzo-kms.md` - Secret management
 - `hanzo/hanzo-platform.md` - PaaS deployment
 - `hanzo/hanzo-commerce.md` - E-commerce (contracts, checkout)
@@ -252195,7 +252596,7 @@ DATABASE_URL=postgresql://hanzo:hanzo@postgres:5432/hanzo
 REDIS_URL=redis://redis:6379
 
 # IAM
-IAM_ENDPOINT=https://hanzo.id
+IAM_ENDPOINT=https://hanzo.ai
 IAM_CLIENT_ID=app-hanzo
 IAM_CLIENT_SECRET=secret
 
@@ -252499,7 +252900,7 @@ This skill provides the unified, authoritative standard for building, configurin
    - `git.hanzo.ai` (the forge) reads `.hanzo/workflows` and `.github/workflows`.
    - Public mirrors (GitHub) read `.github/workflows`.
    - Always keep `.hanzo/workflows` synchronized with `.github/workflows` (e.g. symlinked via `ln -s ../.github/workflows .hanzo/workflows`) so pushes to both remotes trigger identical CI/CD.
-4. **Single Identity System**: Authentication and account/order management is powered by Hanzo ID (`https://hanzo.id`) via OIDC PKCE, and billing is managed at `https://billing.hanzo.ai`.
+4. **Single Identity System**: Authentication and account/order management is powered by Hanzo ID (`https://hanzo.ai`) via OIDC PKCE, and billing is managed at `https://billing.hanzo.ai`.
 5. **Standard Checkout Contract**: Pricing CTAs must link to:
    ```
    https://pay.hanzo.ai/?plan=<planId>&return=<returnUrl>
@@ -252551,7 +252952,7 @@ commerce:
     - stripe # STRICT RULE: No Stripe
 
 iam:
-  issuer: https://hanzo.id
+  issuer: https://hanzo.ai
   clientId: hanzo-agency
   billingPortal: https://billing.hanzo.ai
 
@@ -252584,7 +252985,7 @@ export default defineConfig({
     providers: ['square', 'crypto', 'wire'],
   },
   iam: {
-    issuer: 'https://hanzo.id',
+    issuer: 'https://hanzo.ai',
     clientId: 'hanzo-agency',
   },
 });
@@ -252667,8 +253068,8 @@ export function checkoutUrl(planId?: string, returnPath = '/payment-success'): s
 ```
 
 ### Account & Order Management
-- Users view orders, subscriptions, and payment history at `https://billing.hanzo.ai` or `https://hanzo.id`.
-- Single Sign-On and session management route through `https://hanzo.id` (`/v1/iam/oauth/authorize`).
+- Users view orders, subscriptions, and payment history at `https://billing.hanzo.ai` or `https://hanzo.ai`.
+- Single Sign-On and session management route through `https://hanzo.ai` (`/v1/iam/oauth/authorize`).
 
 ---
 
@@ -252680,7 +253081,7 @@ export function checkoutUrl(planId?: string, returnPath = '/payment-success'): s
 - [ ] All pricing buttons point to `checkoutUrl(planId)` resolving to `pay.hanzo.ai`.
 - [ ] Square sandbox credentials and environment match `GET /v1/commerce/org?org=hanzo`.
 - [ ] Google Analytics (`G-BCXWVKFL1K` or repo tag) tracks both initial load and SPA route changes.
-- [ ] Auth / Login buttons link to `https://hanzo.id` or use Hanzo IAM OIDC.
+- [ ] Auth / Login buttons link to `https://hanzo.ai` or use Hanzo IAM OIDC.
 - [ ] Calendar booking link points to official Google Calendar (`https://calendar.app.google/z1YsZQrqR4s6jQqD8`).
 
 
@@ -253809,7 +254210,7 @@ Hanzo Team is the **collaboration platform** at `hanzo.team`. Upstream fork of h
 
 ## Hard requirements
 
-1. **IAM-only login**: `HIDE_LOCAL_LOGIN=true`, `DISABLE_SIGNUP=true` -- all auth through hanzo.id
+1. **IAM-only login**: `HIDE_LOCAL_LOGIN=true`, `DISABLE_SIGNUP=true` -- all auth through hanzo.ai
 2. **Rebrand is complete**: All `@hcengineering` references are `@hanzo`, all `hardcoreeng` are `hanzoai`
 3. **Front serves gzipped HTML**: When replacing `index.html`, MUST also replace `index.html.gz`
 4. **Network policy**: Must allow ingress to `front`, `playground`, `account` pods
@@ -253873,9 +254274,9 @@ DISABLE_SIGNUP=true
 
 ## IAM integration
 
-All authentication goes through hanzo.id. No local login forms, no signup flows.
+All authentication goes through hanzo.ai. No local login forms, no signup flows.
 
-The account service validates OIDC tokens from hanzo.id and maps them to team workspace memberships. Users must exist in IAM before they can access the team platform.
+The account service validates OIDC tokens from hanzo.ai and maps them to team workspace memberships. Users must exist in IAM before they can access the team platform.
 
 ## Deployment
 
@@ -255814,7 +256215,7 @@ universe/
  stream/ # Kafka wire protocol gateway over PubSub
  cloud-sql/ # Serverless PostgreSQL (Neon-based: pageserver, safekeeper, compute)
  # --- Identity & Security ---
- iam/ # Hanzo IAM IAM (hanzo.id, lux.id, zoo.id, pars.id)
+ iam/ # Hanzo IAM IAM (hanzo.ai, lux.id, zoo.id, pars.id)
  kms/ # KMS / Hanzo KMS (kms.hanzo.ai)
  login/ # White-label login UI
  mpc/ # Multi-party computation (threshold signing, StatefulSet)
@@ -256146,7 +256547,7 @@ Individual service targets: `make traefik`, `make iam`, `make cloud`, `make anal
 
 | Domain | Service | Cluster |
 |--------|---------|---------|
-| hanzo.id, lux.id, zoo.id, pars.id, id.ad.nexus, id.bootno.de | IAM (Hanzo IAM) | hanzo-k8s |
+| hanzo.ai, lux.id, zoo.id, pars.id, id.ad.nexus, id.bootno.de | IAM (Hanzo IAM) | hanzo-k8s |
 | kms.hanzo.ai | KMS (Hanzo KMS) | hanzo-k8s |
 | api.hanzo.ai | API Gateway | hanzo-k8s |
 | console.hanzo.ai | Developer Console | hanzo-k8s |
@@ -259737,7 +260138,7 @@ Measured against production on 2026-10-26.
    answer on that key anyway (checked 2026-10-26). Keep the `sk-` key out of any
    file a repo tracks.
 7. **Hand the human what only they can do.** Give them these verbatim and stop
-   until they answer: sign in at `https://hanzo.id`, keys at
+   until they answer: sign in at `https://hanzo.ai/login`, keys at
    `https://console.hanzo.ai/api-keys`, add funds at `https://hanzo.ai/billing`
    (or `https://pay.hanzo.ai`), and the dashboard at `https://console.hanzo.ai`.
    An agent cannot create the first identity alone: the human signs in once
@@ -259854,7 +260255,7 @@ curl -fsSL https://hanzo.sh | sh          # hanzo, hanzo-mcp and dev
 curl -fsSL https://hanzo.sh/cli | sh      # the CLI alone
 ```
 
-**Sign in.** Identity is Hanzo IAM at `hanzo.id` — OIDC, not an API key in a
+**Sign in.** Identity is Hanzo IAM at `hanzo.ai` — OIDC, not an API key in a
 dotfile. Ask the operator which they want:
 
 ```bash
@@ -259988,7 +260389,7 @@ it only when the client speaks 2026-07-28.
 | **hanzo.codes** | code with an agent in your own repo |
 | **console.hanzo.ai** | the cloud console |
 | **api.hanzo.ai** | the one API, `/v1/*` |
-| **hanzo.id** | sign in and account management (IAM) |
+| **hanzo.ai/login** | sign in and account management (IAM) |
 | **pay.hanzo.ai** | top up |
 | **billing.hanzo.ai** | invoices and usage |
 | **hanzoskills.com** | this manifest, every skill, and all architecture standards |
@@ -390178,7 +390579,7 @@ metadata:
 spec:
   zones:
     - name: hanzo.ai
-    - name: hanzo.id
+    - name: hanzo.ai
   coredns:
     image: ghcr.io/hanzoai/dns:0.10.0
     replicas: 2
@@ -390195,7 +390596,7 @@ spec:
     syncInterval: 30s
   oidc:
     enabled: true
-    issuer: https://hanzo.id
+    issuer: https://hanzo.ai
     audience: app-dns
 ```
 
@@ -390381,7 +390782,7 @@ spec:
 
 ### Generated K8s resources
 
-Deployment, Service, optional Ingress (in practice Ingress is managed separately because IAM serves multi-tenant hostnames — `hanzo.id`, `lux.id`, `zoo.id`, `pars.id`, `id.hanzo.ai`, `id.lux.network`, `id.pars.network`, `id.ad.nexus`).
+Deployment, Service, optional Ingress (in practice Ingress is managed separately because IAM serves multi-tenant hostnames — `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id`, `id.hanzo.ai`, `id.lux.network`, `id.pars.network`, `id.ad.nexus`).
 
 ### Operator reconciler
 
@@ -390729,8 +391130,8 @@ spec:
   authPolicies:
     - name: iam-jwt
       type: jwt
-      iamEndpoint: https://hanzo.id
-      jwksUrl: https://hanzo.id/.well-known/jwks
+      iamEndpoint: https://hanzo.ai
+      jwksUrl: https://hanzo.ai/.well-known/jwks
 ```
 
 ### Generated K8s resources
@@ -391133,7 +391534,7 @@ Hanzo-native, no upstream.
 
 ## Ingress
 
-- Public hosts: `hanzo.id`, `lux.id`, `zoo.id`, `pars.id`, `id.ad.nexus`
+- Public hosts: `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id`, `id.ad.nexus`
 - Internal: `hanzo-login.hanzo.svc.cluster.local`
 
 ## Dependencies
@@ -395287,7 +395688,7 @@ The Sensei standard defines nine cumulative engineering levels grouped into thre
 
 | Level | Designation | Normative Competency Scope | Marketplace Gate |
 | :--- | :--- | :--- | :--- |
-| **L1** | Associate | Enso workspace state design, Kai calibrated probability decisions (`/v1/decisions`), Zen 6 model selection (`zen6`, `zen6-flash`, `zen6-max`, `zen6-coder`, `zen6-free`, `zen-vl`), and strict JSON Schema prompting | `hanzo.id` L1 credential |
+| **L1** | Associate | Enso workspace state design, Kai calibrated probability decisions (`/v1/decisions`), Zen 6 model selection (`zen6`, `zen6-flash`, `zen6-max`, `zen6-coder`, `zen6-free`, `zen-vl`), and strict JSON Schema prompting | `hanzo.ai` L1 credential |
 | **L2** | Practitioner | Closed-loop agentic coding (`hanzo dev`), MCP server authoring and security (`npx -y hanzo mcp`), local `hanzod` daemon operation, and automated test verification | Eligible to publish MCP skills on `hanzo.market` |
 | **L3** | **Certified Sensei** | Full-stack Hanzo OS applications, Hanzo Base (`/v1/base`, `/v1/schema`), IAM PKCE integration, multi-channel Bots, and verified domain templates (`job-crm`, `content-crm`, `trade-crm`, `legal-discovery`) | **Unlocks `sensei.group` (`minLevel >= 3`) & `hire_sensei` eligibility** |
 | **L4** | Systems Sensei | High-performance distributed systems, Zero-Copy App Proto (`zap-proto.io`), arena memory layouts, zero-allocation IPC/RPC routing, and polyglot ZAP bindings | `sensei.group` L4+ tier |
@@ -404394,7 +404795,7 @@ currently points at, and it MAY be rotated without the identity changing.
     {
       "id": "did:hanzo:dev#iam",
       "type": "OIDCProvider",
-      "serviceEndpoint": "https://hanzo.id"
+      "serviceEndpoint": "https://hanzo.ai"
     }
   ]
 }
@@ -410332,7 +410733,7 @@ Unified authentication supporting multiple LLM providers with provider-specific 
 class AuthProvider(Enum):
     ANTHROPIC = "anthropic"   # PKCE authorization code
     OPENAI = "openai"         # Device code flow
-    HANZO = "hanzo"           # PKCE authorization code via hanzo.id
+    HANZO = "hanzo"           # PKCE authorization code via hanzo.ai
 
 @dataclass
 class ProviderCredential:
@@ -419184,7 +419585,7 @@ Dokploy's architecture is the simplest correct design: applications are Docker c
 
 Upstream Dokploy covers the common case well. Our fork adds capabilities specific to the Hanzo ecosystem that upstream cannot or will not support:
 
-1. **Hanzo IAM integration (HIP-26)**: Upstream Dokploy supports GitHub and GitLab OAuth for login. We need login via hanzo.id (our IAM provider) using the OAuth 2.0 Authorization Code Grant with PKCE. This requires a custom OAuth provider implementation in Better Auth, the authentication library Dokploy uses.
+1. **Hanzo IAM integration (HIP-26)**: Upstream Dokploy supports GitHub and GitLab OAuth for login. We need login via hanzo.ai (our IAM provider) using the OAuth 2.0 Authorization Code Grant with PKCE. This requires a custom OAuth provider implementation in Better Auth, the authentication library Dokploy uses.
 
 2. **KMS secret injection (HIP-27)**: Upstream Dokploy stores environment variables in its own SQL database. We need environment variables to be sourced from Hanzo KMS at deploy time, so that secrets are never stored in the Platform database and rotation in KMS propagates to all deployments automatically.
 
@@ -419541,7 +419942,7 @@ hanzo domains my-app remove ex.com   # Remove a domain
           │         │
  ┌────────┴──┐  ┌───┴────────┐    ┌─────────────┐
  │ SQL │  │   KV               │    │  Hanzo IAM  │
- │   :5432    │  │   :6379     │    │  hanzo.id   │
+ │   :5432    │  │   :6379     │    │  hanzo.ai   │
  │  platform  │  │  (queues)   │    │  (OAuth)    │
  └────────────┘  └────────────┘    └─────────────┘
                                    ┌─────────────┐
@@ -419849,7 +420250,7 @@ published.
 
 ### Why IAM authorizes the pull, and there is no registry password
 
-Per-repository authorization happens at `hanzo.id/v1/iam/registry/token`
+Per-repository authorization happens at `hanzo.ai/v1/iam/registry/token`
 (HIP-0111): a client presents an IAM identity and receives a token scoped to the
 repository it asked for. There is no registry account, no shared push password
 and no per-repo credential to rotate — the same rule as everywhere else in the
@@ -420048,7 +420449,7 @@ What this HIP states about the push:
 1. **One destination.** The build pushes to `oci.hanzo.ai/<org>/<app>`. There is
    no second push, no mirror, and no `continue-on-error` publication lane.
 2. **The credential is an IAM token, obtained per repository.** The build
-   authenticates to `hanzo.id/v1/iam/registry/token` with its machine identity
+   authenticates to `hanzo.ai/v1/iam/registry/token` with its machine identity
    and receives a token scoped to the repository it named. No registry password
    exists to store, leak or rotate.
 3. **The push crosses the public ingress**, exactly as an outside client's would.
@@ -420899,7 +421300,7 @@ Hanzo operates 40+ domains across four organizations (hanzo.ai, lux.network, zoo
 
 3. **No geo-routing**: All DNS queries resolve to the same IP regardless of location. A user in Frankfurt adds 80ms of latency hitting a New York endpoint.
 
-4. **No DNSSEC**: A compromised resolver can redirect `hanzo.id` to a phishing page. For an identity provider handling OAuth tokens, this is a compliance requirement, not a theoretical risk.
+4. **No DNSSEC**: A compromised resolver can redirect `hanzo.ai` to a phishing page. For an identity provider handling OAuth tokens, this is a compliance requirement, not a theoretical risk.
 
 5. **Manual certificate provisioning**: Wildcard TLS certificates require DNS-01 ACME challenges, which require programmatic DNS record creation. Without a DNS API, certificate renewal breaks at 3 AM.
 
@@ -421051,7 +421452,7 @@ Each organization manages its own zones. Zone ownership is enforced by the manag
 |------|-------------|---------|
 | `hanzo.ai` | hanzo | Core platform services |
 | `hanzo.app` | hanzo | Application frontend |
-| `hanzo.id` | hanzo | Identity and access management |
+| `hanzo.ai` | hanzo | Identity and access management |
 | `hanzo.network` | hanzo | Edge and CDN |
 | `lux.network` | lux | Blockchain services |
 | `lux.id` | lux | Lux identity |
@@ -422256,7 +422657,7 @@ func main() {
 
 ### Access Control
 
-Grafana integrates with Hanzo IAM (hanzo.id) via OAuth2 for single sign-on. Role mapping:
+Grafana integrates with Hanzo IAM (hanzo.ai) via OAuth2 for single sign-on. Role mapping:
 
 | IAM Role | Grafana Role | Access |
 |----------|-------------|--------|
@@ -422271,9 +422672,9 @@ enabled = true
 name = Hanzo IAM
 client_id = ${VISOR_OAUTH_CLIENT_ID}
 client_secret = ${VISOR_OAUTH_CLIENT_SECRET}
-auth_url = https://hanzo.id/oauth/authorize
-token_url = https://hanzo.id/oauth/token
-api_url = https://hanzo.id/v1/iam/userinfo
+auth_url = https://hanzo.ai/oauth/authorize
+token_url = https://hanzo.ai/oauth/token
+api_url = https://hanzo.ai/v1/iam/userinfo
 scopes = openid profile email
 role_attribute_path = contains(groups[*], 'admin') && 'Admin' || contains(groups[*], 'editor') && 'Editor' || 'Viewer'
 allow_sign_up = true
@@ -423819,7 +424220,7 @@ Scenario: hanzo-k8s is destroyed (provider outage). RTO: 1 hour.
 3. `backup-pg-restore --cluster hanzo-k8s --latest`
 4. `backup-kv-restore --cluster hanzo-k8s --latest`
 5. `backup-ch-restore --cluster hanzo-k8s --latest`
-6. Update DNS (hanzo.id, cloud.hanzo.ai, etc.) to new cluster IP.
+6. Update DNS (hanzo.ai, cloud.hanzo.ai, etc.) to new cluster IP.
 7. Verify all services via `/healthz` endpoints.
 
 #### Runbook 3: Model Artifact Recovery
@@ -424073,7 +424474,7 @@ spec:
 |------|----------------|------|---------|
 | `api.hanzo.ai` | API Gateway (HIP-44) | 8080 | hanzo-k8s |
 | `llm.hanzo.ai` | LLM Gateway (HIP-4) | 4000 | hanzo-k8s |
-| `hanzo.id` | Hanzo IAM | 8000 | hanzo-k8s |
+| `hanzo.ai` | Hanzo IAM | 8000 | hanzo-k8s |
 | `lux.id` | Hanzo IAM | 8000 | hanzo-k8s |
 | `zoo.id` | Hanzo IAM | 8000 | hanzo-k8s |
 | `pars.id` | Hanzo IAM | 8000 | hanzo-k8s |
@@ -424510,7 +424911,7 @@ arrives.
 |-----|-------------|
 | **HIP-4** (LLM Gateway) | Ingress routes `llm.hanzo.ai` traffic to LLM Gateway. Separate processes at different layers. |
 | **HIP-14** (Application Deployment) | Dokploy generates IngressRoute resources that Ingress watches and routes. |
-| **HIP-26** (IAM) | Ingress routes `hanzo.id`, `lux.id`, `zoo.id`, `pars.id` to IAM. No auth at the ingress layer; auth is handled by the API Gateway or services themselves. |
+| **HIP-26** (IAM) | Ingress routes `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id` to IAM. No auth at the ingress layer; auth is handled by the API Gateway or services themselves. |
 | **HIP-27** (KMS) | Ingress routes `kms.hanzo.ai` to KMS. TLS certificates for strict SSL mode are stored as K8s Secrets provisioned by CertManager. |
 | **HIP-132** (Telemetry) | Ingress exports Prometheus metrics consumed by Grafana dashboards. Access logs feed into the log aggregation pipeline. |
 | **HIP-106** (Cloud) | Ingress routes `cloud.hanzo.ai` and `cloud.lux.network` to their respective cloud services. |
@@ -455464,7 +455865,7 @@ This decouples payment processing from service delivery. If Commerce is briefly 
                +----------------------------------------------+
                |           Hanzo IAM (HIP-26)                 |
                |     (user balances, transactions)            |
-               |            hanzo.id :8000                    |
+               |            hanzo.ai :8000                    |
                +----------------------------------------------+
                       ^              ^
                       |              |
@@ -456193,7 +456594,7 @@ Console does not own data. It is a management proxy that delegates to specialize
 ```
 Console (console.hanzo.ai)
     |
-    |-- IAM (hanzo.id, HIP-26)
+    |-- IAM (hanzo.ai, HIP-26)
     |     |-- Organization CRUD
     |     |-- User management
     |     |-- Role/membership management
@@ -456334,7 +456735,7 @@ interface ServiceHealth {
 Monitored services:
 | Service | Health Endpoint | Expected Response |
 |---------|----------------|-------------------|
-| IAM | `https://hanzo.id/healthz` | `{"status": "ok"}` |
+| IAM | `https://hanzo.ai/healthz` | `{"status": "ok"}` |
 | KMS | `https://api.hanzo.ai/v1/kms/healthz` | `{"status": "ok"}` |
 | LLM Gateway | `https://llm.hanzo.ai/health` | `{"status": "ok"}` |
 | Cloud | `https://cloud.hanzo.ai/healthz` | `{"status": "ok"}` |
@@ -456433,7 +456834,7 @@ Per-organization configuration managed through Console:
 | Analytics | ClickHouse | High-volume trace data, fast aggregation queries |
 | Cache/Queue | the one shared KV | session cache, background job processing |
 | Storage | MinIO (S3-compatible) | File attachments, exported reports |
-| Auth | NextAuth.js with IAM provider | Delegates to hanzo.id for OAuth |
+| Auth | NextAuth.js with IAM provider | Delegates to hanzo.ai for OAuth |
 
 ### Production Deployment
 
@@ -456448,7 +456849,7 @@ services:
       - "3000:3000"
     environment:
       # Console holds an identity, not a database and not a key.
-      IAM_ENDPOINT: https://hanzo.id
+      IAM_ENDPOINT: https://hanzo.ai
       IAM_CLIENT_ID: hanzo-console
       IAM_CLIENT_SECRET: ${IAM_CLIENT_SECRET}   # KMS reference: hanzo/console/…@prod
       EGRESS_ADDRESS: egress.hanzo.ai:9653      # every outbound call (HIP-0143)
@@ -456506,11 +456907,11 @@ Console uses NextAuth.js with a custom IAM provider:
 
 ```
 1. User visits console.hanzo.ai
-2. NextAuth redirects to hanzo.id/oauth/authorize
+2. NextAuth redirects to hanzo.ai/oauth/authorize
    ?client_id=hanzo-console-client-id
    &redirect_uri=console.hanzo.ai/api/auth/callback/hanzo-iam
    &scope=openid profile email
-3. User authenticates at hanzo.id
+3. User authenticates at hanzo.ai
 4. IAM redirects back with authorization code
 5. Console exchanges code for tokens via IAM token endpoint
 6. Console validates JWT, checks admin role
@@ -456603,7 +457004,7 @@ Requests from non-allowlisted IPs receive a 403 Forbidden response. This is enfo
 
 ### MFA Enforcement
 
-Console requires MFA for all admin users. On first login, if a user does not have WebAuthn or TOTP configured, Console redirects them to hanzo.id to enroll a second factor before granting a session. This is enforced by checking the `mfaEnabled` claim in the IAM JWT.
+Console requires MFA for all admin users. On first login, if a user does not have WebAuthn or TOTP configured, Console redirects them to hanzo.ai to enroll a second factor before granting a session. This is enforced by checking the `mfaEnabled` claim in the IAM JWT.
 
 ### Audit Trail
 
@@ -457999,7 +458400,7 @@ case and MUST work.
 | `id` | `HANZO_CLIENT_ID` | — | IAM client id |
 | `secret` | `HANZO_CLIENT_SECRET` | — | IAM client secret |
 | `base` | `HANZO_BASE_URL` | `https://api.hanzo.ai` | the one endpoint |
-| `issuer` | `HANZO_ISSUER_URL` | `https://hanzo.id` | where IAM answers |
+| `issuer` | `HANZO_ISSUER_URL` | `https://hanzo.ai` | where IAM answers |
 | `resource` | `HANZO_RESOURCE` | the value of `base` | RFC 8707 audience |
 
 Requests MUST go to `base` with paths under `/v1/`. An SDK MUST NOT emit an
@@ -460387,7 +460788,7 @@ Notify is a trusted service in the IAM ecosystem. It authenticates to IAM using 
 **User resolution**: When `to.user_id` is provided, Notify calls IAM's internal API to resolve the user's contact information:
 
 ```
-GET https://hanzo.id/v1/iam/get-user?id=hanzo/zach
+GET https://hanzo.ai/v1/iam/get-user?id=hanzo/zach
 Authorization: Bearer <IAM access token>
 
 Response:
@@ -461361,7 +461762,7 @@ The key words MUST, MUST NOT, SHOULD and MAY are as in RFC 2119.
 7. The host MUST serve `GET /.well-known/oauth-protected-resource` (and the
    `/v1/mcp`-suffixed form) naming the deployment's IAM issuer as the
    authorization server, so an MCP client can obtain a bearer through the
-   standard OAuth flow against `hanzo.id` (HIP-0111). The resource is the origin
+   standard OAuth flow against `hanzo.ai` (HIP-0111). The resource is the origin
    the client reached.
 
 ### §2 Local servers
@@ -469532,7 +469933,7 @@ driver.
 It implements OAuth 2.0, OpenID Connect, and SCIM 2.0, and provides multi-tenant
 authentication with per-organization white-label identity domains. Any
 organization registered in IAM can be assigned a branded login page and identity
-domain; the default deployment ships hanzo.id, lux.id, zoo.id, pars.id and
+domain; the default deployment ships hanzo.ai, lux.id, zoo.id, pars.id and
 id.ad.nexus.
 
 **Repository**: [github.com/hanzoai/iam](https://github.com/hanzoai/iam)
@@ -469555,7 +469956,7 @@ Every service in the Hanzo ecosystem needs authentication. Without a centralized
 
 ### Why Centralized IAM Solves This
 
-A single IAM instance at hanzo.id eliminates all five problems. Services delegate authentication entirely. The OAuth application model provides per-service isolation (each app has its own client ID, redirect URIs, and scopes). Multi-org support is built into the data model. And the user entity in IAM carries a `balance` field, so balance checks are a single query against the same database that validates the token.
+A single IAM instance at hanzo.ai eliminates all five problems. Services delegate authentication entirely. The OAuth application model provides per-service isolation (each app has its own client ID, redirect URIs, and scopes). Multi-org support is built into the data model. And the user entity in IAM carries a `balance` field, so balance checks are a single query against the same database that validates the token.
 
 ## Design Philosophy
 
@@ -469587,7 +469988,7 @@ Each organization gets its own white-label identity domain. The system supports 
 
 | Organization | Domain | Primary Color | Description |
 |-------------|--------|---------------|-------------|
-| Hanzo | hanzo.id | #fd4444 (red) | AI infrastructure |
+| Hanzo | hanzo.ai | #fd4444 (red) | AI infrastructure |
 | Lux | lux.id | #e4e4e7 (zinc) | Blockchain network |
 | Zoo | zoo.id | #10b981 (emerald) | Research foundation |
 | Pars | pars.id | #3b82f6 (blue) | Regional platform |
@@ -469606,7 +470007,7 @@ The `hanzo/id` login UI is designed to be forked for deep customization. Organiz
 - Or use the same `hanzoai/id` image with per-tenant env vars for lightweight white-labeling
 - Or add entries to the middleware tenant map for multi-domain deployment from a single image
 
-The alternative (path-based multi-tenancy like `hanzo.id/lux/login`) is fragile. It leaks the organizational structure into URLs, makes CORS configuration harder, and prevents each org from having a clean, branded identity domain that users can trust.
+The alternative (path-based multi-tenancy like `hanzo.ai/lux/login`) is fragile. It leaks the organizational structure into URLs, makes CORS configuration harder, and prevents each org from having a clean, branded identity domain that users can trust.
 
 ### Why balances are NOT IAM's
 
@@ -469643,7 +470044,7 @@ calling, never of what they can afford.
                               │
               ┌───────────────┼───────────────┐
               │               │               │
-         hanzo.id         lux.id          zoo.id ...
+         hanzo.ai         lux.id          zoo.id ...
               │               │               │
               └───────────────┼───────────────┘
                               │
@@ -469710,7 +470111,7 @@ Access tokens are JWTs signed with the application's certificate (e.g., `cert-ha
 
 When a request arrives, IAM resolves the organization context through the following chain:
 
-1. **Application lookup via `/v1/iam/get-app-login`**: The login UI (hosted at hanzo.id, served by the `hanzo.id-worker` Cloudflare Worker) calls this endpoint with the `clientId` from the OAuth authorize URL. IAM returns the application name and organization name. This is the source of truth.
+1. **Application lookup via `/v1/iam/get-app-login`**: The login UI (hosted at hanzo.ai, served by the `hanzo-iam-worker` Cloudflare Worker) calls this endpoint with the `clientId` from the OAuth authorize URL. IAM returns the application name and organization name. This is the source of truth.
 
 2. **Direct login via `/v1/iam/login`**: The payload includes `application` and `organization` fields. These must match the application's configured organization. Hardcoding `organization: "hanzo"` for all requests breaks scoped SSO clients (e.g., KMS has its own client ID and expects the correct org context).
 
@@ -469938,7 +470339,7 @@ Beego `runmode`.
 | `--init-data` | seed file, new entities only |
 
 Deployment environment: `IAM_ISSUER` pins the issuer per brand (e.g.
-`https://hanzo.id`) so every token and the discovery document advertise one
+`https://hanzo.ai`) so every token and the discovery document advertise one
 stable issuer regardless of request host, never steerable by `X-Forwarded-Host`.
 The three capability allow-lists — `IAM_TOKEN_EXCHANGE_APPS`,
 `IAM_ADMIN_TOKEN_EXCHANGE_APPS` and `IAM_KEY_MINT_ALLOWED_APPS` — are specified
@@ -470323,7 +470724,7 @@ stack of KMS's own; IAM is the sole authority for identity and tokens.
 #### Step 1: get an access token
 
 ```
-POST https://hanzo.id/v1/iam/oauth/token
+POST https://hanzo.ai/v1/iam/oauth/token
 Authorization: Basic base64(clientId:clientSecret)
 grant_type=client_credentials&resource=hanzo-kms
 ```
@@ -471166,7 +471567,7 @@ AI agents (HIP-0009, HIP-0025) authenticate to Hanzo services using short-lived 
 4. **Service validates JWT**: The receiving service verifies the signature against IAM's JWKS endpoint, checks expiry, and evaluates scopes.
 
 ```
-Agent                    IAM (hanzo.id)              LLM Gateway
+Agent                    IAM (hanzo.ai)              LLM Gateway
   │                          │                           │
   │ POST /v1/iam/login/oauth │                           │
   │ (client_credentials)     │                           │
@@ -473277,7 +473678,7 @@ key, no shared secret and no bearer invented for this boundary.
 A service mints one from the machine identity it already has:
 
 ```
-POST https://hanzo.id/v1/iam/oauth/token
+POST https://hanzo.ai/v1/iam/oauth/token
 Authorization: Basic base64(clientId:clientSecret)      # client_secret_basic
 grant_type=client_credentials&resource=hanzo-egress
 ```
@@ -474081,7 +474482,7 @@ Tags: **[IAM]** changes IAM, **[edge]** changes the identity boundary,
 | id `pages/Signup.tsx:12-19` | `/signup` ignores `invite` | reads it, or links go to `/join` **[bug]** |
 | team `hooks/useTiers.ts:48-57`, `:103-104` (same in ai app) | "superAdmin" = any member of eight paid orgs | `Sudo`; tier from subscriptions **[bug]** |
 | team `lib/auth/session.ts:172-212`, `:233-240` (ai app `:365-464`) | a second `orgs` decoder, `X-Org-Id` scope, `pick()` | token `org`; `POST /v1/iam/switch` |
-| team `lib/hanzo/team.ts:66-78`; `Contacts.tsx:586-587`; `Orgs.tsx:423-424` | browser-made invite code; `/signup?invite=` links hanzo.id drops | IAM-minted code; `/join` **[bug]** |
+| team `lib/hanzo/team.ts:66-78`; `Contacts.tsx:586-587`; `Orgs.tsx:423-424` | browser-made invite code; `/signup?invite=` links hanzo.ai drops | IAM-minted code; `/join` **[bug]** |
 | team `Orgs.tsx:369-373` (ai app `:352-356`); `Account.tsx:307` | `POST /v1/account/orgs`, a third way to create an org; a link to `/orgs/new`, which does not exist | `POST /v1/iam/organizations` |
 | team `Shell.tsx:2021-2022`, `:2206`; `lib/plans.ts:95-97` (ai app `plans.ts:102-104`, `Orgs.tsx:42-45`, `:386`) | acting org = display name, fallback `hanzo`; checkout names no org | token `org` |
 | ai app `components/account/AccountLayout.tsx:140`; `OrgSwitcher.tsx:163-165`, `:319-320` | a switch the AI client never hears; a `hanzo` fallback | one switch through IAM **[bug]** |
@@ -476060,7 +476461,7 @@ requires: HIP-0054, HIP-0097, HIP-0111, HIP-1115, HIP-1161
 
 ## Abstract
 
-Package `principal` (`/v1/principal`) defines the formal clearance and cryptographic verification plane for cross-organization entity authorization, sanctions/compliance checks, and payment clearance. Operating in conjunction with Hanzo IAM (`hanzo.id`) and sovereign DID identities (`did:hanzo:<org>:<user>`), `principal` provides automated, data-driven decisions on whether organizations may transact, contract, or exchange payments on Hanzo rails.
+Package `principal` (`/v1/principal`) defines the formal clearance and cryptographic verification plane for cross-organization entity authorization, sanctions/compliance checks, and payment clearance. Operating in conjunction with Hanzo IAM (`hanzo.ai`) and sovereign DID identities (`did:hanzo:<org>:<user>`), `principal` provides automated, data-driven decisions on whether organizations may transact, contract, or exchange payments on Hanzo rails.
 
 This proposal specifies the payment clearance lifecycle, regulatory obligation determination, and verifiable cryptographic identity statements.
 
@@ -476091,7 +476492,7 @@ Before a transaction settles between two organizations, the payment rail request
 ### 2. Cryptographic Identity Statements
 
 * Sovereign principals emit signed statements attesting to clearances, accreditations, and membership proofs.
-* Verifiers validate statements client-side against the entity's public keys published at `https://hanzo.id/.well-known/jwks.json` and DID documents ([HIP-0097](https://hips.hanzo.ai/hip-0097-clean-node-identity-did-hanzo-name)).
+* Verifiers validate statements client-side against the entity's public keys published at `https://hanzo.ai/.well-known/jwks.json` and DID documents ([HIP-0097](https://hips.hanzo.ai/hip-0097-clean-node-identity-did-hanzo-name)).
 * Statements provide non-repudiable audit trails for SOC2, ISO 27001, and financial regulatory audits.
 
 ### 3. HTTP Endpoints

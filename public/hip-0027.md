@@ -219,7 +219,7 @@ stack of KMS's own; IAM is the sole authority for identity and tokens.
 #### Step 1: get an access token
 
 ```
-POST https://hanzo.id/v1/iam/oauth/token
+POST https://hanzo.ai/v1/iam/oauth/token
 Authorization: Basic base64(clientId:clientSecret)
 grant_type=client_credentials&resource=hanzo-kms
 ```

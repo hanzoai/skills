@@ -136,7 +136,7 @@ When rebranding a fork for the Hanzo ecosystem:
 | Platform | Hanzo Platform | Not "Dokploy" |
 | Search | Hanzo Search | Not "Meilisearch" |
 | KMS | Hanzo KMS | Not "Hanzo KMS" |
-| IAM | Hanzo ID (hanzo.id) | Not "Hanzo IAM" |
+| IAM | Hanzo ID (hanzo.ai) | Not "Hanzo IAM" |
 | Studio | Hanzo Studio | Not "ComfyUI" |
 | Flow | Hanzo Flow | Not "Langflow" |
 | Insights | Hanzo Insights | Not "PostHog" |

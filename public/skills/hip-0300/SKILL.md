@@ -89,7 +89,7 @@ The key words MUST, MUST NOT, SHOULD and MAY are as in RFC 2119.
 7. The host MUST serve `GET /.well-known/oauth-protected-resource` (and the
    `/v1/mcp`-suffixed form) naming the deployment's IAM issuer as the
    authorization server, so an MCP client can obtain a bearer through the
-   standard OAuth flow against `hanzo.id` (HIP-0111). The resource is the origin
+   standard OAuth flow against `hanzo.ai` (HIP-0111). The resource is the origin
    the client reached.
 
 ### §2 Local servers

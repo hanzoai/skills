@@ -61,7 +61,7 @@ Hanzo runs all production services on **DOKS (DigitalOcean Kubernetes Service)**
 | `hanzo.ai` | hanzo-app | 3000 |
 | `api.hanzo.ai` | hanzo-gateway (KrakenD) | 8000 |
 | `llm.hanzo.ai` | hanzo-gateway | 8000 |
-| `hanzo.id`, `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
+| `hanzo.ai`, `lux.id`, `zoo.id`, `pars.id` | IAM (Hanzo IAM) | 8000 |
 | `kms.hanzo.ai` | KMS (Hanzo KMS) | 8080 |
 | `platform.hanzo.ai` | Platform (Dokploy) | 3000 |
 | `console.hanzo.ai` | Console (Langfuse) | 3000 |

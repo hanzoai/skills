@@ -15,7 +15,7 @@ requires: HIP-0054, HIP-0097, HIP-0111, HIP-1115, HIP-1161
 
 ## Abstract
 
-Package `principal` (`/v1/principal`) defines the formal clearance and cryptographic verification plane for cross-organization entity authorization, sanctions/compliance checks, and payment clearance. Operating in conjunction with Hanzo IAM (`hanzo.id`) and sovereign DID identities (`did:hanzo:<org>:<user>`), `principal` provides automated, data-driven decisions on whether organizations may transact, contract, or exchange payments on Hanzo rails.
+Package `principal` (`/v1/principal`) defines the formal clearance and cryptographic verification plane for cross-organization entity authorization, sanctions/compliance checks, and payment clearance. Operating in conjunction with Hanzo IAM (`hanzo.ai`) and sovereign DID identities (`did:hanzo:<org>:<user>`), `principal` provides automated, data-driven decisions on whether organizations may transact, contract, or exchange payments on Hanzo rails.
 
 This proposal specifies the payment clearance lifecycle, regulatory obligation determination, and verifiable cryptographic identity statements.
 
@@ -46,7 +46,7 @@ Before a transaction settles between two organizations, the payment rail request
 ### 2. Cryptographic Identity Statements
 
 * Sovereign principals emit signed statements attesting to clearances, accreditations, and membership proofs.
-* Verifiers validate statements client-side against the entity's public keys published at `https://hanzo.id/.well-known/jwks.json` and DID documents ([HIP-0097](https://hips.hanzo.ai/hip-0097-clean-node-identity-did-hanzo-name)).
+* Verifiers validate statements client-side against the entity's public keys published at `https://hanzo.ai/.well-known/jwks.json` and DID documents ([HIP-0097](https://hips.hanzo.ai/hip-0097-clean-node-identity-did-hanzo-name)).
 * Statements provide non-repudiable audit trails for SOC2, ISO 27001, and financial regulatory audits.
 
 ### 3. HTTP Endpoints

@@ -31,7 +31,7 @@ driver.
 It implements OAuth 2.0, OpenID Connect, and SCIM 2.0, and provides multi-tenant
 authentication with per-organization white-label identity domains. Any
 organization registered in IAM can be assigned a branded login page and identity
-domain; the default deployment ships hanzo.id, lux.id, zoo.id, pars.id and
+domain; the default deployment ships hanzo.ai, lux.id, zoo.id, pars.id and
 id.ad.nexus.
 
 **Repository**: [github.com/hanzoai/iam](https://github.com/hanzoai/iam)
@@ -54,7 +54,7 @@ Every service in the Hanzo ecosystem needs authentication. Without a centralized
 
 ### Why Centralized IAM Solves This
 
-A single IAM instance at hanzo.id eliminates all five problems. Services delegate authentication entirely. The OAuth application model provides per-service isolation (each app has its own client ID, redirect URIs, and scopes). Multi-org support is built into the data model. And the user entity in IAM carries a `balance` field, so balance checks are a single query against the same database that validates the token.
+A single IAM instance at hanzo.ai eliminates all five problems. Services delegate authentication entirely. The OAuth application model provides per-service isolation (each app has its own client ID, redirect URIs, and scopes). Multi-org support is built into the data model. And the user entity in IAM carries a `balance` field, so balance checks are a single query against the same database that validates the token.
 
 ## Design Philosophy
 
@@ -86,7 +86,7 @@ Each organization gets its own white-label identity domain. The system supports 
 
 | Organization | Domain | Primary Color | Description |
 |-------------|--------|---------------|-------------|
-| Hanzo | hanzo.id | #fd4444 (red) | AI infrastructure |
+| Hanzo | hanzo.ai | #fd4444 (red) | AI infrastructure |
 | Lux | lux.id | #e4e4e7 (zinc) | Blockchain network |
 | Zoo | zoo.id | #10b981 (emerald) | Research foundation |
 | Pars | pars.id | #3b82f6 (blue) | Regional platform |
@@ -105,7 +105,7 @@ The `hanzo/id` login UI is designed to be forked for deep customization. Organiz
 - Or use the same `hanzoai/id` image with per-tenant env vars for lightweight white-labeling
 - Or add entries to the middleware tenant map for multi-domain deployment from a single image
 
-The alternative (path-based multi-tenancy like `hanzo.id/lux/login`) is fragile. It leaks the organizational structure into URLs, makes CORS configuration harder, and prevents each org from having a clean, branded identity domain that users can trust.
+The alternative (path-based multi-tenancy like `hanzo.ai/lux/login`) is fragile. It leaks the organizational structure into URLs, makes CORS configuration harder, and prevents each org from having a clean, branded identity domain that users can trust.
 
 ### Why balances are NOT IAM's
 
@@ -142,7 +142,7 @@ calling, never of what they can afford.
                               │
               ┌───────────────┼───────────────┐
               │               │               │
-         hanzo.id         lux.id          zoo.id ...
+         hanzo.ai         lux.id          zoo.id ...
               │               │               │
               └───────────────┼───────────────┘
                               │
@@ -209,7 +209,7 @@ Access tokens are JWTs signed with the application's certificate (e.g., `cert-ha
 
 When a request arrives, IAM resolves the organization context through the following chain:
 
-1. **Application lookup via `/v1/iam/get-app-login`**: The login UI (hosted at hanzo.id, served by the `hanzo.id-worker` Cloudflare Worker) calls this endpoint with the `clientId` from the OAuth authorize URL. IAM returns the application name and organization name. This is the source of truth.
+1. **Application lookup via `/v1/iam/get-app-login`**: The login UI (hosted at hanzo.ai, served by the `hanzo-iam-worker` Cloudflare Worker) calls this endpoint with the `clientId` from the OAuth authorize URL. IAM returns the application name and organization name. This is the source of truth.
 
 2. **Direct login via `/v1/iam/login`**: The payload includes `application` and `organization` fields. These must match the application's configured organization. Hardcoding `organization: "hanzo"` for all requests breaks scoped SSO clients (e.g., KMS has its own client ID and expects the correct org context).
 
@@ -437,7 +437,7 @@ Beego `runmode`.
 | `--init-data` | seed file, new entities only |
 
 Deployment environment: `IAM_ISSUER` pins the issuer per brand (e.g.
-`https://hanzo.id`) so every token and the discovery document advertise one
+`https://hanzo.ai`) so every token and the discovery document advertise one
 stable issuer regardless of request host, never steerable by `X-Forwarded-Host`.
 The three capability allow-lists — `IAM_TOKEN_EXCHANGE_APPS`,
 `IAM_ADMIN_TOKEN_EXCHANGE_APPS` and `IAM_KEY_MINT_ALLOWED_APPS` — are specified

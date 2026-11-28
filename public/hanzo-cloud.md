@@ -40,7 +40,7 @@ used to live at `hanzoai/cloud` was renamed to `hanzoai/ai` and mounts as the
 4. **Subsystems fail closed**: an embed without its required config refuses
    to mount. Disabled-by-default in production; deployments enable
    explicitly via `cfg.Enable` (flags/env).
-5. **IAM identity from hanzo.id**; org from the JWT `owner` claim; all data
+5. **IAM identity from hanzo.ai**; org from the JWT `owner` claim; all data
    scoped to org.
 
 ## Quick reference
