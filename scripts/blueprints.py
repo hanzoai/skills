@@ -1,47 +1,86 @@
 #!/usr/bin/env python3
-"""Blueprint sources -> the registry catalog and the build manifests.
+"""Starter blueprints: HIP-1471 documents, their HIP-1335 listings, and offline bundles.
 
-A blueprint lives at blueprints/<id>/blueprint.json: the WorkspaceBlueprint
-manifest (hanzo.ai/blueprint/v1) minus two things only a build knows, the file
-list with hashes and the commit it was built from, plus `include`, the paths
-under the repository root it carries.
+A source at blueprints/<id>/blueprint.json is a HIP-1471 WorkspaceBlueprint
+(workspace.hanzo.ai/v1) with the digests left out: each `skills[].ref` names a
+skill listing and its version, and each `dependencies[]` names a blueprint and
+its version. This script fills in every digest, validates the result with the
+HIP's own reference implementation, and publishes:
 
-  python3 scripts/blueprints.py            write public/blueprints/index.{json,md}
-  python3 scripts/blueprints.py --check    exit 1 if they are stale or a source is wrong
-  python3 scripts/blueprints.py build OUT  write OUT/<id>.json, each stamped with HEAD,
-                                           ready for `skill blueprint pack`
+  public/blueprints/<id>-<version>.json        the WorkspaceBlueprint
+  public/listings/skill/<name>-<version>.json  HIP-1335 skill listing (artifact = SKILL.md)
+  public/listings/pack/<id>-<version>.json     HIP-1335 pack listing (artifact = the blueprint)
+  public/blueprints/registry.json              every (name, version) -> digest ever published
+  public/blueprints/index.json, index.md       the catalog: modes, permissions, skills, digests
 
-Bundling, signing, verifying and installing are not here. They are
-@hanzo/skill (`skill blueprint ...`), the one implementation App, Command and
-this repository's CI all call.
+Commands (all need HANZO_HIPS, a hanzoai/hips checkout at HIPS_COMMIT):
 
-A source is refused unless every skill it includes is one this repository may
-redistribute inside a bundle: Hanzo's own (source hanzoai/skills, or no source
-and `license: MIT`, with no licence file of its own), or a skill from an
-upstream listed in UPSTREAMS whose notice file the blueprint also includes.
-Anything else, including the Apache-2.0 skills NOTICE lists, stays out until
-someone adds its terms here on purpose.
+  blueprints.py                                write everything above
+  blueprints.py --check                        exit 1 if any of it is stale or a rule fails
+  blueprints.py bundle <id> <out>              an unsigned offline bundle
+  blueprints.py sign <bundle> <key.pem> <id>   add an Ed25519 signature (key never stored)
+  blueprints.py verify <bundle> <keys.json>    exit 1 unless everything in it checks
+
+Two rules a registry must keep, and this one does:
+
+- (name, version) is immutable (HIP-1471 section 3). registry.json records every
+  digest ever published; a source whose bytes changed without a new version is
+  refused.
+- Only skills Hanzo may redistribute are carried: exactly one `source:` line,
+  reading `hanzoai/skills` or `hanzoai/skills (Hanzo Team Seat N — ...)`, and
+  no file beside the SKILL.md. A marketplace install copies one SKILL.md and
+  nothing else (HIP-1335), so a skill from another upstream, whose licence
+  needs its notice to travel with it, cannot be a listing here.
+
+The offline bundle ("hanzo-blueprint-bundle/1") is everything a device needs to
+install a blueprint with no network: the blueprint, the blueprints it depends
+on, and every listing artifact's bytes, plus detached signatures:
+
+  { "format": "hanzo-blueprint-bundle/1",
+    "digest": "<root blueprint digest>",
+    "blueprints": { "<digest>": <WorkspaceBlueprint>, ... },   root and its dependencies
+    "listings":   { "<digest>": <HIP-1335 listing manifest>, ... },
+    "artifacts":  { "<digest>": "<base64 bytes>", ... },
+    "signatures": [ { "keyId": "...", "alg": "ed25519", "sig": "<base64>" } ] }
+
+  signature = Ed25519( utf8("hanzo-blueprint-bundle/1\\n" + digest) )
+
+The root digest pins its dependencies' digests and every skill's artifact
+digest, so one signature over it covers every byte in the bundle. The prefix
+keeps a blueprint signature from ever being valid for anything else.
 """
+import base64
+import hashlib
+import importlib.util
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "blueprints")
-OUT = os.path.join(ROOT, "public", "blueprints")
-
-# upstream `source:` value -> the notice file a bundle must carry with it
-UPSTREAMS = {"phuryn/pm-skills": "blueprints/NOTICE"}
-OURS = {"hanzoai/skills"}
-MODES = ["local", "hybrid", "cloud", "self-hosted"]
+PUBLIC = os.path.join(ROOT, "public")
+SITE = "https://hanzoskills.com"
+PUBLISHER = "hanzo"
+# hanzoai/hips#45 (HIP-1471, Draft) at the commit this was built against.
+HIPS_COMMIT = "65476bdc706cebaa18c1dd7564efa213ed12d860"
+# The only two forms Hanzo writes; anything else ("adapted from ...") is not ours.
+OURS = re.compile(r"hanzoai/skills( \(Hanzo Team Seat [0-9]+ — [^()]+\))?")
+BUNDLE_FORMAT = "hanzo-blueprint-bundle/1"
+MODES = ["local", "hybrid", "sovereign", "cloud"]
 MODE_TEXT = {
-    "local": "Local: on this machine, no account, no hosted inference",
-    "hybrid": "Hybrid: local, with hosted tools you allow",
+    "local": "Local: on this device only, no hosted inference, no network after setup",
+    "hybrid": "Hybrid: on this device, with named Hanzo Cloud capabilities you consent to",
+    "sovereign": "Sovereign: infrastructure you control, no Hanzo-hosted dependency",
     "cloud": "Cloud: Hanzo Cloud",
-    "self-hosted": "Self-hosted: your own Hanzo deployment",
 }
+SPKI_ED25519 = bytes.fromhex("302a300506032b6570032100")
+
+
+class Refused(Exception):
+    pass
 
 
 def die(msg):
@@ -49,158 +88,376 @@ def die(msg):
     sys.exit(1)
 
 
-def frontmatter(path):
-    with open(path, encoding="utf-8") as f:
-        text = f.read()
+def wb():
+    """The HIP-1471 reference implementation, pinned."""
+    hips = os.environ.get("HANZO_HIPS")
+    if not hips:
+        raise Refused("set HANZO_HIPS to a hanzoai/hips checkout at " + HIPS_COMMIT)
+    head = subprocess.run(["git", "-C", hips, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if head != HIPS_COMMIT:
+        raise Refused(f"HANZO_HIPS is at {head or '?'}, not {HIPS_COMMIT}")
+    spec = importlib.util.spec_from_file_location("workspace_blueprint", os.path.join(hips, "scripts", "workspace_blueprint.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def sha256(data):
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def frontmatter(text, where):
+    """Top-level `key: value` lines. A key given twice is refused, not resolved."""
     m = re.match(r"---\r?\n(.*?)\r?\n---", text, re.S)
     out = {}
     for line in (m.group(1) if m else "").splitlines():
         k, sep, v = line.partition(":")
-        if sep and not line.startswith((" ", "\t")):
-            out[k.strip()] = v.strip().strip('"')
+        if sep and not line.startswith((" ", "\t", "#")):
+            k = k.strip()
+            if k in out:
+                raise Refused(f"{where}: frontmatter gives {k} twice")
+            out[k] = v.strip().strip('"')
     return out
 
 
-def check_include(bp_id, include):
-    skills = []
-    for rel in include:
-        if rel.startswith("/") or ".." in rel.split("/"):
-            die(f"{bp_id}: include {rel!r} must be a relative path inside the repository")
-        if not os.path.exists(os.path.join(ROOT, rel)):
-            die(f"{bp_id}: include {rel!r} does not exist")
-        if not rel.startswith("skills/"):
-            continue
-        name = rel.split("/")[1]
-        doc = os.path.join(ROOT, "skills", name, "SKILL.md")
-        if rel != f"skills/{name}" or not os.path.isfile(doc):
-            die(f"{bp_id}: include {rel!r} must be a whole skill directory, skills/<name>")
-        fm = frontmatter(doc)
-        source = fm.get("source", "").split(" ")[0]
-        own_licence = [f for f in os.listdir(os.path.dirname(doc)) if f.upper().startswith("LICEN")]
-        if source in UPSTREAMS:
-            if UPSTREAMS[source] not in include:
-                die(f"{bp_id}: {name} is from {source}; include {UPSTREAMS[source]} so its notice travels with it")
-        elif own_licence:
-            die(f"{bp_id}: {name} carries its own {own_licence[0]}; add its terms to UPSTREAMS before bundling it")
-        elif source in OURS or (source == "" and fm.get("license") == "MIT"):
-            pass
-        else:
-            die(f"{bp_id}: {name} has source {source or '(none)'} and no MIT licence line; its rights are not established")
-        skills.append(name)
-    return skills
+# ── listings ──────────────────────────────────────────────
 
+def skill_listing(name, version):
+    d = os.path.join(ROOT, "skills", name)
+    doc = os.path.join(d, "SKILL.md")
+    if not re.fullmatch(r"[a-z][a-z0-9-]{0,62}", name) or not os.path.isfile(doc):
+        raise Refused(f"skill {name!r} is not a skill directory, skills/<name>/SKILL.md")
+    files = sorted(os.listdir(d))
+    if files != ["SKILL.md"]:
+        # A skill listing's artifact is one SKILL.md (HIP-1335); the rest would not install.
+        raise Refused(f"skill {name} has files beyond SKILL.md ({', '.join(f for f in files if f != 'SKILL.md')}); a skill listing carries one SKILL.md")
+    with open(doc, "rb") as f:
+        data = f.read()
+    fm = frontmatter(data.decode("utf-8"), f"skills/{name}/SKILL.md")
+    source = fm.get("source", "")
+    if not OURS.fullmatch(source):
+        raise Refused(f"skill {name} has source {source or '(none)'}; Hanzo's right to redistribute it is not established")
+    if fm.get("name") != name or not fm.get("description"):
+        raise Refused(f"skill {name}: SKILL.md needs name: {name} and a description")
+    return {
+        "kind": "skill",
+        "name": name,
+        "version": version,
+        "title": name,
+        "summary": fm["description"],
+        "publisher": PUBLISHER,
+        "license": "MIT",
+        "permissions": [],
+        "artifact": {"hash": sha256(data), "size": len(data), "url": f"{SITE}/skills/{name}/SKILL.md"},
+    }, data
+
+
+def pack_listing(doc, digest, size):
+    m = doc["metadata"]
+    return {
+        "kind": "pack",
+        "name": m["name"],
+        "version": m["version"],
+        "title": m["title"],
+        "summary": m["summary"],
+        "publisher": m["publisher"],
+        "license": m["license"],
+        "permissions": doc.get("permissions", []),
+        "artifact": {"hash": digest, "size": size, "url": f"{SITE}/blueprints/{m['name']}-{m['version']}.json"},
+    }
+
+
+# ── build ─────────────────────────────────────────────────
 
 def load_sources():
-    out = []
+    out = {}
     for bp_id in sorted(os.listdir(SRC)):
         path = os.path.join(SRC, bp_id, "blueprint.json")
-        if not os.path.isfile(path):
-            continue
-        with open(path, encoding="utf-8") as f:
-            bp = json.load(f)
-        if bp.get("id") != bp_id:
-            die(f"{path}: id must be {bp_id!r}, the directory it is in")
-        for key in ("files",):
-            if key in bp:
-                die(f"{path}: {key} is computed by the build; remove it")
-        if "commit" in bp.get("source", {}):
-            die(f"{path}: source.commit is stamped by the build; remove it")
-        if bp.get("source", {}).get("path") != f"blueprints/{bp_id}":
-            die(f"{path}: source.path must be blueprints/{bp_id}")
-        modes = bp.get("deploymentModes", [])
-        if not modes or any(m not in MODES for m in modes):
-            die(f"{path}: deploymentModes must be drawn from {', '.join(MODES)}")
-        bp["_skills"] = check_include(bp_id, bp.get("include", []))
-        out.append(bp)
-    ids = {b["id"]: b for b in out}
-    for b in out:
-        for d in b.get("dependencies", []):
-            if d["id"] not in ids:
-                die(f"{b['id']}: depends on {d['id']}, which is not a blueprint here")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                src = json.load(f)
+            if src.get("metadata", {}).get("name") != bp_id:
+                raise Refused(f"{path}: metadata.name must be {bp_id!r}, the directory it is in")
+            out[bp_id] = src
     return out
 
 
-def catalog(sources):
-    return {
+def build(mod):
+    """Every published object, keyed by its path under public/."""
+    sources = load_sources()
+    docs, digests, listings, artifacts = {}, {}, {}, {}
+
+    def resolve(bp_id, stack=()):
+        if bp_id in docs:
+            return
+        if bp_id in stack:
+            raise Refused(f"dependency cycle: {' -> '.join(stack + (bp_id,))}")
+        if bp_id not in sources:
+            raise Refused(f"{stack[-1] if stack else '?'} depends on {bp_id}, which is not a blueprint here")
+        doc = json.loads(json.dumps(sources[bp_id]))
+        for dep in doc.get("dependencies", []):
+            if "digest" in dep:
+                raise Refused(f"{bp_id}: dependency digests are computed; remove {dep['blueprint']}'s")
+            resolve(dep["blueprint"], stack + (bp_id,))
+            got = docs[dep["blueprint"]]["metadata"]["version"]
+            if got != dep["version"]:
+                raise Refused(f"{bp_id} pins {dep['blueprint']} {dep['version']}, but the source is {got}")
+            dep["digest"] = digests[dep["blueprint"]]
+        for s in doc.get("skills", []):
+            ref = s["ref"]
+            if "digest" in ref:
+                raise Refused(f"{bp_id}: skill digests are computed; remove {ref['listing']}'s")
+            listing, data = skill_listing(ref["listing"], ref["version"])
+            ref["digest"] = listing["artifact"]["hash"]
+            listings[f"skill/{ref['listing']}-{ref['version']}"] = listing
+            artifacts[ref["digest"]] = data
+        errors = mod.validate(doc)
+        if errors:
+            raise Refused(f"{bp_id} is not a valid HIP-1471 blueprint: " + "; ".join(f"{e.code} {e.where}: {e.msg}" for e in errors))
+        docs[bp_id] = doc
+        digests[bp_id] = mod.digest(doc)
+
+    for bp_id in sources:
+        resolve(bp_id)
+    for bp_id, doc in docs.items():
+        listings[f"pack/{bp_id}-{doc['metadata']['version']}"] = pack_listing(doc, digests[bp_id], len(mod.canonical(doc)))
+    return docs, digests, listings, artifacts
+
+
+def registry_update(old, listings):
+    """(kind/name-version) -> digest, append-only."""
+    new = dict(old)
+    for key, listing in listings.items():
+        h = listing["artifact"]["hash"]
+        if key in old and old[key] != h:
+            kind, nv = key.split("/", 1)
+            raise Refused(f"{kind} {nv} was published as {old[key]}; its bytes are now {h}. A published version is immutable: give it a new version")
+        new[key] = h
+    return dict(sorted(new.items()))
+
+
+def render(mod):
+    docs, digests, listings, _ = build(mod)
+    reg_path = os.path.join(PUBLIC, "blueprints", "registry.json")
+    try:
+        with open(reg_path, encoding="utf-8") as f:
+            old = json.load(f)["published"]
+    except FileNotFoundError:
+        old = {}
+    files = {}
+
+    def put(rel, obj):
+        files[os.path.join(PUBLIC, rel)] = json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+
+    for bp_id, doc in docs.items():
+        put(f"blueprints/{bp_id}-{doc['metadata']['version']}.json", doc)
+    for key, listing in listings.items():
+        put(f"listings/{key}.json", listing)
+    put("blueprints/registry.json", {
+        "format": "hanzo-registry/1",
+        "rule": "a (kind, name, version) once published keeps its digest forever (HIP-1471 section 3)",
+        "published": registry_update(old, listings),
+    })
+    catalog = {
         "format": "hanzo-blueprint-catalog/1",
-        "engine": "@hanzo/skill (skill blueprint)",
+        "contract": "HIP-1471 workspace.hanzo.ai/v1",
+        "bundle": BUNDLE_FORMAT,
         "deploymentModes": [{"id": m, "label": MODE_TEXT[m]} for m in MODES],
         "blueprints": [
             {
-                "id": b["id"],
-                "version": b["version"],
-                "title": b["title"],
-                "description": b["description"],
-                "license": b["license"],
-                "deploymentModes": b["deploymentModes"],
-                "dependencies": b["dependencies"],
-                "permissions": b["permissions"],
-                "skills": b["_skills"],
-                "notices": b["notices"],
-                "source": f"{b['source']['repository']}/tree/main/{b['source']['path']}",
+                "name": bp_id,
+                "version": doc["metadata"]["version"],
+                "title": doc["metadata"]["title"],
+                "summary": doc["metadata"]["summary"],
+                "license": doc["metadata"]["license"],
+                "digest": digests[bp_id],
+                "deploymentModes": doc["deployment"]["modes"],
+                "defaultMode": doc["deployment"]["default"],
+                "dependencies": doc.get("dependencies", []),
+                "permissions": doc.get("permissions", []),
+                "skills": [s["ref"] for s in doc.get("skills", [])],
+                "blueprint": f"{SITE}/blueprints/{bp_id}-{doc['metadata']['version']}.json",
+                "pack": f"{SITE}/listings/pack/{bp_id}-{doc['metadata']['version']}.json",
             }
-            for b in sources
+            for bp_id, doc in docs.items()
         ],
     }
+    put("blueprints/index.json", catalog)
+    files[os.path.join(PUBLIC, "blueprints", "index.md")] = render_md(catalog)
+    return files
 
 
 def render_md(cat):
     lines = [
         "# Hanzo starter blueprints",
         "",
-        "A blueprint is a signed starter workspace in one offline file. The installer",
-        "is a library, @hanzo/skill, so an app can call it with no shell; from a",
-        "terminal it is `skill blueprint plan` then `skill blueprint install`.",
-        "Install refuses an unsigned or altered bundle, an unsupported mode, a",
-        "missing dependency and any permission you have not approved. Updates keep",
-        "files you changed; rollback and uninstall work offline.",
+        "Each blueprint is a HIP-1471 WorkspaceBlueprint, published as the artifact of a",
+        "HIP-1335 `pack` listing whose hash is the blueprint's digest. Every skill it",
+        "carries is a `skill` listing pinned by the sha256 of its SKILL.md. A published",
+        "version never changes; a change is a new version.",
         "",
-        "| Blueprint | Version | Local | Hybrid | Cloud | Self-hosted | Needs |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Blueprint | Version | Local | Hybrid | Sovereign | Cloud | Default | Needs |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for b in cat["blueprints"]:
         cells = ["yes" if m in b["deploymentModes"] else "no" for m in MODES]
-        needs = ", ".join(f"{d['id']} {d['version']}" for d in b["dependencies"]) or "nothing"
-        lines.append(f"| {b['title']} (`{b['id']}`) | {b['version']} | {' | '.join(cells)} | {needs} |")
+        needs = ", ".join(f"{d['blueprint']} {d['version']}" for d in b["dependencies"]) or "nothing"
+        lines.append(f"| {b['title']} (`{b['name']}`) | {b['version']} | {' | '.join(cells)} | {b['defaultMode']} | {needs} |")
     for b in cat["blueprints"]:
-        lines += ["", f"## {b['title']}", "", b["description"], "", f"License: {b['license']}. Source: {b['source']}", ""]
-        lines.append("Asks for:")
-        lines += [f"- `{p['scope']}`: {p['reason']}" for p in b["permissions"]]
-        lines += ["", "Skills: " + ", ".join(f"`{s}`" for s in b["skills"])]
-        for n in b["notices"]:
-            lines += ["", f"Notice: {n}"]
+        lines += ["", f"## {b['title']} {b['version']}", "", b["summary"], "",
+                  f"- Licence: {b['license']}",
+                  f"- Digest: `{b['digest']}`",
+                  f"- Blueprint: {b['blueprint']}",
+                  f"- Pack listing: {b['pack']}",
+                  "- Asks for: " + (", ".join(f"`{p}`" for p in b["permissions"]) or "no permissions"),
+                  "- Skills: " + ", ".join(f"`{s['listing']}` {s['version']}" for s in b["skills"])]
     return "\n".join(lines) + "\n"
 
 
-def rendered(sources):
-    cat = catalog(sources)
+# ── bundle, sign, verify ─────────────────────────────────
+
+def _closure(docs, digests, bp_id, out):
+    out[digests[bp_id]] = docs[bp_id]
+    for dep in docs[bp_id].get("dependencies", []):
+        _closure(docs, digests, dep["blueprint"], out)
+
+
+def make_bundle(mod, bp_id):
+    docs, digests, listings, artifacts = build(mod)
+    if bp_id not in docs:
+        raise Refused(f"no blueprint {bp_id}")
+    blueprints = {}
+    _closure(docs, digests, bp_id, blueprints)
+    want = {s["ref"]["digest"] for d in blueprints.values() for s in d.get("skills", [])}
     return {
-        os.path.join(OUT, "index.json"): json.dumps(cat, indent=2, ensure_ascii=False) + "\n",
-        os.path.join(OUT, "index.md"): render_md(cat),
+        "format": BUNDLE_FORMAT,
+        "digest": digests[bp_id],
+        "blueprints": dict(sorted(blueprints.items())),
+        "listings": {l["artifact"]["hash"]: l for l in sorted(listings.values(), key=lambda l: l["artifact"]["hash"]) if l["kind"] == "skill" and l["artifact"]["hash"] in want},
+        "artifacts": {h: base64.b64encode(artifacts[h]).decode() for h in sorted(want)},
+        "signatures": [],
     }
 
 
-def head_commit():
-    return subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+def message(digest):
+    return f"{BUNDLE_FORMAT}\n{digest}".encode()
+
+
+def _openssl(args, data=None):
+    return subprocess.run(["openssl", *args], input=data, capture_output=True)
+
+
+def sign_bundle(bundle, key_pem, key_id):
+    with tempfile.TemporaryDirectory() as t:
+        m = os.path.join(t, "m")
+        with open(m, "wb") as f:
+            f.write(message(bundle["digest"]))
+        r = _openssl(["pkeyutl", "-sign", "-inkey", key_pem, "-rawin", "-in", m])
+        if r.returncode != 0:
+            raise Refused("signing failed: " + r.stderr.decode().strip())
+    sig = base64.b64encode(r.stdout).decode()
+    return {**bundle, "signatures": [s for s in bundle["signatures"] if s["keyId"] != key_id] + [{"keyId": key_id, "alg": "ed25519", "sig": sig}]}
+
+
+def _verify_sig(public_b64, msg, sig_b64):
+    raw = base64.b64decode(public_b64, validate=True)
+    if len(raw) != 32:
+        raise Refused("a trusted key is not a 32-byte Ed25519 public key")
+    pem = "-----BEGIN PUBLIC KEY-----\n" + base64.b64encode(SPKI_ED25519 + raw).decode() + "\n-----END PUBLIC KEY-----\n"
+    with tempfile.TemporaryDirectory() as t:
+        paths = {n: os.path.join(t, n) for n in ("k", "m", "s")}
+        for n, data in (("k", pem.encode()), ("m", msg), ("s", base64.b64decode(sig_b64))):
+            with open(paths[n], "wb") as f:
+                f.write(data)
+        r = _openssl(["pkeyutl", "-verify", "-pubin", "-inkey", paths["k"], "-rawin", "-in", paths["m"], "-sigfile", paths["s"]])
+    return r.returncode == 0
+
+
+def verify_bundle(mod, bundle, trusted):
+    """Refused with the first problem, or the key ids that signed it."""
+    if not isinstance(bundle, dict) or bundle.get("format") != BUNDLE_FORMAT:
+        raise Refused(f"not a {BUNDLE_FORMAT} bundle")
+    for k in ("blueprints", "listings", "artifacts"):
+        if not isinstance(bundle.get(k), dict):
+            raise Refused(f"{k} must be an object")
+    root = bundle.get("digest")
+    for d, doc in bundle["blueprints"].items():
+        errors = mod.validate(doc)
+        if errors:
+            raise Refused(f"blueprint {d} is invalid: {errors[0].code} {errors[0].where}: {errors[0].msg}")
+        if mod.digest(doc) != d:
+            raise Refused(f"blueprint filed under {d} has digest {mod.digest(doc)}")
+    if root not in bundle["blueprints"]:
+        raise Refused("the root blueprint is not in the bundle")
+    reached, want = set(), set()
+
+    def walk(d):
+        if d in reached:
+            return
+        if d not in bundle["blueprints"]:
+            raise Refused(f"dependency {d} is not in the bundle")
+        reached.add(d)
+        doc = bundle["blueprints"][d]
+        for s in doc.get("skills", []):
+            want.add(s["ref"]["digest"])
+        for dep in doc.get("dependencies", []):
+            walk(dep["digest"])
+
+    walk(root)
+    if set(bundle["blueprints"]) != reached:
+        raise Refused("the bundle carries blueprints its root does not depend on")
+    if set(bundle["artifacts"]) != want or set(bundle["listings"]) != want:
+        raise Refused("the bundle's artifacts and listings are not exactly the ones its blueprints pin")
+    for h, b64 in bundle["artifacts"].items():
+        data = base64.b64decode(b64, validate=True)
+        if sha256(data) != h:
+            raise Refused(f"artifact filed under {h} hashes to {sha256(data)}")
+        art = bundle["listings"][h].get("artifact", {})
+        if art.get("hash") != h or art.get("size") != len(data):
+            raise Refused(f"listing for {h} does not describe its artifact")
+    keys = {k["keyId"]: k["publicKey"] for k in trusted}
+    signed, bad = [], False
+    for s in bundle.get("signatures", []):
+        if s.get("alg") != "ed25519" or s.get("keyId") not in keys:
+            continue
+        if _verify_sig(keys[s["keyId"]], message(root), s.get("sig", "")):
+            signed.append(s["keyId"])
+        else:
+            bad = True
+    if not signed:
+        if bad:
+            raise Refused("a trusted key's signature does not match this bundle")
+        raise Refused("bundle is unsigned" if not bundle.get("signatures") else "no signature from a trusted key")
+    return signed
+
+
+# ── main ──────────────────────────────────────────────────
+
+def _read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def main(argv):
-    sources = load_sources()
-    if argv[:1] == ["build"]:
-        if len(argv) != 2:
-            die("usage: blueprints.py build <out-dir>")
-        os.makedirs(argv[1], exist_ok=True)
-        commit = head_commit()
-        for b in sources:
-            m = {k: v for k, v in b.items() if not k.startswith("_")}
-            m["source"] = {**m["source"], "commit": commit}
-            with open(os.path.join(argv[1], f"{b['id']}.json"), "w", encoding="utf-8") as f:
-                json.dump(m, f, indent=2, ensure_ascii=False)
-                f.write("\n")
-            print(f"{b['id']}@{b['version']} -> {argv[1]}/{b['id']}.json ({commit[:12]})")
+    mod = wb()
+    if argv[:1] == ["bundle"] and len(argv) == 3:
+        b = make_bundle(mod, argv[1])
+        with open(argv[2], "w", encoding="utf-8") as f:
+            json.dump(b, f)
+        print(f"{argv[1]} {b['digest']} ({len(b['artifacts'])} artifacts, unsigned)")
         return
-    files = rendered(sources)
-    if argv[:1] == ["--check"]:
+    if argv[:1] == ["sign"] and len(argv) == 4:
+        b = sign_bundle(_read(argv[1]), argv[2], argv[3])
+        with open(argv[1], "w", encoding="utf-8") as f:
+            json.dump(b, f)
+        print(f"signed {b['digest']} as {argv[3]}")
+        return
+    if argv[:1] == ["verify"] and len(argv) == 3:
+        signed = verify_bundle(mod, _read(argv[1]), _read(argv[2])["keys"])
+        print(f"ok {_read(argv[1])['digest']} signed by {', '.join(signed)}")
+        return
+    files = render(mod)
+    if argv == ["--check"]:
         stale = []
         for path, text in files.items():
             try:
@@ -211,17 +468,20 @@ def main(argv):
                 pass
             stale.append(os.path.relpath(path, ROOT))
         if stale:
-            die(f"stale: {', '.join(stale)}; run python3 scripts/blueprints.py")
-        print(f"{len(sources)} blueprints, catalog current")
+            raise Refused(f"stale: {', '.join(stale)}; run python3 scripts/blueprints.py")
+        print(f"{sum(1 for p in files if '/blueprints/' in p and re.search(r'-[0-9.]+\.json$', p))} blueprints, catalog and registry current")
         return
     if argv:
-        die(f"unknown arguments {' '.join(argv)}")
-    os.makedirs(OUT, exist_ok=True)
+        raise Refused("usage: see the docstring at the top of scripts/blueprints.py")
     for path, text in files.items():
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
         print(f"wrote {os.path.relpath(path, ROOT)}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    try:
+        main(sys.argv[1:])
+    except Refused as e:
+        die(str(e))

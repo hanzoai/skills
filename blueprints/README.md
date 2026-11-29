@@ -1,39 +1,56 @@
 # Blueprints
 
-Signed starter workspaces, installed from one offline file. The catalog
-people and apps read is `public/blueprints/index.json` (and `index.md`),
-generated from the sources here by `python3 scripts/blueprints.py`.
+Starter workspaces, published in the platform's own formats: each is a
+HIP-1471 WorkspaceBlueprint (`workspace.hanzo.ai/v1`), the artifact of a
+HIP-1335 `pack` listing, and every skill it carries is a HIP-1335 `skill`
+listing pinned by the sha256 of its SKILL.md.
 
-| id | modes | needs |
-| --- | --- | --- |
-| `personal` | local, hybrid, cloud, self-hosted | nothing |
-| `business` | hybrid, cloud, self-hosted | `personal` |
+| name | modes | default | needs |
+| --- | --- | --- | --- |
+| `personal` | local, hybrid, sovereign, cloud | local | nothing |
+| `business` | hybrid, sovereign, cloud | cloud | `personal` 1.0.0 |
+
+Install, update, rollback and uninstall are the platform's, not this
+repository's: `hanzo workspace plan|apply|rollback` against `/v1/workspace`
+(HIP-1471 section 9; hanzoai/cli#109 locally, hanzo-inc/cloud#1050 in the
+cloud), and skills land through the marketplace ledger (HIP-1335). This
+repository is where the documents, listings and signed bundles come from.
 
 ## A source
 
-`<id>/blueprint.json` is a `hanzo.ai/blueprint/v1` WorkspaceBlueprint without
-the two fields only a build knows (`files` with hashes, `source.commit`), plus
-`include`: the paths it carries. `scripts/blueprints.py` refuses a skill whose
-right to be redistributed is not established; see the rules at the top of
-that script. Skills from phuryn/pm-skills carry `NOTICE` with them.
+`<id>/blueprint.json` is the WorkspaceBlueprint with the digests left out.
+`python3 scripts/blueprints.py` fills them in, validates with the HIP's
+reference implementation, and writes `public/blueprints/` and
+`public/listings/`. It needs `HANZO_HIPS`, a hanzoai/hips checkout at the
+commit the script pins, and refuses:
 
-## Build and sign
+- a skill Hanzo's right to redistribute is not established for (see the top
+  of the script), or one with files a one-SKILL.md listing would drop;
+- a document HIP-1471 rejects (its WB codes are in the message);
+- a changed listing or blueprint at a version already in
+  `public/blueprints/registry.json`. Published versions never change; bump
+  the version in the source.
 
-Bundling, signing and installing are `@hanzo/skill` (`skill blueprint ...`),
-the library App and Command are to call (hanzo-inc/app#563, hanzoai/desktop#66).
+## The offline bundle
 
-    python3 scripts/blueprints.py build out/
-    skill blueprint pack out/personal.json --root . --out personal.bundle.json
-    skill blueprint sign personal.bundle.json --key <ed25519 private key PEM> --key-id <id>
+`hanzo-blueprint-bundle/1`: the blueprint, the blueprints it depends on, every
+listing and every artifact's bytes, and detached Ed25519 signatures over
+`"hanzo-blueprint-bundle/1\n" + digest`. The root digest pins everything else,
+so one signature covers every byte. The full definition is at the top of
+`scripts/blueprints.py`; `tests/fixtures/blueprint-bundle/` is a signed vector
+with its public key (its private key was deleted after signing) for other
+runtimes to check themselves against.
 
-The release signing key is not in this repository and never will be. Until
-Hanzo's release key and its public keyring exist, no bundle from here is
-signed for customers; CI signs with a key it makes and deletes in the same
-run, to prove the bundles install.
+    python3 scripts/blueprints.py bundle personal personal.bundle.json
+    python3 scripts/blueprints.py sign personal.bundle.json <ed25519 key.pem> <key id>
+    python3 scripts/blueprints.py verify personal.bundle.json keys.json
 
-## Install, and undo
+No Hanzo release key exists yet, and none will ever be in this repository.
+Until one is made and its public keyring published, nothing here is signed
+for customers.
 
-    skill blueprint plan personal.bundle.json --trust keys.json --mode local --grant files.read
-    skill blueprint install personal.bundle.json --trust keys.json --mode local --grant files.read
-    skill blueprint rollback personal --trust keys.json   # back one version
-    skill blueprint uninstall personal                    # remove; keeps files you edited
+## Undo
+
+A published version is never edited or withdrawn by changing it. To stop
+offering one, remove its source and its files under `public/`, and keep its
+row in `registry.json` so the version can never be reused for other bytes.

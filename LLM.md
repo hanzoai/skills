@@ -51,13 +51,14 @@ Not yet provable, and the artifact that would prove it:
 
 ## Blueprints
 
-`blueprints/<id>/blueprint.json` are the starter blueprints (Personal, Business), installed from one
-signed offline file by `@hanzo/skill` (`skill blueprint`), the library App and Command are to call (hanzo-inc/app#563, hanzoai/desktop#66).
-`scripts/blueprints.py` writes the catalog `public/blueprints/index.{json,md}` (each blueprint's
-deployment modes, permissions, dependencies, skills and notices) and refuses any skill whose right to be
-redistributed is not established. CI (`blueprints` job) builds the real bundles, signs them with a key
-made and deleted in the run, and installs, re-installs, refuses a tampered copy and uninstalls. No
-release key exists yet; nothing here is signed for customers. See `blueprints/README.md`.
+`blueprints/<id>/blueprint.json` are the starter blueprints (Personal, Business) as HIP-1471
+WorkspaceBlueprints with digests left out. `scripts/blueprints.py` (needs `HANZO_HIPS`, a hanzoai/hips
+checkout at the pinned commit) fills them in, validates with the HIP's reference implementation, and writes
+`public/blueprints/<id>-<version>.json`, HIP-1335 listings under `public/listings/{skill,pack}/`, the
+append-only `public/blueprints/registry.json` and the catalog `public/blueprints/index.{json,md}`. It also
+builds, signs and verifies the offline `hanzo-blueprint-bundle/1`. Install, rollback and uninstall belong to
+`hanzo workspace` and `/v1/workspace` (HIP-1471 section 9), not to this repository. No release key exists;
+nothing here is signed for customers. See `blueprints/README.md`.
 
 ## The hanzo skill
 
