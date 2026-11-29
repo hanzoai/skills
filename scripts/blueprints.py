@@ -45,7 +45,7 @@ install a blueprint with no network:
 
   { "format": "hanzo-blueprint-bundle/1",
     "digest": "<the blueprint's digest>",
-    "blueprint": <WorkspaceBlueprint>,
+    "blueprint": "<the WorkspaceBlueprint's canonical text>",
     "artifacts": { "<digest>": "<base64 bytes>", ... },     exactly the skills it pins
     "signatures": [ { "keyId": "...", "alg": "ed25519", "sig": "<base64>" } ] }
 
@@ -74,7 +74,7 @@ SRC = os.path.join(ROOT, "blueprints")
 PUBLIC = os.path.join(ROOT, "public")
 SITE = "https://hanzoskills.com"
 # hanzoai/hips#45 (HIP-1471, Draft) at the commit this was built against.
-HIPS_COMMIT = "65476bdc706cebaa18c1dd7564efa213ed12d860"
+HIPS_COMMIT = "aa73bf7d6e9e39c66682306a4aecbf2f4ff25a66"
 # The only two forms Hanzo writes; anything else ("adapted from ...") is not ours.
 OURS = re.compile(r"hanzoai/skills( \(Hanzo Team Seat [0-9]+ — [^()]+\))?")
 NAME = re.compile(r"[a-z][a-z0-9-]{0,62}")
@@ -246,7 +246,8 @@ def build(mod):
                 raise Refused(f"{key} is described two ways by two blueprints")
             listings[key] = listing
             artifacts[ref["digest"]] = data
-        errors = mod.validate(doc)
+        # Judged on the exact bytes published, as HIP-1471 requires (validate_text).
+        errors = mod.validate_text(mod.canonical(doc).decode("utf-8"))
         if errors:
             raise Refused(f"{bp_id} is not a valid HIP-1471 blueprint: " + "; ".join(f"{e.code} {e.where}: {e.msg}" for e in errors))
         docs[bp_id] = doc
@@ -419,7 +420,7 @@ def make_bundle(mod, bp_id):
     return {
         "format": BUNDLE_FORMAT,
         "digest": digests[bp_id],
-        "blueprint": doc,
+        "blueprint": mod.canonical(doc).decode("utf-8"),
         "artifacts": {h: base64.b64encode(artifacts[h]).decode() for h in want},
         "signatures": [],
     }
@@ -462,9 +463,9 @@ def _verify_sig(public_b64, msg, sig_b64):
     return r.returncode == 0
 
 
-def listings_of(bundle):
+def listings_of(mod, bundle):
     """The skill listings a verified bundle installs, derived, never read from it."""
-    doc = bundle["blueprint"]
+    doc, _ = mod.parse(bundle["blueprint"])
     return [skill_listing(s["ref"]["listing"], s["ref"]["version"], base64.b64decode(bundle["artifacts"][s["ref"]["digest"]]), doc["metadata"])
             for s in doc.get("skills", [])]
 
@@ -475,14 +476,19 @@ def verify_bundle(mod, bundle, trusted):
         raise Refused(f"not a {BUNDLE_FORMAT} bundle")
     if set(bundle) != {"format", "digest", "blueprint", "artifacts", "signatures"}:
         raise Refused("a bundle holds exactly format, digest, blueprint, artifacts and signatures")
-    doc, artifacts, sigs = bundle["blueprint"], bundle["artifacts"], bundle["signatures"]
-    if not isinstance(artifacts, dict) or not isinstance(sigs, list) or not isinstance(bundle["digest"], str):
-        raise Refused("artifacts must be an object, signatures a list and digest a string")
-    errors = mod.validate(doc)
+    text, artifacts, sigs = bundle["blueprint"], bundle["artifacts"], bundle["signatures"]
+    if not isinstance(text, str) or not isinstance(artifacts, dict) or not isinstance(sigs, list) or not isinstance(bundle["digest"], str):
+        raise Refused("blueprint must be its canonical text, artifacts an object, signatures a list and digest a string")
+    # The blueprint travels as text and is judged as text: duplicate members,
+    # fractions and lone surrogates would not survive a JSON round trip.
+    errors = mod.validate_text(text)
     if errors:
         raise Refused(f"the blueprint is invalid: {errors[0].code} {errors[0].where}: {errors[0].msg}")
-    if mod.digest(doc) != bundle["digest"]:
-        raise Refused(f"the blueprint has digest {mod.digest(doc)}, not {bundle['digest']}")
+    doc, _ = mod.parse(text)
+    if mod.canonical(doc) != text.encode("utf-8"):
+        raise Refused("the blueprint is not in canonical form")
+    if sha256(text.encode("utf-8")) != bundle["digest"]:
+        raise Refused(f"the blueprint has digest {sha256(text.encode('utf-8'))}, not {bundle['digest']}")
     want = {s["ref"]["digest"] for s in doc.get("skills", [])}
     if set(artifacts) != want:
         raise Refused("the bundle's artifacts are not exactly the ones its blueprint pins")
@@ -490,7 +496,7 @@ def verify_bundle(mod, bundle, trusted):
         data = b64decode(b64, f"artifact {h}")
         if sha256(data) != h:
             raise Refused(f"artifact filed under {h} hashes to {sha256(data)}")
-    listings_of(bundle)  # every artifact is a skill this registry would publish, under the name it is pinned as
+    listings_of(mod, bundle)  # every artifact is a skill this registry would publish, under the name it is pinned as
     if not isinstance(trusted, list) or not all(isinstance(k, dict) and isinstance(k.get("keyId"), str) for k in trusted):
         raise Refused("the keyring must be a list of { keyId, publicKey }")
     keys = {k["keyId"]: k.get("publicKey") for k in trusted}
@@ -513,9 +519,16 @@ def verify_bundle(mod, bundle, trusted):
 
 # ── main ──────────────────────────────────────────────────
 
+def _no_duplicates(pairs):
+    keys = [k for k, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise Refused(f"duplicate member in JSON: {sorted(k for k in keys if keys.count(k) > 1)[0]}")
+    return dict(pairs)
+
+
 def _read(path):
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        return json.load(f, object_pairs_hook=_no_duplicates)
 
 
 def main(argv):

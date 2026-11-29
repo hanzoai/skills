@@ -261,6 +261,13 @@ class Bundle(Scratch):
     def copy(self):
         return json.loads(json.dumps(self.bundle))
 
+    def doc(self, b):
+        return json.loads(b["blueprint"])
+
+    def put(self, b, doc):
+        b["blueprint"] = WB.canonical(doc).decode()
+        return b
+
     def verify(self, b, keys=None):
         return self.bp.verify_bundle(WB, b, [self.key] if keys is None else keys)
 
@@ -268,7 +275,7 @@ class Bundle(Scratch):
         self.assertEqual(self.verify(self.bundle), ["release"])
         self.assertNotIn("listings", self.bundle)
         _, _, published, _ = self.bp.build(WB)
-        self.assertEqual(self.bp.listings_of(self.bundle), [published["skill/tutor-1.0.0"], published["skill/fin-1.0.0"]])
+        self.assertEqual(self.bp.listings_of(WB, self.bundle), [published["skill/tutor-1.0.0"], published["skill/fin-1.0.0"]])
 
     def test_a_listing_smuggled_into_the_bundle_is_refused(self):
         b = self.copy()
@@ -277,11 +284,12 @@ class Bundle(Scratch):
 
     def test_bytes_pinned_under_another_skills_name_are_refused_even_when_signed(self):
         b = self.copy()
-        doc = b["blueprint"]
+        doc = self.doc(b)
         fin = next(s for s in doc["skills"] if s["id"] == "fin")
         tutor = next(s for s in doc["skills"] if s["id"] == "tutor")
         del b["artifacts"][tutor["ref"]["digest"]]
         tutor["ref"]["digest"] = fin["ref"]["digest"]
+        self.put(b, doc)
         b["digest"] = WB.digest(doc)
         b = self.bp.sign_bundle({**b, "signatures": []}, self.pem, "release")
         self.refused(lambda: self.verify(b), "its SKILL.md is named 'fin'")
@@ -305,14 +313,41 @@ class Bundle(Scratch):
 
     def test_an_altered_blueprint_is_refused(self):
         b = self.copy()
-        b["blueprint"]["metadata"]["title"] = "Evil"
+        doc = self.doc(b)
+        doc["metadata"]["title"] = "Evil"
+        self.put(b, doc)
         self.refused(lambda: self.verify(b), "has digest")
 
     def test_a_rebuilt_bundle_under_a_new_digest_fails_the_signature(self):
         b = self.copy()
-        b["blueprint"]["metadata"]["title"] = "Evil"
-        b["digest"] = WB.digest(b["blueprint"])
+        doc = self.doc(b)
+        doc["metadata"]["title"] = "Evil"
+        self.put(b, doc)
+        b["digest"] = WB.digest(doc)
         self.refused(lambda: self.verify(b), "signature does not match")
+
+    def test_a_duplicate_member_in_the_blueprint_text_is_refused(self):
+        # json.loads would quietly keep the last "title"; the text is judged as text.
+        b = self.copy()
+        b["blueprint"] = b["blueprint"].replace('"title":"Business"', '"title":"Business","title":"Evil"', 1)
+        self.refused(lambda: self.verify(b), "WB013")
+
+    def test_a_fraction_in_the_blueprint_text_is_refused(self):
+        b = self.copy()
+        b["blueprint"] = b["blueprint"].replace('"kind":"WorkspaceBlueprint"', '"kind":"WorkspaceBlueprint","x":1.0', 1)
+        self.refused(lambda: self.verify(b), "WB0")
+
+    def test_blueprint_text_not_in_canonical_form_is_refused(self):
+        b = self.copy()
+        b["blueprint"] = json.dumps(self.doc(b), indent=1)
+        self.refused(lambda: self.verify(b), "not in canonical form")
+
+    def test_a_duplicate_member_in_the_bundle_file_is_refused(self):
+        path = os.path.join(self.keys, "dup.json")
+        text = json.dumps(self.bundle)
+        with open(path, "w") as f:
+            f.write(text[:-1] + ', "digest": "x"}')
+        self.refused(lambda: self.bp._read(path), "duplicate member")
 
     def test_an_extra_artifact_is_refused(self):
         b = self.copy()
