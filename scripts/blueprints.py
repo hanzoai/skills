@@ -73,8 +73,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "blueprints")
 PUBLIC = os.path.join(ROOT, "public")
 SITE = "https://hanzoskills.com"
-# hanzoai/hips#45 (HIP-1471, Draft) at the commit this was built against.
-HIPS_COMMIT = "aa73bf7d6e9e39c66682306a4aecbf2f4ff25a66"
+# hanzoai/hips (HIP-1471) on main.
+HIPS_COMMIT = "70f7486f8b9030912a9d006361ed120f81d1c1fe"
 # The only two forms Hanzo writes; anything else ("adapted from ...") is not ours.
 OURS = re.compile(r"hanzoai/skills( \(Hanzo Team Seat [0-9]+ — [^()]+\))?")
 NAME = re.compile(r"[a-z][a-z0-9-]{0,62}")
