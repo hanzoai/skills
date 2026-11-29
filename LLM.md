@@ -49,6 +49,16 @@ Not yet provable, and the artifact that would prove it:
   from cloud's OpenAPI at 93083f029, never executed; print no results for it.
 - A checkout method beyond card, Apple Pay and Google Pay: the live checkout offering it.
 
+## Blueprints
+
+`blueprints/<id>/blueprint.json` are the starter blueprints (Personal, Business), installed from one
+signed offline file by `@hanzo/skill` (`skill blueprint`), the library App and Command are to call (hanzo-inc/app#563, hanzoai/desktop#66).
+`scripts/blueprints.py` writes the catalog `public/blueprints/index.{json,md}` (each blueprint's
+deployment modes, permissions, dependencies, skills and notices) and refuses any skill whose right to be
+redistributed is not established. CI (`blueprints` job) builds the real bundles, signs them with a key
+made and deleted in the run, and installs, re-installs, refuses a tampered copy and uninstalls. No
+release key exists yet; nothing here is signed for customers. See `blueprints/README.md`.
+
 ## The hanzo skill
 
 `skills/hanzo/SKILL.md` (`name: hanzo`, published as `public/hanzo.md`, installed with

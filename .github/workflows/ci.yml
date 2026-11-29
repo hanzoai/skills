@@ -32,3 +32,35 @@ jobs:
       # change what this gate means without someone saying so here.
       - name: Validate
         run: npx --yes --registry=https://pkg.hanzo.ai/ @hanzo/skill@1.0.2 validate skills/
+
+  blueprints:
+    name: blueprints install, refuse tampering and uninstall clean
+    runs-on: [linux-amd64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # The rights rules, and that public/blueprints/ matches the sources.
+      - name: Sources and catalog
+        run: python3 tests/blueprints.py
+
+      # The installer is @hanzo/skill, the one App and Command call. It is
+      # pinned by commit, built the way its own CI builds it, so a tool change
+      # cannot change what this gate means without someone saying so here.
+      # The commit is hanzoai/skill's blueprint change; when a release carrying
+      # it is published this becomes `npx @hanzo/skill@<that version>`.
+      - name: Build the installer
+        env:
+          SKILL_COMMIT: 16140be29121962a3d1ed56d77f2346179e605e4
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/skill"
+          git -C "$RUNNER_TEMP/skill" fetch -q --depth 1 https://github.com/hanzoai/skill "$SKILL_COMMIT"
+          git -C "$RUNNER_TEMP/skill" checkout -q FETCH_HEAD
+          cd "$RUNNER_TEMP/skill" && npm ci && npm run build
+
+      - name: Build, sign, install, update and uninstall the real blueprints
+        run: bash tests/blueprints-e2e.sh "$RUNNER_TEMP/skill/dist/cli.js"
