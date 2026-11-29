@@ -8,7 +8,7 @@ listing pinned by the sha256 of its SKILL.md.
 | name | modes | default | needs |
 | --- | --- | --- | --- |
 | `personal` | local, hybrid, sovereign, cloud | local | nothing |
-| `business` | hybrid, sovereign, cloud | cloud | `personal` 1.0.0 |
+| `business` | hybrid, sovereign, cloud | cloud | — (carries Personal's skills itself) |
 
 Install, update, rollback and uninstall are the platform's, not this
 repository's: `hanzo workspace plan|apply|rollback` against `/v1/workspace`
@@ -28,15 +28,23 @@ commit the script pins, and refuses:
   of the script), or one with files a one-SKILL.md listing would drop;
 - a document HIP-1471 rejects (its WB codes are in the message);
 - a changed listing or blueprint at a version already in
-  `public/blueprints/registry.json`. Published versions never change; bump
-  the version in the source.
+  `public/blueprints/registry.json`, a published version whose served file
+  is gone or changed, and (in CI, `--check --base HEAD^1`) a row the base
+  branch published that is missing or different. Published versions never
+  change; bump the version in the source.
+
+These are skill packs: they name no agents, models or routines yet. Those
+arrive with the first agent and its model (hanzoai/bot#95,
+hanzoai/engine#163); until then the skills are guidance an agent follows.
 
 ## The offline bundle
 
-`hanzo-blueprint-bundle/1`: the blueprint, the blueprints it depends on, every
-listing and every artifact's bytes, and detached Ed25519 signatures over
-`"hanzo-blueprint-bundle/1\n" + digest`. The root digest pins everything else,
-so one signature covers every byte. The full definition is at the top of
+`hanzo-blueprint-bundle/1`: the blueprint, every artifact's bytes, and
+detached Ed25519 signatures over `"hanzo-blueprint-bundle/1\n" + digest`. The
+blueprint pins every artifact, so one signature covers every byte. Listing
+manifests are not carried; a verifier derives each from the signed blueprint
+and the artifact's own bytes, so there is nothing unsigned to alter. Needs
+OpenSSL 3 (`pkeyutl -rawin`). The full definition is at the top of
 `scripts/blueprints.py`; `tests/fixtures/blueprint-bundle/` is a signed vector
 with its public key (its private key was deleted after signing) for other
 runtimes to check themselves against.

@@ -5,29 +5,33 @@ HIP-1335 `pack` listing whose hash is the blueprint's digest. Every skill it
 carries is a `skill` listing pinned by the sha256 of its SKILL.md. A published
 version never changes; a change is a new version.
 
-| Blueprint | Version | Local | Hybrid | Sovereign | Cloud | Default | Needs |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Personal (`personal`) | 1.0.0 | yes | yes | yes | yes | local | nothing |
-| Business (`business`) | 1.0.0 | no | yes | yes | yes | cloud | personal 1.0.0 |
+These are skill packs: guidance an agent follows. They name no agents, models or
+routines yet; those arrive with the first agent and its model (hanzoai/bot#95,
+hanzoai/engine#163).
+
+| Blueprint | Version | Local | Hybrid | Sovereign | Cloud | Default |
+| --- | --- | --- | --- | --- | --- | --- |
+| Business (`business`) | 1.0.0 | no | yes | yes | yes | cloud |
+| Personal (`personal`) | 1.0.0 | yes | yes | yes | yes | local |
+
+## Business 1.0.0
+
+Personal's skills plus operations, finance, sales, marketing, support and legal. The team skills do their work through Hanzo platform tools (books, CRM, commerce), so it is offered where those run: Hanzo Cloud, hybrid, or a sovereign self-hosted Hanzo deployment. Not local: offline, those tools are unavailable.
+
+- Licence: MIT
+- Digest: `sha256:52b5853d93199eb726cc3e040382137159e817b8f5e9cc0144a51e22dfa78f94`
+- Blueprint: https://hanzoskills.com/blueprints/business-1.0.0.json
+- Pack listing: https://hanzoskills.com/listings/pack/business-1.0.0.json
+- Asks for: no permissions
+- Skills: `edu` 1.0.0, `lang` 1.0.0, `doc` 1.0.0, `opera` 1.0.0, `fin` 1.0.0, `sal` 1.0.0, `mark` 1.0.0, `su` 1.0.0, `law` 1.0.0
 
 ## Personal 1.0.0
 
-A private assistant for one person: teaching, translation and writing. Its skills are prose with no tool or network of their own, so it runs fully local.
+Writing, translation and teaching guidance for one person. The skills are instructions an agent follows, so they work with no account and no network; any platform tool they mention reports itself unavailable offline.
 
 - Licence: MIT
-- Digest: `sha256:bfbae06618205fb160da2aeb13b6473aee15e86f61ecd3b5bc5911f5288f0757`
+- Digest: `sha256:909d9b4d4905c3bf76ceae96ccb598b36ab55290cf9eba2b63a5fe060ac92b20`
 - Blueprint: https://hanzoskills.com/blueprints/personal-1.0.0.json
 - Pack listing: https://hanzoskills.com/listings/pack/personal-1.0.0.json
 - Asks for: no permissions
 - Skills: `edu` 1.0.0, `lang` 1.0.0, `doc` 1.0.0
-
-## Business 1.0.0
-
-A small-business team on top of Personal: operations, finance, sales, marketing, support and legal. The team skills direct agents to Hanzo platform tools, so it runs where those tools are: hybrid, sovereign or cloud, not local.
-
-- Licence: MIT
-- Digest: `sha256:7f099dbc36a08bc07b9cbd33f89b59a6da15c440e0c7eac263ba840c6cc780ad`
-- Blueprint: https://hanzoskills.com/blueprints/business-1.0.0.json
-- Pack listing: https://hanzoskills.com/listings/pack/business-1.0.0.json
-- Asks for: no permissions
-- Skills: `opera` 1.0.0, `fin` 1.0.0, `sal` 1.0.0, `mark` 1.0.0, `su` 1.0.0, `law` 1.0.0
