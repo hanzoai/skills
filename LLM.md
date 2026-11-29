@@ -49,6 +49,17 @@ Not yet provable, and the artifact that would prove it:
   from cloud's OpenAPI at 93083f029, never executed; print no results for it.
 - A checkout method beyond card, Apple Pay and Google Pay: the live checkout offering it.
 
+## Blueprints
+
+`blueprints/<id>/blueprint.json` are the starter blueprints (Personal, Business) as HIP-1471
+WorkspaceBlueprints with digests left out. `scripts/blueprints.py` (needs `HANZO_HIPS`, a hanzoai/hips
+checkout at the pinned commit) fills them in, validates with the HIP's reference implementation, and writes
+`public/blueprints/<id>-<version>.json` (canonical bytes), HIP-1335 listings and versioned artifacts under `public/listings/`, the
+append-only `public/blueprints/registry.json` and the catalog `public/blueprints/index.{json,md}`. It also
+builds, signs and verifies the offline `hanzo-blueprint-bundle/1`. Install, rollback and uninstall belong to
+`hanzo workspace` and `/v1/workspace` (HIP-1471 section 9), not to this repository. No release key exists;
+nothing here is signed for customers. See `blueprints/README.md`.
+
 ## The hanzo skill
 
 `skills/hanzo/SKILL.md` (`name: hanzo`, published as `public/hanzo.md`, installed with

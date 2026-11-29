@@ -32,3 +32,38 @@ jobs:
       # change what this gate means without someone saying so here.
       - name: Validate
         run: npx --yes --registry=https://pkg.hanzo.ai/ @hanzo/skill@1.0.2 validate skills/
+
+  blueprints:
+    name: blueprints are valid HIP-1471, immutable, and bundles refuse tampering
+    runs-on: [linux-amd64]
+    steps:
+      # Two commits deep: HEAD^1 is the base branch on a pull request (the
+      # merge commit's first parent) and the previous main on a push, which
+      # is what the registry is compared against.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # The contract's own reference implementation validates and digests every
+      # blueprint, so this repository carries no second copy of HIP-1471. It is
+      # pinned to the commit scripts/blueprints.py names (HIPS_COMMIT); the
+      # script refuses any other.
+      - name: The HIP-1471 reference implementation
+        run: |
+          set -euo pipefail
+          commit=$(python3 -c "import re;print(re.search(r'HIPS_COMMIT = \"([0-9a-f]{40})\"', open('scripts/blueprints.py').read()).group(1))")
+          git init -q "$RUNNER_TEMP/hips"
+          git -C "$RUNNER_TEMP/hips" fetch -q --depth 1 https://github.com/hanzoai/hips "$commit"
+          git -C "$RUNNER_TEMP/hips" checkout -q FETCH_HEAD
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q jsonschema==4.26.0
+          echo "HANZO_HIPS=$RUNNER_TEMP/hips" >> "$GITHUB_ENV"
+
+      - name: Publishing rules, the bundle envelope and the signed vector
+        run: |
+          openssl version
+          "$RUNNER_TEMP/venv/bin/python" tests/blueprints.py
+
+      # A version published on the base branch is never removed or changed.
+      - name: Nothing already published changed
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/blueprints.py --check --base HEAD^1'
