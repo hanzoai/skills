@@ -74,6 +74,7 @@ RAW_TO_CAT = {
     "imagegen": "ai-agents",
     "image": "ai-agents",
     "video": "ai-agents",
+    "brag": "ai-agents",
     "transcribe": "ai-agents",
     "jupyter-notebook": "ai-agents",
     "research": "ai-agents",
@@ -332,6 +333,8 @@ def classify(sid, fm, raw_cat):
         return map_hip_category(fm.get("category", ""), n)
     if sid == "skill" or sid.startswith("hanzo") or sid in ("app-port", "cloud-host", "ui-port", "kai"):
         return "hanzo"
+    if sid in ("brag", "video"):
+        return "ai-agents"
     if raw_cat in RAW_TO_CAT:
         return RAW_TO_CAT[raw_cat]
     if "security" in sid or "owasp" in sid or "crypto" in sid or sid == "1password":

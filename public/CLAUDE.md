@@ -5,7 +5,7 @@
 
 ## 1. Progressive Skill Loading (3 Tiers — Never Load Everything Up Front)
 
-Hanzo publishes **1478 plain-markdown skills** across **14 categories** over HTTPS with zero auth.
+Hanzo publishes **1479 plain-markdown skills** across **14 categories** over HTTPS with zero auth.
 Keep context small by loading skills **only when a task requires them**:
 
 1. **Tier 0 (Category Tree, ~8 KB)**: `curl -fsSL https://hanzoskills.com/llms.txt` (or `/catalog.json`).

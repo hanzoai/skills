@@ -1,4 +1,4 @@
-# AI, ML & Agent Engineering (120 skills)
+# AI, ML & Agent Engineering (122 skills)
 
 > LLM APIs, agent workflows, MCP servers, skill authoring, inference, audio, vision, and research.
 > Tier 0 catalog: [llms.txt](https://hanzoskills.com/llms.txt) · [catalog.json](https://hanzoskills.com/catalog.json) · [JSON](https://hanzoskills.com/categories/ai-agents.json)
@@ -18,6 +18,7 @@ Fetch a single skill on demand: `curl -fsSL https://hanzoskills.com/skills/<id>/
 - [beads-dependency-management](https://hanzoskills.com/skills/beads-dependency-management/SKILL.md) — Use this skill when: Creating relationships between issues, managing blockers, or organizing work hierarchies
 - [beads-multi-session-patterns](https://hanzoskills.com/skills/beads-multi-session-patterns/SKILL.md) — Use this skill when: Working on complex tasks spanning multiple sessions, managing long-horizon work chains, or coordinating parallel work streams
 - [beads-workflow](https://hanzoskills.com/skills/beads-workflow/SKILL.md) — Use this skill when: Starting a new session with Beads, running bd commands, or managing issue workflow state
+- [brag](https://hanzoskills.com/skills/brag/SKILL.md) — Turn shipped work (git commits, merged PRs, live URLs, desktop/mobile UI, terminal runs, metrics) into a punchy 15–25s launch video, poster thumbnail, and share copy with /brag. Delegates video rendering to the video ...
 - [claude-platform-on-aws](https://hanzoskills.com/skills/claude-platform-on-aws/SKILL.md) — Anthropic-operated access to the Claude Developer Platform through AWS infrastructure — SigV4 authentication, AWS IAM access control, and AWS Marketplace billing.
 - [claude_md_updates](https://hanzoskills.com/skills/claude_md_updates/SKILL.md) — This document contains proposed updates to CLAUDE.md to integrate anti-slop awareness and prevention into Claude's core behavior.
 - [cli](https://hanzoskills.com/skills/cli/SKILL.md) — This file is for the fallback CLI mode only.
@@ -122,6 +123,7 @@ Fetch a single skill on demand: `curl -fsSL https://hanzoskills.com/skills/<id>/
 - [tool-use](https://hanzoskills.com/skills/tool-use/SKILL.md) — For conceptual overview (tool definitions, tool choice, tips), see shared/tool-use-concepts.md(../../shared/tool-use-concepts.md).
 - [tool-use-concepts](https://hanzoskills.com/skills/tool-use-concepts/SKILL.md) — This file covers the conceptual foundations of tool use with the Claude API.
 - [tutorial-patterns](https://hanzoskills.com/skills/tutorial-patterns/SKILL.md) — Use this structure for teaching and walkthroughs:
+- [video](https://hanzoskills.com/skills/video/SKILL.md) — Produce launch videos, product demos, UI explainers, trailers, motion graphics, and social reels using /v1/frame, Hanzo Creative Suite models (koma, iro, koe, uta, oto, mori), Studio pipelines (/v1/studio/runs), and c...
 - [voice-directions](https://hanzoskills.com/skills/voice-directions/SKILL.md) — voice-directions
 - [voiceover](https://hanzoskills.com/skills/voiceover/SKILL.md) — Instructions:  Voice Affect: Confident and composed.
 - [workflow-project-synthesis](https://hanzoskills.com/skills/workflow-project-synthesis/SKILL.md) — Synthesize scattered project artifacts (plans, docs, tests, logs) into unified roadmap. Use when projects have accumulated sprawl across multiple planning documents, inconsistent naming, orphaned tests, or Beads issue...
