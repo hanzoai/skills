@@ -1,4 +1,4 @@
-# Systems & Core Engineering (552 skills)
+# Systems & Core Engineering (551 skills)
 
 > Languages, distributed systems, debugging, testing, code review, protocols, and build tools.
 > Tier 0 catalog: [llms.txt](https://hanzoskills.com/llms.txt) · [catalog.json](https://hanzoskills.com/catalog.json) · [JSON](https://hanzoskills.com/categories/engineering.json)
@@ -527,7 +527,6 @@ Fetch a single skill on demand: `curl -fsSL https://hanzoskills.com/skills/<id>/
 - [vercel-deploy](https://hanzoskills.com/skills/vercel-deploy/SKILL.md) — Deploy applications and websites to Vercel. Use when the user requests deployment actions like "deploy my app", "deploy and give me the link", "push this live", or "create a preview deployment".
 - [versioning-and-upgrades](https://hanzoskills.com/skills/versioning-and-upgrades/SKILL.md) — Primary docs: - https://learn.microsoft.com/aspnet/core/release-notes/ - https://learn.microsoft.com/aspnet/core/release-notes/aspnetcore-10.0 - https://learn.microsoft.com/aspnet/core/release-notes/aspnetcore-9.0 - http
 - [vi](https://hanzoskills.com/skills/vi/SKILL.md) — Vi (CEO/Vision — Seat 1, Executive & Management). Owns corporate strategy, fundraising, executive decisions. Canonical Hanzo agent skill and business execution playbook.
-- [video](https://hanzoskills.com/skills/video/SKILL.md) — When the user wants to create, generate, or produce video content using AI tools or programmatic frameworks. Also use when the user mentions 'video production,' 'AI video,' 'Remotion,' 'Hyperframes,' 'HeyGen,' 'Synthe...
 - [video-frames](https://hanzoskills.com/skills/video-frames/SKILL.md) — Extract frames or short clips from videos using ffmpeg.
 - [video-production](https://hanzoskills.com/skills/video-production/SKILL.md) — Video content expertise — scripts (YouTube format), descriptions, thumbnail concepts (text specs for sharp/SVG), storyboarding, video SEO (tags, chapters), hook-first methodology, and retention patterns. Use when prod...
 - [visualize](https://hanzoskills.com/skills/visualize/SKILL.md) — Create inline visuals for code and explanations, or author persistent OpenClaw dashboard widgets with show_widget.
