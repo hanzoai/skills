@@ -79,6 +79,58 @@ Use `hanzo-research` APIs rather than hand-rolling HTTP when working in Rust. Th
 
 A refutation is a valid research result. Do not rewrite failed hypotheses into successes after the run.
 
+### Autonomous R&D Loop (`tick`, `loop`, `query`, `failures`, `next`, `impact`)
+
+Both the native Rust CLI (`cargo run -p hanzo-research --bin hanzo-research --`) and Python (`python3 -m hanzo_research`) expose identical turnkey autonomous research commands backed by `LocalResearchLedger`, `CloudLeaseManager`, `ProgressiveAbRunner`, `TransferEngine`, and `/v1/research`:
+
+```bash
+# 1. Inspect prior proven/refuted experiments & dead ends before running new compute
+hanzo-research query --dir ~/.hanzo/research --search "32k gb10"
+hanzo-research failures --dir ~/.hanzo/research --domain bitcos
+hanzo-research next --dir ~/.hanzo/research --top-k 5
+
+# 2. Scope impacted benchmarks conservatively from git diff + bench_lineage.json
+hanzo-research impact --lineage bench_lineage.json --changed-paths changed.txt
+
+# 3. Run one autonomous progressive A/B tick (acquires cloud lease + GPU flock,
+#    runs Stage 1 micro -> Stage 2 dev -> Stage 3 sealed qualification, verifies parity,
+#    enqueues 4-axis transfer opportunities, and syncs with SHA-256 read-back)
+hanzo-research tick --dir ~/.hanzo/research \
+  --campaign campaigns/ml_kernels_and_quant.json \
+  --executor scripts/ml_research_executor.py \
+  --lineage bench_lineage.json
+
+# 4. Run unattended overnight/scheduled loop until budget or open queue is exhausted
+hanzo-research loop --dir ~/.hanzo/research \
+  --campaign campaigns/ml_kernels_and_quant.json \
+  --executor scripts/ml_research_executor.py \
+  --max-ticks 10 --budget-minutes 120 --idle-exit
+
+# 5. Discover linked machines (merges /v1/compute/fleet/workers + /v1/agent/targets: dgx, evo, hanzod nodes)
+hanzo-research machines --include-offline
+hanzo-research machines --backend CUDA --exclude-busy
+
+# 6. Dispatch or fan-out durable runs across linked machines (evo/dgx) via hanzoai/tasks
+#    Offline/asleep machines (e.g. evo) queue durably (72h TTL) and run automatically on wake/idle;
+#    --wait streams real-time completion via GET /v1/workflow/events SSE (no fragile sleep loops)
+hanzo-research dispatch --target evo,dgx --command "hanzo-research tick --campaign campaigns/ml_kernels_and_quant.json --executor scripts/ml_research_executor.py"
+hanzo-research dispatch --fanout --command "cargo run --release -p hanzo-bench --bin qmm -- --progressive" --wait
+
+# 7. Native hanzoai/tasks recurring & cron schedules (replaces OS cron / systemd timers)
+hanzo-research schedule create --id ml-gb10-evo --interval 30m --target evo,dgx \
+  --campaign campaigns/ml_kernels_and_quant.json --executor scripts/ml_research_executor.py --max-compute-seconds 900
+hanzo-research schedule list
+hanzo-research schedule trigger --id ml-gb10-evo-dgx
+hanzo-research schedule pause --id ml-gb10-evo-evo --note "maintenance"
+hanzo-research schedule resume --id ml-gb10-evo-evo
+
+# 8. Drive progressive A/B stages remotely from a CPU orchestrator onto dgx/evo via hanzoai/tasks
+hanzo-research tick --dir ~/.hanzo/research \
+  --campaign campaigns/ml_kernels_and_quant.json \
+  --executor scripts/ml_research_executor.py \
+  --via-tasks --remote-target dgx
+```
+
 ## Research workflow
 
 For substantial research work, follow this order.

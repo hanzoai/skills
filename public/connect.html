@@ -196,57 +196,8 @@ footer a{color:var(--soft)}
 </div></nav>
 
 <div class="wrap">
-<h1>connect</h1><p class="lede">Reach a platform&#x27;s API — Google Ads, Meta, X, LinkedIn, Analytics, Salesforce, Slack, GitHub and the rest — through Hanzo&#x27;s own connector plane, so the credential is custodied and never written to disk. Use whenever a skill needs live data or write access to an outside service: &#x27;connect my Google Ads&#x27;, &#x27;pull my Meta spend&#x27;, &#x27;post to LinkedIn&#x27;, &#x27;read Search Console&#x27;, &#x27;is my account connected&#x27;, &#x27;refresh the token&#x27;, &#x27;disconnect&#x27;. Every platform skill defers here rather than running an OAuth flow of its own.</p><h1>Connect</h1>
-<p>One way to reach an outside platform, for every skill that needs one.</p>
-<h2>Why this exists</h2>
-<p>A platform skill written on its own tends to carry its own OAuth dance, its own SDK install and its own credential file — <code>pip install &lt;vendor&gt;</code>, then a JSON blob under <code>.agents/</code>. That is three problems at once: a long-lived secret in plaintext on a disk somebody else can read, a token nobody can rotate, and as many auth implementations as there are skills.</p>
-<p>Hanzo already holds the connectors, in Go, per user. They are the one door.</p>
-<ul><li><strong>The secret never leaves custody.</strong> A credential is verified live, then</li></ul>
-<p>  sealed into KMS before any row is written. It appears in no row, no response   and no log — the single exception is the token read below, which exists   because a caller has to get one somehow.</p>
-<ul><li><strong>A connector belongs to a person, not a workspace.</strong> Every read and write is</li></ul>
-<p>  bound to <code>(org, user)</code>, so another user&#x27;s connector id is simply not there.</p>
-<ul><li><strong>Rotation is a request, not a migration.</strong> One POST re-mints.</li></ul>
-<h2>The surface</h2>
-<p>Host is <code>api.hanzo.ai</code>. Send the signed-in user&#x27;s bearer; send no org header — the org comes from the token.</p>
-<pre><code>GET    /v1/integration/connectors                                 what this user has connected
-GET    /v1/integration/connectors/providers                       what can be connected
-GET    /v1/integration/connectors/{id}/token                      a usable access token
-POST   /v1/integration/connectors/{provider}/device               begin a device sign-in
-POST   /v1/integration/connectors/{provider}/device/{flow}/poll   wait for it to finish
-POST   /v1/integration/connectors/{provider}/credential           hand over a token you already hold
-POST   /v1/integration/connectors/{id}/refresh                    rotate now
-DELETE /v1/integration/connectors/{id}                            forget it, and its secrets</code></pre>
-<p>A connector&#x27;s <strong>id is <code>provider:label</code></strong> — so one person can hold two Google Ads accounts as <code>google_ads:work</code> and <code>google_ads:client</code>, and a skill that wants &quot;the&quot; account should ask which when there is more than one.</p>
-<h2>Two ways in, one plane behind them</h2>
-<p>The surface above is HTTP, and an agent with a shell can call it directly. It is also projected as MCP tools at <code>https://api.hanzo.ai/v1/mcp</code>, so an agent with the Hanzo MCP server attached can reach the same connectors as tools without composing a request. Either is correct — they are the same routes, typed once in Go and projected, so a tool and a curl cannot come to disagree about what a connector is.</p>
-<p>Prefer the tools where they are attached: an agent that has them gets argument validation and does not have to hold a token in a shell variable.</p>
-<h2>The flow a skill follows</h2>
-<pre><code>1. GET /v1/integration/connectors
-       └─ already there?  → step 3
-2. POST /v1/integration/connectors/{provider}/device
-       └─ show the user the code, then poll .../device/{flow}/poll until it settles
-3. GET /v1/integration/connectors/{id}/token
-4. call the platform with that token
-       └─ 401 → POST .../{id}/refresh once, then retry</code></pre>
-<p>Ask for a token when you are about to use it, not at the start of a session: it is short-lived by design, and holding one across a long conversation is how a skill ends up refreshing something it never needed.</p>
-<h2>Providers</h2>
-<p>These are the ids the plane actually serves. Naming one it does not is a skill that fails at the first call with nothing useful to say.</p>
-<p><strong>Marketing and ads</strong> — <code>google_ads</code>, <code>meta_ads</code>, <code>adroll</code>, <code>x</code>, <code>linkedin</code>, <code>tiktok</code>, <code>pinterest</code>, <code>reddit</code>, <code>youtube</code>, <code>instagram</code>, <code>threads</code>, <code>facebook</code></p>
-<p><strong>Data and analytics</strong> — <code>google_analytics</code>, <code>google_bigquery</code>, <code>google_cloud</code>, <code>google</code>, <code>salesforce</code></p>
-<p><strong>Messaging</strong> — <code>slack</code>, <code>discord</code>, <code>teams</code>, <code>telegram</code>, <code>whatsapp</code>, <code>twitch</code></p>
-<p><strong>Work</strong> — <code>github</code>, <code>linear</code>, <code>microsoft</code></p>
-<p><code>GET /v1/integration/connectors/providers</code> is the live answer and outranks this list, which is a convenience and will age.</p>
-<h3>What is not here</h3>
-<p><strong>Google Search Console has no provider.</strong> A skill that needs it should say so and stop, rather than reaching for a vendor SDK and a credentials file — that is the arrangement this skill replaces. <code>google_analytics</code> and <code>google_bigquery</code> answer many of the same questions and are connected.</p>
-<h2>Rules</h2>
-<ul><li><strong>Never write a credential to disk.</strong> No <code>.agents/<em>credentials</em>.json</code>, no</li></ul>
-<p>  <code>.env</code>, no config file. If a skill&#x27;s instructions tell you to, they predate   this plane and the token read above is what they wanted.</p>
-<ul><li><strong>Never install a vendor SDK to authenticate.</strong> The token is HTTP; so is every</li></ul>
-<p>  platform API it opens.</p>
-<ul><li><strong>Never ask the user to paste a long-lived secret</strong> when the provider supports</li></ul>
-<p>  the device flow. Where they already hold one, <code>POST .../credential</code> takes it   and seals it.</p>
-<ul><li><strong>A refusal is the platform&#x27;s, and is worth repeating verbatim.</strong> &quot;Not</li></ul>
-<p>  connected&quot; and &quot;connected but the scope is missing&quot; have different remedies.</p>
+<h1>connect</h1><p class="lede">- Connect: Community and activity matching (POST /api/connect/match) gated by Fan-1 communitymatch location/safety checks.</p><h1>FanOS Connect &amp; Performance Modules (Noiz &amp; NTangible Categories)</h1>
+<ul><li><strong>Connect</strong>: Community and activity matching (<code>POST /api/connect/match</code>) gated by Fan-1 <code>community_match</code> location/safety checks.</li><li><strong>Performance (Research-Gated)</strong>: Athlete assessments (<code>POST /api/performance/:id/signoff</code>) enforcing specialist professional oversight.</li></ul>
 <footer>
 <div class="fmap">
   <div><b>Build</b>

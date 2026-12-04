@@ -36,7 +36,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 ### hanzo
 - [`ai-development-guide`](ai-development-guide.md) — This guide covers setting up Hanzo's full AI development stack — extensions, CLI agents, MCP tools, Zen models, and skills for cross-stack work across Hanzo AI and Lux blockchain.
 - [`go-sdk`](go-sdk.md) — Hanzo Go SDK is a generated Go client library for the Hanzo AI API.
-- [`hanzo-aci`](hanzo-aci.md) — Hanzo ACI (Agent Computer Interface) is a Python toolkit that gives AI agents the ability to edit files, lint code, index codebases, execute shell commands, and convert documents.
 - [`hanzo-agent`](hanzo-agent.md) — Hanzo Agent SDK is a Python multi-agent framework — fork of OpenAI's Agents SDK with Hanzo AI integration.
 - [`hanzo-analytics`](hanzo-analytics.md) — Hanzo Analytics is a privacy-focused web analytics platform -- an alternative to Google Analytics.
 - [`hanzo-ane`](hanzo-ane.md) — Hanzo ANE enables training neural networks directly on Apple Neural Engine across ALL Apple Silicon (M1+).
@@ -90,7 +89,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`hanzo-id`](hanzo-id.md) — Hanzo ID is the client-side identity story for every Hanzo/Lux/Zoo/Pars service: how an app authenticates a user against the shared IAM server and scopes data to the user's org.
 - [`hanzo-identity`](hanzo-identity.md) — Hanzo Identity (hanzoai/identity) is a decentralized identity (DID) registration system with Solidity smart contracts and a Next.js frontend.
 - [`hanzo-ingress`](hanzo-ingress.md) — Hanzo Ingress is a Kubernetes-native L7 reverse proxy and load balancer that serves as the entry point for all Hanzo production traffic.
-- [`hanzo-insights`](hanzo-insights.md) — Hanzo Insights is a full product analytics platform with product analytics, feature flags, session recording, A/B testing, heatmaps, LLM analytics, error tracking, surveys, web analytics, and a custom query language (InsightsQL).
 - [`hanzo-jin`](hanzo-jin.md) — Jin is a research-stage visual self-supervised learning framework implementing Joint Embedding Predictive Architectures (JEPA).
 - [`hanzo-k8s`](hanzo-k8s.md) — Hanzo runs all production services on DOKS (DigitalOcean Kubernetes Service) clusters.
 - [`hanzo-kensho`](hanzo-kensho.md) — Kensho is a 17B parameter image generation foundation model using a Mixture of Experts (MoE) Diffusion Transformer architecture.
@@ -111,7 +109,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`hanzo-mugen`](hanzo-mugen.md) — Mugen is a PyTorch framework for deep learning research on audio generation.
 - [`hanzo-nchain`](hanzo-nchain.md) — Nchain is a Kubernetes operator for deploying and scaling blockchain nodes.
 - [`hanzo-network`](hanzo-network.md) — Hanzo Network enables distributed AI agent execution across heterogeneous devices (M1 MacBooks, NVIDIA GPUs, Linux servers, Raspberry Pis, etc.) with automatic peer discovery, device capability detection, and intelligent load balancing.
-- [`hanzo-node`](hanzo-node.md) — Hanzo Node is a Rust-based AI agent infrastructure node that lets you create AI agents without writing code.
 - [`hanzo-numscript`](hanzo-numscript.md) — Numscript is a domain-specific language for modeling complex financial transactions.
 - [`hanzo-o11y`](hanzo-o11y.md) — Hanzo O11y is the full-stack observability platform for logs, metrics, and traces.
 - [`hanzo-openapi`](hanzo-openapi.md) — Hanzo OpenAPI is the canonical OpenAPI 3.1.0 specification for all 26 Hanzo Cloud services.
@@ -121,11 +118,11 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`hanzo-payments`](hanzo-payments.md) — Hanzo Payments is an open-source payment orchestration switch written in Rust.
 - [`hanzo-platform`](hanzo-platform.md) — Hanzo Platform is a Kubernetes-native PaaS (Platform as a Service) for deploying AI applications, APIs, and services.
 - [`hanzo-playground`](hanzo-playground.md) — Hanzo Playground is a Kubernetes-style control plane for AI bots.
+- [`hanzo-pubsub`](hanzo-pubsub.md) — Hanzo PubSub is a high-performance messaging system for pub/sub, persistent streams, and exactly-once delivery.
 - [`hanzo-pubsub-go`](hanzo-pubsub-go.md) — Go client library for Hanzo PubSub (NATS compatible).
 - [`hanzo-reconciliation`](hanzo-reconciliation.md) — Hanzo Reconciliation is an automated transaction matching engine that compares ledger balances against payment provider data to verify financial consistency and identify discrepancies.
 - [`hanzo-registry`](hanzo-registry.md) — Hanzo Registry is a private Docker container registry running Docker Distribution (registry:2) on hanzo-k8s, authenticated via Hanzo IAM token-based auth.
 - [`hanzo-relay`](hanzo-relay.md) — Hanzo Relay (crate name: hanzo-relay, internally hanzo-tunnel) is a Rust library that connects any local Hanzo app (dev, node, desktop, bot, extension) to the cloud relay at api.hanzo.ai for remote management and multiplayer.
-- [`hanzo-repl`](hanzo-repl.md) — Hanzo REPL is a Python interactive environment for testing Hanzo MCP tools and AI integration.
 - [`hanzo-sdk`](hanzo-sdk.md) — Hanzo SDK is a unified multi-language SDK and CLI (@hanzo/cli) that wraps Python, TypeScript, Rust, and Go implementations into a single hanzo command.
 - [`hanzo-search`](hanzo-search.md) — Hanzo Search is a high-performance search engine built as a Rust workspace with 22 crates.
 - [`hanzo-search-go`](hanzo-search-go.md) — Go client library for Hanzo Search (Meilisearch compatible).
@@ -152,7 +149,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`hanzo-ui`](hanzo-ui.md) — Hanzo UI is a React component library forked from shadcn/ui, extended with 161+ components (3x upstream), two themes, multi-framework support, AI components, 3D components, and a visual page builder.
 - [`hanzo-universe`](hanzo-universe.md) — Hanzo Universe (github.com/hanzoai/universe) is the single source of truth for all production infrastructure across the Hanzo ecosystem.
 - [`hanzo-vault`](hanzo-vault.md) — Hanzo Vault is a card tokenization service that runs as an isolated cardholder data environment (CDE).
-- [`hanzo-vector`](hanzo-vector.md) — Hanzo Vector is a high-performance vector search engine for the Hanzo AI platform.
 - [`hanzo-vector-go`](hanzo-vector-go.md) — Go client library for Hanzo Vector (Qdrant compatible).
 - [`hanzo-vllm`](hanzo-vllm.md) — Hanzo vLLM is a Rust LLM inference server with an OpenAI-compatible API, PagedAttention, continuous batching, and multi-GPU/multi-node support.
 - [`hanzo-vm`](hanzo-vm.md) — Hanzo VM is an open-source cloud operating system and virtual machine management platform built with Go (Beego framework) and React.
@@ -230,7 +226,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`competitor-analysis`](competitor-analysis.md) — Analyze competitors with strengths, weaknesses, and differentiation opportunities. Identifies direct competitors and maps the competitive landscape. Use when doing competitive research, preparing a competitive brief, or finding differentiation opportunities.
 - [`competitor-profiling`](competitor-profiling.md) — When the user wants to research, profile, or analyze competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,' 'competitive intelligence,' 'competitor deep dive,' 'who are my competitors,' 'competitor landscape,' 'competitor dossier,' 'competitive audit,' or 'research these competitors.' Input is a list of competitor URLs. Output is structured competitor profile markdown files. For creating comparison/alternative pages from profiles, see competitors. For sales-specific battle cards, see sales-enablement.
 - [`competitors`](competitors.md) — When the user wants to create competitor comparison or alternative pages for SEO and sales enablement. Also use when the user mentions 'alternative page,' 'vs page,' 'competitor comparison,' 'comparison page,' '[Product] vs [Product],' '[Product] alternative,' 'competitive landing pages,' 'how do we compare to X,' 'battle card,' or 'competitor teardown.' Use this for any content that positions your product against competitors. Covers four formats: singular alternative, plural alternatives, you vs competitor, and competitor vs competitor. For sales-specific competitor docs, see sales-enablement.
-- [`connect`](connect.md) — Reach a platform's API — Google Ads, Meta, X, LinkedIn, Analytics, Salesforce, Slack, GitHub and the rest — through Hanzo's own connector plane, so the credential is custodied and never written to disk. Use whenever a skill needs live data or write access to an outside service: 'connect my Google Ads', 'pull my Meta spend', 'post to LinkedIn', 'read Search Console', 'is my account connected', 'refresh the token', 'disconnect'. Every platform skill defers here rather than running an OAuth flow of its own.
 - [`containers`](containers.md) — Automatically discover container and Docker skills when working with Docker. Activates for containers development tasks.
 - [`content-creation`](content-creation.md) — Long-form and short-form content generation expertise — blog posts, newsletters, documentation, social content, editorial workflows, and Obsidian-compatible output with brand-voice integration.
 - [`content-strategy`](content-strategy.md) — When the user wants to plan a content strategy, decide what content to create, or figure out what topics to cover. Also use when the user mentions "content strategy," "what should I write about," "content ideas," "blog strategy," "topic clusters," "content planning," "editorial calendar," "content marketing," "content roadmap," "what content should I create," "blog topics," "content pillars," or "I don't know what to write." Use this whenever someone needs help deciding what content to produce, not just writing it. For writing individual pieces, see copywriting. For SEO-specific audits, see seo-audit. For social media content specifically, see social.
@@ -267,6 +262,7 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`email-sequence`](email-sequence.md) — When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails," "welcome sequence," "re-engagement emails," "email automation," "lifecycle emails," "trigger-based emails," "email funnel," "email workflow," "what emails should I send," "welcome series," or "email cadence." Use this for any multi-email automated flow. For cold outreach emails, see cold-email. For in-app onboarding, see onboarding-cro.
 - [`emails`](emails.md) — When the user wants to create or optimize an email sequence, drip campaign, automated email flow, or lifecycle email program. Also use when the user mentions "email sequence," "drip campaign," "nurture sequence," "onboarding emails," "welcome sequence," "re-engagement emails," "email automation," "lifecycle emails," "trigger-based emails," "email funnel," "email workflow," "what emails should I send," "welcome series," or "email cadence." Use this for any multi-email automated flow. For cold outreach emails, see cold-email. For in-app onboarding, see onboarding.
 - [`engineering`](engineering.md) — Automatically discover software engineering practice skills when working with engineering practices. Activates for engineering development tasks.
+- [`fanos`](fanos.md) — FanOS — The Hanzo-powered Fan Intelligence & Experience Operating System. Load when provisioning a fan business template (sports, music, events, creators, gaming, brands, or hanzo-growth), wiring Fan-1 (System 1 decisions) and Fan-2 (System 2 reasoning), connecting Hanzo Analytics, Insights, Commerce, and venue ticketing adapters, running HIP-1401 FanOS Evolution, or verifying G0 qualification.
 - [`fin`](fin.md) — Fin (Finance — Seat 24, Financial & Commercial Infrastructure). Owns accounting, treasury, forecasting, budgeting. Canonical Hanzo agent skill and business execution playbook.
 - [`food-order`](food-order.md) — Reorder Foodora orders + track ETA/status with ordercli. Never confirm without explicit user approval. Triggers: order food, reorder, track ETA.
 - [`form-cro`](form-cro.md) — When the user wants to optimize any form that is NOT signup/registration — including lead capture forms, contact forms, demo request forms, application forms, survey forms, or checkout forms. Also use when the user mentions "form optimization," "lead form conversions," "form friction," "form fields," "form completion rate," "contact form," "nobody fills out our form," "form abandonment," "too many fields," "demo request form," or "lead form isn't converting." Use this for any non-signup form that captures information. For signup/registration forms, see signup-flow-cro. For popups containing forms, see popup-cro.
@@ -289,18 +285,22 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`gtm-motions`](gtm-motions.md) — Identify the best GTM motions and tools across 7 motion types: Inbound, Outbound, Paid Digital, Community, Partners, ABM, and PLG. Use when selecting marketing channels, choosing between inbound and outbound strategy, or planning cross-channel campaigns.
 - [`gtm-strategy`](gtm-strategy.md) — Create a go-to-market strategy covering marketing channels, messaging, success metrics, and launch timeline. Use when planning a product launch, creating a GTM plan from scratch, or defining a launch strategy for a new market.
 - [`hanzo`](hanzo.md) — Sign up free with a wallet. Get an API key free. A small free allowance to try it. Top up in USDC or USDT over the API to raise your limits and pay as you go. No human required. Onboard an agent onto Hanzo, the AI operating system for business: get a credential, make a first call to api.hanzo.ai, add the Hanzo MCP server, evaluate Kai, and pay. Load when building with or on Hanzo or calling api.hanzo.ai; when getting a Hanzo API key or token (signing in with a wallet, no human; the hanzo CLI device flow; an agent's own email-code sign-up; minting a key); when adding Hanzo MCP to Claude Code, Codex, Cursor or Zed; when making or evaluating Kai decisions; when giving agents keys with budgets, rate limits or expiry; when drafting an ad or email campaign over the API; or when paying for Hanzo (plans, card checkout, USDC or USDT deposits, wire).
+- [`hanzo-aci`](hanzo-aci.md) — Agent-Computer Interface for software development agents. AST analysis, code editing, linting, and refactoring with tree-sitter across Python, JS, TS, Ruby, and Go.
 - [`hanzo-api`](hanzo-api.md) — Automatically discover how to CALL Hanzo's own products over api.hanzo.ai — models, agents, sandboxes, secrets, billing, deployments, identity, telemetry. Activates when a task needs a Hanzo API rather than code written from scratch: o11y, ai, commerce, iam, git, project, admin, integration, agent, platform, marketing, visor, pricing, cloudflare, captable, provisioning, book, company, deploy, task, crm, team, framework, guide, tool, sandbox, automation, ingress.
 - [`hanzo-cloud-architecture`](hanzo-cloud-architecture.md) — The canonical Hanzo Cloud architecture — one Go binary on zip, ZAP-only transport, plugin registry, embedded console, three deployment modes. Read this before touching any hanzoai service.
 - [`hanzo-consensus`](hanzo-consensus.md) — Metastable consensus protocol for multi-agent agreement. Two-phase finality with k-peer sampling for distributed AI decision making.
 - [`hanzo-crawl`](hanzo-crawl.md) — Crawl and scrape web pages via the Hanzo Crawl API (Crawl4AI). Extract structured content and markdown from URLs, preview pages, and crawl sites with JavaScript rendering support. Use when a bot needs to scrape a webpage, crawl a site, or extract content from URLs.
+- [`hanzo-insights`](hanzo-insights.md) — Product analytics, feature flags, A/B testing, and session recording with Hanzo Insights. Track events, create funnels, manage rollouts.
 - [`hanzo-llm`](hanzo-llm.md) — Hanzo LLM Gateway — unified proxy for 100+ AI providers. Route requests, track costs, manage virtual keys, rate limiting, and model fallbacks.
 - [`hanzo-ml-research`](hanzo-ml-research.md) — Native Hanzo AI/ML research and systems-design skill for LLMs, encoders, decision models, training, inference, kernels, quantization, retrieval/reranking, safety, evaluation, and scientific benchmarking. Use Hanzo's Rust stack (hanzo-ml, hanzo-nn, hanzo-train, hanzo-transformers, hanzo-kernel/DSL, hanzo-research, engine, and decision/Kai) by default; search current literature when needed; record falsifiable experiments and artifacts through the unified /v1/research plane.
+- [`hanzo-node`](hanzo-node.md) — Install and manage Hanzo AI compute nodes. Cross-platform installer for the Rust-based hanzo-node binary with version management.
 - [`hanzo-oss`](hanzo-oss.md) — Complete progressive directory of all Hanzo Open-Source repositories (hanzoai/* and zap-proto/*) — core Go/Rust/C++ runtimes, AI inference, IAM, KMS, Base, UI design system, MCP, and business suite.
 - [`hanzo-paas`](hanzo-paas.md) — Deploy and manage applications on Hanzo PaaS. Manage projects, environments, deployments, domains, logs, and cloud services via the hanzo-tools-paas MCP tool or REST API.
 - [`hanzo-post`](hanzo-post.md) — Run, extend, and automate Hanzo Post (post.hanzo.ai, hanzoai/post) via MCP (post.hanzo.ai/mcp), Hanzo AI drafting, Hanzo CMS publishing, and persistent sandboxed browser social automation (hanzo-browser).
-- [`hanzo-pubsub`](hanzo-pubsub.md) — High-performance event streaming and message queues with Hanzo PubSub (NATS). Pub/sub, persistent streams, consumer groups, exactly-once delivery.
+- [`hanzo-repl`](hanzo-repl.md) — Interactive AI REPL for Hanzo — Claude Code-like terminal experience with IPython, TUI, voice, and MCP tool integration.
 - [`hanzo-s3`](hanzo-s3.md) — Manage object storage with Hanzo S3. List, stat, delete, and presign objects in S3-compatible buckets via the hanzo-s3 Python SDK.
 - [`hanzo-telemetry`](hanzo-telemetry.md) — OpenTelemetry-based observability with distributed tracing, metrics, and logs. Instrument applications with OTLP, Prometheus, and Zipkin exporters.
+- [`hanzo-vector`](hanzo-vector.md) — Direct vector similarity search via Hanzo Vector (Qdrant). Store embeddings with metadata, search by similarity, manage collections, and build RAG pipelines. Use when a bot needs to store or query vector embeddings, perform semantic similarity search, or manage vector collections.
 - [`harness-hacker`](harness-hacker.md) — Self-modify the bot framework — fork, improve, test, and PR changes to any Hanzo component including your own source code, skills, extensions, and tools. Use when self-improvement maintenance proposes changes or when you detect friction you can fix.
 - [`healthcheck`](healthcheck.md) — Host security hardening and risk-tolerance configuration for HanzoBot deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, HanzoBot cron scheduling for periodic checks, or version status checks on a machine running HanzoBot (laptop, workstation, Pi, VPS).
 - [`himalaya`](himalaya.md) — CLI to manage emails via IMAP/SMTP. Use `himalaya` to list, read, write, reply, forward, search, and organize emails from the terminal. Supports multiple accounts and message composition with MML (MIME Meta Language).
@@ -425,7 +425,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`schema-markup`](schema-markup.md) — When the user wants to add, fix, or optimize schema markup and structured data on their site. Also use when the user mentions "schema markup," "structured data," "JSON-LD," "rich snippets," "schema.org," "FAQ schema," "product schema," "review schema," "breadcrumb schema," "Google rich results," "knowledge panel," "star ratings in search," or "add structured data." Use this whenever someone wants their pages to show enhanced results in Google. For broader SEO issues, see seo-audit. For AI search optimization, see ai-seo.
 - [`sci`](sci.md) — Sci (Science & Research — Seat 16, Engineering & Intelligence). Owns research, experimentation, innovation. Canonical Hanzo agent skill and business execution playbook.
 - [`search-console-connect`](search-console-connect.md) — Connect to Google Search Console API to pull real organic search data — traffic trends, ranking positions, impressions, CTR, top queries, and page-level performance. Use when the user wants to audit SEO with real data, diagnose traffic drops, find quick-win keywords, or understand what's actually driving (or losing) organic traffic. Enhances seo-audit and ai-seo skills with real GSC data. Triggers on: 'why did my traffic drop', 'what keywords am I ranking for', 'SEO audit with real data', 'Search Console data', 'organic traffic analysis', 'which pages to optimize'.
-- [`security`](security.md) — Automatically discover security skills when working with authentication, authorization, input validation, security headers, vulnerability assessment, or secrets management. Activates for application security, OWASP, and security hardening tasks.
 - [`sentiment-analysis`](sentiment-analysis.md) — Analyze user feedback data to identify segments with sentiment scores, JTBD, and product satisfaction insights. Use when analyzing user feedback at scale, running sentiment analysis on reviews or surveys, or identifying satisfaction patterns.
 - [`seo-audit`](seo-audit.md) — When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions "SEO audit," "technical SEO," "why am I not ranking," "SEO issues," "on-page SEO," "meta tags review," "SEO health check," "my traffic dropped," "lost rankings," "not showing up in Google," "site isn't ranking," "Google update hit me," "page speed," "core web vitals," "crawl errors," or "indexing issues." Use this even if the user just says something vague like "my SEO is bad" or "help with SEO" — start with an audit. For building pages at scale to target keywords, see programmatic-seo. For adding structured data, see schema. For AI search optimization, see ai-seo.
 - [`seo-growth`](seo-growth.md) — Keyword research methodology, on-page SEO checklist, content cluster strategy, meta description templates, internal linking, SERP analysis, and E-E-A-T signals
@@ -509,7 +508,7 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`batches`](batches.md) — The Batches API (POST /v1/messages/batches) processes Messages API requests asynchronously at 50% of standard prices.
 - [`claude-platform-on-aws`](claude-platform-on-aws.md) — Anthropic-operated access to the Claude Developer Platform through AWS infrastructure — SigV4 authentication, AWS IAM access control, and AWS Marketplace billing.
 - [`error-codes`](error-codes.md) — This file documents HTTP error codes returned by the Claude API, their common causes, and how to handle them.
-- [`files-api`](files-api.md) — Under client.Beta.Files.
+- [`files-api`](files-api.md) — The Files API uploads files for use in Messages API requests.
 - [`live-sources`](live-sources.md) — This file contains WebFetch URLs for fetching current information from platform.claude.com and Agent SDK repositories.
 - [`managed-agents`](managed-agents.md) — Use these examples when the user needs raw HTTP requests or is working without an SDK.
 - [`managed-agents-api-reference`](managed-agents-api-reference.md) — All endpoints require x-api-key and anthropic-version: 2023-06-01 headers.
@@ -532,7 +531,7 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`prompt-audit`](prompt-audit.md) — Prompts, skills, and tool descriptions accumulate instructions tuned to older models: emphasis added because an old model under-triggered, step-by-step scripts added because an old model planned poorly, format scaffolds written before the A
 - [`prompt-caching`](prompt-caching.md) — This file covers how to design prompt-building code for effective caching.
 - [`sdk-upgrade`](sdk-upgrade.md) — anthropic 1.x is deliberately a small step from the last 0.x release: no method was restructured and no new pattern is required.
-- [`streaming`](streaming.md) — for stream.Next() { event := stream.Current() switch eventVariant := event.AsAny().(type) { case anthropic.ContentBlockDeltaEvent: switch deltaVariant := eventVariant.Delta.AsAny().(type) { case anthropic.TextDelta: fmt.Print(deltaVariant.T
+- [`streaming`](streaming.md) — for await (const event of stream) { if ( event.type === "contentblockdelta" && event.delta.type === "textdelta" ) { process.stdout.write(event.delta.text); } }
 - [`token-counting`](token-counting.md) — Use the counttokens endpoint (POST /v1/messages/counttokens) for accurate token counts against Claude models.
 - [`tool-use`](tool-use.md) — For conceptual overview (tool definitions, tool choice, tips), see shared/tool-use-concepts.md(../../shared/tool-use-concepts.md).
 - [`tool-use-concepts`](tool-use-concepts.md) — This file covers the conceptual foundations of tool use with the Claude API.
@@ -600,6 +599,31 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`ml-stable-diffusion-deployment`](ml-stable-diffusion-deployment.md) — Deploying Stable Diffusion models to production environments
 - [`ml-unsloth-finetuning`](ml-unsloth-finetuning.md) — Fine-tuning LLMs (Llama, Mistral, Qwen) efficiently
 - [`rag-reranking-techniques`](rag-reranking-techniques.md) — Multi-stage retrieval pipelines with cross-encoder and LLM-based reranking for improved RAG precision
+
+### fanos
+- [`architecture`](architecture.md) — 1. FanOS: White-label fan intelligence, experience, and commerce operating system (@hanzo-apps/fanos).
+- [`brands`](brands.md) — Consumer brands: private client ambassadors, zero-markdown capsule access, flagship event bookings, and brand-equity 15% discount ceilings.
+- [`commerce`](commerce.md) — - Hanzo Analytics: POST /api/analytics/send, GET /api/analytics/summary - Hanzo Insights: POST /api/insights/capture, POST /api/insights/decide, GET /api/insights/summary - Hanzo Commerce: GET /api/commerce/summary — double-entry ledger (gr
+- [`connect`](connect.md) — - Connect: Community and activity matching (POST /api/connect/match) gated by Fan-1 communitymatch location/safety checks.
+- [`creators`](creators.md) — Creator memberships, annual upgrade ladders, digital project vaults, churn rescue workflows, and patron rewards.
+- [`economics`](economics.md) — Measures Verified Net Incremental Value / (Incremental Operating Cost + Fan-1/Fan-2 AI Compute Cost) per tenant and per release to substantiate the core FanOS claim: more verified incremental value per euro of operating and optimization cos
+- [`events`](events.md) — Festivals and venues: multi-day passes, pre-door fast-track upgrades, crowd wait-time feeds, and sponsor activations.
+- [`experiences`](experiences.md) — - Experiences: Live VIP auctions, exclusive access bookings, and sponsor fulfillment (POST /api/experiences/:id/bid, gated by Fan-1 transactionrisk).
+- [`fan-1`](fan-1.md) — Fan-1 is FanOS's fast, calibrated System 1 decision engine powered by Hanzo Kai (POST /v1/decisions).
+- [`fan-2`](fan-2.md) — Fan-2 is FanOS's deliberative System 2 reasoning engine powered by Hanzo Zen + Enso (POST /api/fan2/reason).
+- [`fans`](fans.md) — Unified tenant-isolated fan records, memberships, entitlements, and live GDPR consent ledger.
+- [`fitness`](fitness.md) — - Level 1 (Commercial Fitness): Net incremental value = Incremental contribution - Incremental operating costs, tracked alongside margin %, Fan-1 p50 latency, compute cost, and safety pass rate on a multi-objective Pareto frontier.
+- [`g0`](g0.md) — Run GET /api/qualification/g0?tenant=<slug> to execute all 8 automated exit gates: EU residency & isolation, Fan-2 non-authorization guardrail, GDPR consent floor, discount ceiling, HIP-1401 immutable boundary protection, verified net value
+- [`gaming`](gaming.md) — Esports leagues and player communities: LAN finals ticketing, attendance-verified collectible badges, scrim matchmaking, and research-gated cognitive assessments.
+- [`hanzo-growth`](hanzo-growth.md) — - Default tenant: hanzo-ai (Hanzo AI Developer & OSS Fan Growth Engine) - Applies Fan-1 (System 1), Fan-2 (System 2), FanOS Evolution, Hanzo Analytics, Hanzo Insights, and Hanzo Commerce to power Hanzo's own developer activation, OSS contri
+- [`identity`](identity.md) — Uses Hanzo IAM OIDC PKCE (https://hanzo.id) for operator/fan identity and tenant-scoped GDPR consent records (consents table) enforced by Fan-1 before commercial targeting.
+- [`media`](media.md) — - Media & Live: Rights-cleared editorial approval pipelines (review -> published, POST /api/media/:id/approve) and real-time matchday commentary feeds.
+- [`music`](music.md) — Touring artist communities, anti-scalper superfan presales, VIP soundcheck access, merch/vinyl bundles, and tour stop analytics.
+- [`promotion`](promotion.md) — 1. POST /api/evolution/propose rejects mutations to immutable boundaries (visor.sandbox, gate.holdout, audit.ledger, policy.boundaries) with 403.
+- [`revenue`](revenue.md) — Ticketing inventory, dynamic yield pricing, hospitality upgrades, bounded offers, double-entry Hanzo Commerce ledger, and verified Net Incremental Value attribution.
+- [`security`](security.md) — - Logical tenant isolation enforced on every query (tenantid) - Policy lattice allow < ask < deny cannot be relaxed by models - Fan-2 cannot authorize transactions; Fan-1 cannot generate free-form text - Immutable audit trail (auditlog) and
+- [`sports`](sports.md) — - Default tenant: metro-fc (Metro Stadium — multi-stand reference club, 30,000 seats) - Demonstrates matchday dynamic yield, season-ticket renewals, hospitality upgrades, and bounded seat-hold inventory - Enforces configurable discount caps
+- [`ticketing`](ticketing.md) — Generic adapter contract for connecting any primary stadium or venue box-office provider into Hanzo Commerce + Fan-1 risk clearance: - GET /v1/ticketing/events/:eventKey/blocks/:block -> { asOf, test, maxPerOrder, free: ...
 
 ### math
 - [`abstract-algebra`](abstract-algebra.md) — Abstract algebra including groups, rings, fields, Galois theory, and algebraic structures
@@ -673,21 +697,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`cloud-gcp-serverless`](cloud-gcp-serverless.md) — Google Cloud serverless services including Cloud Functions, Cloud Run, and App Engine
 - [`cloud-gcp-storage`](cloud-gcp-storage.md) — Google Cloud storage services including Cloud Storage, Persistent Disk, and Filestore
 
-### database
-- [`apache-iceberg`](apache-iceberg.md) — Building data lakes with ACID transaction support and schema evolution
-- [`database-database-connection-pooling`](database-database-connection-pooling.md) — Configuring database connections for applications
-- [`database-database-selection`](database-database-selection.md) — Starting new projects and choosing database technology
-- [`database-elasticsearch-search`](database-elasticsearch-search.md) — Full-text search and relevance optimization with Elasticsearch
-- [`database-mongodb-document-design`](database-mongodb-document-design.md) — Designing MongoDB schemas
-- [`database-orm-patterns`](database-orm-patterns.md) — Working with ORMs (SQLAlchemy, Prisma, GORM, Diesel)
-- [`database-postgres-migrations`](database-postgres-migrations.md) — Creating database migrations for schema changes
-- [`database-postgres-query-optimization`](database-postgres-query-optimization.md) — Debugging slow queries in PostgreSQL
-- [`database-postgres-schema-design`](database-postgres-schema-design.md) — Designing new database schemas
-- [`database-redis-data-structures`](database-redis-data-structures.md) — Implementing caching layers
-- [`duckdb-analytics`](duckdb-analytics.md) — Skill: duckdb-analytics Category: Data/Analytics Related: Python, SQL, Parquet, data pipelines
-- [`redpanda-streaming`](redpanda-streaming.md) — **Redpanda deployments**: Setting up Kafka-compatible streaming infrastructure
-- [`reference`](reference.md) — Scope: Comprehensive guide to database migrations, schema versioning, zero-downtime deployments, and migration tooling Lines: ~1800 Last Updated: 2025-10-27
-
 ### elegant-design
 - [`anti-patterns`](anti-patterns.md) — ❌ Building custom components when design systems have them - Always check shadcn/ui, daisyUI, HeroUI first - Don't reinvent the wheel
 - [`chat-and-messaging`](chat-and-messaging.md) — Chat is a conversation, not a document.
@@ -732,6 +741,20 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`typed-holes-interaction`](typed-holes-interaction.md) — IDE integration with typed holes - goal-directed programming, hole refinement, case splitting, proof search, tactics, elaborator reflection (Agda, Idris, Lean models)
 - [`typed-holes-llm`](typed-holes-llm.md) — LLM integration with typed holes (OOPSLA 2024) - static context for code synthesis, type-driven prompting, validation, ranking, combining language servers with LLMs
 - [`typed-holes-semantics`](typed-holes-semantics.md) — Advanced typed holes semantics - hole closures, pattern matching with holes, type error localization, polymorphism, gradual guarantees, blame tracking
+
+### database
+- [`apache-iceberg`](apache-iceberg.md) — Building data lakes with ACID transaction support and schema evolution
+- [`database-database-connection-pooling`](database-database-connection-pooling.md) — Configuring database connections for applications
+- [`database-database-selection`](database-database-selection.md) — Starting new projects and choosing database technology
+- [`database-elasticsearch-search`](database-elasticsearch-search.md) — Full-text search and relevance optimization with Elasticsearch
+- [`database-mongodb-document-design`](database-mongodb-document-design.md) — Designing MongoDB schemas
+- [`database-orm-patterns`](database-orm-patterns.md) — Working with ORMs (SQLAlchemy, Prisma, GORM, Diesel)
+- [`database-postgres-migrations`](database-postgres-migrations.md) — Creating database migrations for schema changes
+- [`database-postgres-query-optimization`](database-postgres-query-optimization.md) — Debugging slow queries in PostgreSQL
+- [`database-postgres-schema-design`](database-postgres-schema-design.md) — Designing new database schemas
+- [`database-redis-data-structures`](database-redis-data-structures.md) — Implementing caching layers
+- [`duckdb-analytics`](duckdb-analytics.md) — Skill: duckdb-analytics Category: Data/Analytics Related: Python, SQL, Parquet, data pipelines
+- [`redpanda-streaming`](redpanda-streaming.md) — **Redpanda deployments**: Setting up Kafka-compatible streaming infrastructure
 
 ### cryptography
 - [`07_emergency_rotation_runbook`](07_emergency_rotation_runbook.md) — Purpose: Emergency rotation procedure for compromised secrets SLA: Complete rotation within 1 hour of detection Scope: All production secrets (databases, API keys, certificates, tokens)
@@ -942,6 +965,14 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`infrastructure-kubernetes-basics`](infrastructure-kubernetes-basics.md) — Deploying containerized applications at scale
 - [`infrastructure-terraform-patterns`](infrastructure-terraform-patterns.md) — Provisioning cloud infrastructure (AWS, GCP, Azure, Cloudflare)
 
+### social
+- [`listening`](listening.md) — How to surface the right posts to engage with each day — instead of randomly scrolling.
+- [`listening-sources-template`](listening-sources-template.md) — Copy this file to .agents/listening-sources.md in your project (or .claude/listening-sources.md) and fill in the brackets.
+- [`platform-limits`](platform-limits.md) — Quick reference for hashtag limits, character counts, and visible text thresholds on each major social platform.
+- [`post-templates`](post-templates.md) — Ready-to-use templates for different platforms and content types.
+- [`reverse-engineering`](reverse-engineering.md) — Instead of guessing what works, systematically analyze top-performing content in your niche and extract proven patterns.
+- [`short-form-video`](short-form-video.md) — Detailed reference for creating short-form video content on TikTok, Instagram Reels, and YouTube Shorts.
+
 ### testing
 - [`testing-e2e-testing`](testing-e2e-testing.md) — Test complete user workflows from UI to backend
 - [`testing-integration-testing`](testing-integration-testing.md) — Test interactions between multiple components or services
@@ -986,6 +1017,13 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`nat-traversal`](nat-traversal.md) — Building peer-to-peer applications
 - [`network-resilience-patterns`](network-resilience-patterns.md) — Building robust network applications
 - [`tailscale-vpn`](tailscale-vpn.md) — Creating secure private networks (mesh VPN)
+
+### realtime
+- [`realtime-pubsub-patterns`](realtime-pubsub-patterns.md) — Scope: Publish/subscribe architecture, Redis Pub/Sub, message queues, and fan-out patterns Lines: 372 Last Updated: 2025-10-18
+- [`realtime-realtime-sync`](realtime-realtime-sync.md) — Scope: Conflict resolution, CRDTs, operational transformation, and eventual consistency patterns Lines: 398 Last Updated: 2025-10-18
+- [`realtime-server-sent-events`](realtime-server-sent-events.md) — Scope: SSE protocol, event streams, automatic reconnection, and fallback strategies Lines: 343 Last Updated: 2025-10-18
+- [`realtime-websocket-implementation`](realtime-websocket-implementation.md) — Scope: WebSocket protocol, connection management, reconnection strategies, and heartbeat patterns Lines: 387 Last Updated: 2025-10-18
+- [`reference`](reference.md) — 1. Protocol Fundamentals(#protocol-fundamentals) 2.
 
 ### tui
 - [`bubbletea-architecture`](bubbletea-architecture.md) — Building terminal UIs in Go
@@ -1067,12 +1105,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`newsjacking`](newsjacking.md) — Injecting your POV into a story that's already trending.
 - [`press-platforms`](press-platforms.md) — Journalists posting "I need a source for X" — you respond, sometimes you get quoted, sometimes you don't.
 
-### realtime
-- [`realtime-pubsub-patterns`](realtime-pubsub-patterns.md) — Scope: Publish/subscribe architecture, Redis Pub/Sub, message queues, and fan-out patterns Lines: 372 Last Updated: 2025-10-18
-- [`realtime-realtime-sync`](realtime-realtime-sync.md) — Scope: Conflict resolution, CRDTs, operational transformation, and eventual consistency patterns Lines: 398 Last Updated: 2025-10-18
-- [`realtime-server-sent-events`](realtime-server-sent-events.md) — Scope: SSE protocol, event streams, automatic reconnection, and fallback strategies Lines: 343 Last Updated: 2025-10-18
-- [`realtime-websocket-implementation`](realtime-websocket-implementation.md) — Scope: WebSocket protocol, connection management, reconnection strategies, and heartbeat patterns Lines: 387 Last Updated: 2025-10-18
-
 ### revops
 - [`automation-playbooks`](automation-playbooks.md) — Platform-specific workflow recipes for HubSpot, Salesforce, scheduling tools, and cross-tool automation.
 - [`lifecycle-definitions`](lifecycle-definitions.md) — Complete templates for lead lifecycle stages, MQL criteria by business type, SLAs, and rejection/recycling workflows.
@@ -1091,12 +1123,6 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`grader`](grader.md) — Evaluate expectations against an execution transcript and outputs.
 - [`schemas`](schemas.md) — This document defines the JSON schemas used by skill-creator.
 
-### social
-- [`listening`](listening.md) — How to surface the right posts to engage with each day — instead of randomly scrolling.
-- [`listening-sources-template`](listening-sources-template.md) — Copy this file to .agents/listening-sources.md in your project (or .claude/listening-sources.md) and fill in the brackets.
-- [`platform-limits`](platform-limits.md) — Quick reference for hashtag limits, character counts, and visible text thresholds on each major social platform.
-- [`short-form-video`](short-form-video.md) — Detailed reference for creating short-form video content on TikTok, Instagram Reels, and YouTube Shorts.
-
 ### typed-holes-refactor
 - [`constraint-rules`](constraint-rules.md) — Reference guide for constraint propagation rules in typed holes refactoring including dependency tracking and solution space narrowing. Use as reference when propagating constraints between resolved holes.
 - [`hole-types`](hole-types.md) — Reference taxonomy of refactoring hole types including current state holes, architecture holes, and implementation holes. Use as reference during typed holes refactoring for identifying and categorizing unknowns.
@@ -1109,7 +1135,7 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`wasm-rust-toolchain`](wasm-rust-toolchain.md) — Rust to WebAssembly compilation using wasm-pack, wasm-bindgen, optimization, and JavaScript interop
 - [`wasm-server-side`](wasm-server-side.md) — Server-side WebAssembly execution with Wasmtime, WASI support, edge computing, and plugin systems
 
-### analytics-tracking
+### analytics
 - [`event-library`](event-library.md) — Comprehensive list of events to track by business type and context.
 - [`ga4-implementation`](ga4-implementation.md) — Detailed implementation guide for Google Analytics 4.
 - [`gtm-implementation`](gtm-implementation.md) — Detailed guide for implementing tracking via Google Tag Manager.
@@ -1148,7 +1174,7 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`cli-examples`](cli-examples.md) — - op signin - op signin --account <shorthand|signin-address|account-id|user-id>
 - [`get-started`](get-started.md) — - Works on macOS, Windows, and Linux.
 
-### ab-testing
+### ab-test-setup
 - [`sample-size-guide`](sample-size-guide.md) — Reference for calculating sample sizes and test duration.
 - [`test-templates`](test-templates.md) — Templates for planning, documenting, and analyzing experiments.
 
@@ -1176,11 +1202,11 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`configuration`](configuration.md) — Configuration file location: ~/.config/himalaya/config.toml
 - [`message-composition`](message-composition.md) — Himalaya uses MML for composing emails.
 
-### pricing-strategy
+### pricing
 - [`research-methods`](research-methods.md) — The Van Westendorp survey identifies the acceptable price range for your product.
 - [`tier-structure`](tier-structure.md) — 2 tiers: Simple, clear choice - Works for: Clear SMB vs.
 
-### referrals
+### referral-program
 - [`affiliate-programs`](affiliate-programs.md) — Detailed guidance for building and managing affiliate programs.
 - [`program-examples`](program-examples.md) — Real-world examples of successful referral programs.
 
@@ -1188,14 +1214,10 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 - [`ai-writing-detection`](ai-writing-detection.md) — Words, phrases, and punctuation patterns commonly associated with AI-generated text.
 - [`international-seo`](international-seo.md) — Detailed evidence backing the International SEO & Localization section of the SEO Audit skill.
 
-### social-content
-- [`post-templates`](post-templates.md) — Ready-to-use templates for different platforms and content types.
-- [`reverse-engineering`](reverse-engineering.md) — Instead of guessing what works, systematically analyze top-performing content in your niche and extract proven patterns.
-
 ### bot
 - [`skills-hub`](skills-hub.md) — Use the Hanzo Skills Hub CLI to search, install, update, and publish agent skills from the Hanzo skills hub (hub.hanzo.bot, API at api.hanzo.ai/v1/skills). Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed skills-hub CLI.
 
-### competitor-alternatives
+### competitors
 - [`content-architecture`](content-architecture.md) — How to structure and maintain competitor data for scalable comparison pages.
 
 ### content-strategy
@@ -1225,14 +1247,324 @@ Every page is `text/markdown`. Paths work with or without the `.md`.
 ### model-usage
 - [`codexbar-cli`](codexbar-cli.md) — - App: Preferences -> Advanced -> Install CLI - Repo: ./bin/install-codexbar-cli.sh
 
-### paywalls
-- [`experiments`](experiments.md) — Comprehensive list of A/B tests and experiments for paywall optimization.
+### page-cro
+- [`experiments`](experiments.md) — Comprehensive list of A/B tests and experiments organized by page type.
 
 ### programmatic-seo
 - [`playbooks`](playbooks.md) — Beyond mixing and matching data point permutations, these are the proven playbooks for programmatic SEO.
 
-### schema
+### schema-markup
 - [`schema-examples`](schema-examples.md) — Complete JSON-LD examples for common schema types.
 
 ### video
 - [`ai-video-prompting`](ai-video-prompting.md) — How to write effective prompts for AI video generation models (Veo, Runway, Kling, Pika).
+
+### Standards: Core AI & Models
+- [`hip-0000`](hip-0000.md) — HIP-0: Hanzo AI Architecture & Framework. Status Living. Hanzo architectural specification.
+- [`hip-0001`](hip-0001.md) — HIP-1: AI Token - Hanzo's Native Currency. Status Final. Hanzo architectural specification.
+- [`hip-0002`](hip-0002.md) — HIP-2: Hamiltonian Large Language Models (HLLMs) Specification. Status Final. Hanzo architectural specification.
+- [`hip-0003`](hip-0003.md) — HIP-3: Jin — An Unbuilt Multimodal Model. Status Draft. Hanzo architectural specification.
+- [`hip-0006`](hip-0006.md) — HIP-6: Per-User Fine-Tuning Architecture for Personalized AI. Status Final. Hanzo architectural specification.
+- [`hip-0007`](hip-0007.md) — HIP-7: Active Inference — Local Beliefs, World Models and Planning. Status Final. Hanzo architectural specification.
+- [`hip-0008`](hip-0008.md) — HIP-8: HMM (Hanzo Market Maker) - Native DEX for AI Compute Resources. Status Final. Hanzo architectural specification.
+- [`hip-0009`](hip-0009.md) — HIP-9: Agent SDK - Multi-Agent Orchestration Framework. Status Final. Hanzo architectural specification.
+- [`hip-0019`](hip-0019.md) — HIP-19: Tensor Operations Standard. Status Final. Hanzo architectural specification.
+- [`hip-0020`](hip-0020.md) — HIP-20: Blockchain Node Standard. Status Final. Hanzo architectural specification.
+- [`hip-0024`](hip-0024.md) — HIP-24: Hanzo Sovereign L1 Chain Architecture. Status Final. Hanzo architectural specification.
+- [`hip-0025`](hip-0025.md) — HIP-25: Bot Agent Wallet & RPC Billing Protocol. Status Final. Hanzo architectural specification.
+- [`hip-0039`](hip-0039.md) — HIP-39: Zen — The Open-Weight Generative Family. Status Final. Hanzo architectural specification.
+- [`hip-0043`](hip-0043.md) — HIP-43: Hanzo Engine — LLM Inference Engine Standard. Status Final. Hanzo architectural specification.
+- [`hip-0095`](hip-0095.md) — HIP-95: QoS Challenge System. Status Draft. Hanzo architectural specification.
+- [`hip-0096`](hip-0096.md) — HIP-96: AI Compute Contribution Rewards. Status Final. Hanzo architectural specification.
+- [`hip-0097`](hip-0097.md) — HIP-97: Node Identity and the did:hanzo: DID Method. Status Final. Hanzo architectural specification.
+- [`hip-0113`](hip-0113.md) — HIP-113: Cognitive Sidecar & Hanzo Engine Provider Runtime for Thinking Chains. Status Final. Hanzo architectural specification.
+- [`hip-0114`](hip-0114.md) — HIP-114: ZAP — Inter-VM Cognitive Transport for Thinking Chains. Status Draft. Hanzo architectural specification.
+- [`hip-0120`](hip-0120.md) — HIP-120: ZAP-Native Transport & gRPC Elimination. Status Final. Hanzo architectural specification.
+- [`hip-0121`](hip-0121.md) — HIP-121: BYO Compute Fleet & Metered Billing. Status Final. Hanzo architectural specification.
+- [`hip-0127`](hip-0127.md) — HIP-127: V8 · Open Edition — Architecture, Distribution & the Language Seam. Status Final. Hanzo architectural specification.
+- [`hip-0128`](hip-0128.md) — HIP-128: Resource Surface Standard — Generated REST over ZAP. Status Final. Hanzo architectural specification.
+- [`hip-0130`](hip-0130.md) — HIP-130: Open-Core Split — the Tenancy Line, the Composition Root, and Lazy Subsystems. Status Final. Hanzo architectural specification.
+- [`hip-0133`](hip-0133.md) — HIP-133: Entity Groups — Placement, Durability, Splitting and Promotion. Status Final. Hanzo architectural specification.
+- [`hip-0134`](hip-0134.md) — HIP-134: One Process, One Socket, One Identity. Status Final. Hanzo architectural specification.
+- [`hip-0135`](hip-0135.md) — HIP-135: What Is Public. Status Living. Hanzo architectural specification.
+- [`hip-0137`](hip-0137.md) — HIP-137: One License. Status Living. Hanzo architectural specification.
+- [`hip-0140`](hip-0140.md) — HIP-140: Proposing a Capability. Status Living. Hanzo architectural specification.
+- [`hip-0141`](hip-0141.md) — HIP-141: Substitution. Status Final. Hanzo architectural specification.
+- [`hip-0301`](hip-0301.md) — HIP-301: Agent Runtime Protocols & Cross-Platform Parity. Status Final. Hanzo architectural specification.
+- [`hip-0303`](hip-0303.md) — HIP-303: Hanzo adopts LP-0010: Brand Sovereignty and Federation Discovery. Status Living. Hanzo architectural specification.
+- [`hip-0510`](hip-0510.md) — HIP-510: Enso — The Router Family, Learned Per-Request Routing and the Router–Model Flywheel. Status Final. Hanzo architectural specification.
+- [`hip-0511`](hip-0511.md) — HIP-511: Model Families — Zen Generates, Enso Routes, Kai Decides. Status Living. Hanzo architectural specification.
+- [`hip-0516`](hip-0516.md) — HIP-516: Translate — One Endpoint, Two Tiers, Permissive Weights. Status Final. Hanzo architectural specification.
+- [`hip-0517`](hip-0517.md) — HIP-517: Branch Naming — main is the Trunk, Everywhere. Status Living. Hanzo architectural specification.
+- [`hip-0522`](hip-0522.md) — HIP-522: The Context Graph — Edges, Decisions and Derivation as One Noun. Status Final. Hanzo architectural specification.
+- [`hip-0523`](hip-0523.md) — HIP-523: Channels — One Store, Two Views, Many Bridges. Status Final. Hanzo architectural specification.
+- [`hip-0524`](hip-0524.md) — HIP-524: The Personal Agent — What It May Send Without You. Status Final. Hanzo architectural specification.
+- [`hip-0525`](hip-0525.md) — HIP-525: Rendezvous — When Every Participant Is a Machine. Status Draft. Hanzo architectural specification.
+- [`hip-0526`](hip-0526.md) — HIP-526: Semantic Memory — The Substrate Under the Graph. Status Draft. Hanzo architectural specification.
+- [`hip-0901`](hip-0901.md) — HIP-901: Proof of AI (PoAI) — Native Execution Proofs, Canonical Contract & Operator-LLM Governance. Status Draft. Hanzo architectural specification.
+- [`hip-0902`](hip-0902.md) — HIP-902: Proof of Code — Consensus over Git Refs. Status Final. Hanzo architectural specification.
+- [`hip-0903`](hip-0903.md) — HIP-903: The Agentic Company — Autonomous Firms on Hanzo. Status Final. Hanzo architectural specification.
+- [`hip-0904`](hip-0904.md) — HIP-904: Zen6 — Dense, Coder and Ternary Checkpoints. Status Final. Hanzo architectural specification.
+- [`hip-1126`](hip-1126.md) — HIP-1126: Framework — The DocType Engine. Status Final. Hanzo architectural specification.
+- [`hip-1161`](hip-1161.md) — HIP-1161: Wallet — Custody of Key Material. Status Final. Hanzo architectural specification.
+- [`hip-1163`](hip-1163.md) — HIP-1163: x402 — Pay Per Request. Status Final. Hanzo architectural specification.
+- [`hip-1164`](hip-1164.md) — HIP-1164: Provisioning — Stores on Demand. Status Final. Hanzo architectural specification.
+- [`hip-1165`](hip-1165.md) — HIP-1165: S3 — Buckets and Objects. Status Final. Hanzo architectural specification.
+- [`hip-1167`](hip-1167.md) — HIP-1167: Dataset — An Immutable Snapshot. Status Final. Hanzo architectural specification.
+- [`hip-1180`](hip-1180.md) — HIP-1180: Link — A Record of Provider Accounts. Status Final. Hanzo architectural specification.
+- [`hip-1181`](hip-1181.md) — HIP-1181: Plan — The Tier Catalog. Status Final. Hanzo architectural specification.
+- [`hip-1189`](hip-1189.md) — HIP-1189: Web3 — Chain Access. Status Final. Hanzo architectural specification.
+- [`hip-1190`](hip-1190.md) — HIP-1190: Event — The Product Analytics Plane. Status Final. Hanzo architectural specification.
+- [`hip-1327`](hip-1327.md) — HIP-1327: Public Channels — Finding a Channel in Another Org. Status Draft. Hanzo architectural specification.
+- [`hip-1332`](hip-1332.md) — HIP-1332: Kai — The Decision Model and the Decision Plane. Status Draft. Hanzo architectural specification.
+- [`hip-1346`](hip-1346.md) — HIP-1346: Evidence-Grounded Retrieval and Decision Evaluation. Status Draft. Hanzo architectural specification.
+- [`hip-1400`](hip-1400.md) — HIP-1400: Hanzo OS Conformance & Specification Manifest. Status Draft. Hanzo architectural specification.
+- [`hip-1401`](hip-1401.md) — HIP-1401: Evolutionary Candidate & Population Protocol. Status Draft. Hanzo architectural specification.
+- [`hip-1402`](hip-1402.md) — HIP-1402: Hanzo XP — Verified Contribution Protocol. Status Draft. Hanzo architectural specification.
+
+### Standards: Cloud & Native Infrastructure
+- [`hip-0014`](hip-0014.md) — HIP-14: Application Deployment Standard. Status Final. Hanzo architectural specification.
+- [`hip-0033`](hip-0033.md) — HIP-33: Container Registry Standard. Status Final. Hanzo architectural specification.
+- [`hip-0036`](hip-0036.md) — HIP-36: CI/CD Build System Standard. Status Final. Hanzo architectural specification.
+- [`hip-0049`](hip-0049.md) — HIP-49: DNS Service Standard. Status Final. Hanzo architectural specification.
+- [`hip-0050`](hip-0050.md) — HIP-50: Hanzo Edge — Edge AI Runtime Standard. Status Final. Hanzo architectural specification.
+- [`hip-0053`](hip-0053.md) — HIP-53: Visor Monitoring & Supervision Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0060`](hip-0060.md) — HIP-60: Serverless Functions (FaaS) Standard. Status Final. Hanzo architectural specification.
+- [`hip-0065`](hip-0065.md) — HIP-65: Backup & Disaster Recovery Standard. Status Final. Hanzo architectural specification.
+- [`hip-0068`](hip-0068.md) — HIP-68: Ingress Standard. Status Final. Hanzo architectural specification.
+- [`hip-0069`](hip-0069.md) — HIP-69: ZAP Mesh — One Bus for Every Node. Status Draft. Hanzo architectural specification.
+- [`hip-0074`](hip-0074.md) — HIP-74: Software Bill of Materials & Git Stamp Standard. Status Final. Hanzo architectural specification.
+- [`hip-0077`](hip-0077.md) — HIP-77: Mesh Identity, Gossip & Payments (PQ). Status Final. Hanzo architectural specification.
+- [`hip-0078`](hip-0078.md) — HIP-78: Z-Chain — Post-Quantum Identity & Attestation Rollup. Status Draft. Hanzo architectural specification.
+- [`hip-0079`](hip-0079.md) — HIP-79: Q-Chain — Quasar Finality Block Standard. Status Final. Hanzo architectural specification.
+- [`hip-0101`](hip-0101.md) — HIP-101: Hanzo-Lux Bridge Protocol Integration. Status Final. Hanzo architectural specification.
+- [`hip-0102`](hip-0102.md) — HIP-102: Omnichain Bridge Integration. Status Draft. Hanzo architectural specification.
+- [`hip-0103`](hip-0103.md) — HIP-103: Bridge PQ-Only Profile. Status Final. Hanzo architectural specification.
+- [`hip-0104`](hip-0104.md) — HIP-104: Contract Auth via Z-Chain Proof. Status Final. Hanzo architectural specification.
+- [`hip-0105`](hip-0105.md) — HIP-105: In-Process Extension Runtime Standard. Status Final. Hanzo architectural specification.
+- [`hip-0106`](hip-0106.md) — HIP-106: The Hanzo Plugin Contract. Status Final. Hanzo architectural specification.
+- [`hip-0107`](hip-0107.md) — HIP-107: Streaming Replication over VFS. Status Final. Hanzo architectural specification.
+- [`hip-0108`](hip-0108.md) — HIP-108: On-Demand Subsystem Supervisor + Warm Pool. Status Final. Hanzo architectural specification.
+- [`hip-0109`](hip-0109.md) — HIP-109: Hanzo ML Cloud Toolkit. Status Final. Hanzo architectural specification.
+- [`hip-0115`](hip-0115.md) — HIP-115: Hanzo Frontend Delivery. Status Draft. Hanzo architectural specification.
+- [`hip-0117`](hip-0117.md) — HIP-117: Cloud-in-a-Box — One Binary, Three Modes. Status Final. Hanzo architectural specification.
+- [`hip-0119`](hip-0119.md) — HIP-119: Hanzo Service Conventions. Status Final. Hanzo architectural specification.
+- [`hip-0122`](hip-0122.md) — HIP-122: zip — The ZAP-Native Application Server Core. Status Final. Hanzo architectural specification.
+- [`hip-0123`](hip-0123.md) — HIP-123: Visor — Fleet & Fabric Autoscaling Across Any Provider. Status Final. Hanzo architectural specification.
+- [`hip-0125`](hip-0125.md) — HIP-125: Consensus-Backed Plugin-Placement Platform. Status Final. Hanzo architectural specification.
+- [`hip-0129`](hip-0129.md) — HIP-129: Eval — A Score Over Model Output. Status Final. Hanzo architectural specification.
+- [`hip-0132`](hip-0132.md) — HIP-132: One Telemetry Plane — One Endpoint, One Schema, Many Lenses. Status Final. Hanzo architectural specification.
+- [`hip-0136`](hip-0136.md) — HIP-136: One Secret, One Path. Status Final. Hanzo architectural specification.
+- [`hip-0139`](hip-0139.md) — HIP-139: Capability. Status Final. Hanzo architectural specification.
+- [`hip-0142`](hip-0142.md) — HIP-142: One Manifest, Five Kinds. Status Draft. Hanzo architectural specification.
+- [`hip-0144`](hip-0144.md) — HIP-144: Where State Lives. Status Final. Hanzo architectural specification.
+- [`hip-0145`](hip-0145.md) — HIP-145: Go Repository Layout. Status Draft. Hanzo architectural specification.
+- [`hip-0200`](hip-0200.md) — HIP-200: Responsible AI Principles and Commitments. Status Living. Hanzo architectural specification.
+- [`hip-0201`](hip-0201.md) — HIP-201: Model Risk Management. Status Living. Hanzo architectural specification.
+- [`hip-0210`](hip-0210.md) — HIP-210: Safety Evaluation Framework. Status Living. Hanzo architectural specification.
+- [`hip-0220`](hip-0220.md) — HIP-220: Bias Detection & Mitigation. Status Living. Hanzo architectural specification.
+- [`hip-0230`](hip-0230.md) — HIP-230: AI Transparency & Explainability. Status Living. Hanzo architectural specification.
+- [`hip-0240`](hip-0240.md) — HIP-240: AI Incident Response. Status Living. Hanzo architectural specification.
+- [`hip-0250`](hip-0250.md) — HIP-250: Sustainability Standards Alignment Matrix. Status Living. Hanzo architectural specification.
+- [`hip-0251`](hip-0251.md) — HIP-251: AI Compute Carbon Footprint. Status Living. Hanzo architectural specification.
+- [`hip-0260`](hip-0260.md) — HIP-260: Efficient Model Practices. Status Living. Hanzo architectural specification.
+- [`hip-0270`](hip-0270.md) — HIP-270: AI Supply Chain Responsibility. Status Living. Hanzo architectural specification.
+- [`hip-0302`](hip-0302.md) — HIP-302: Hanzo Replicate: Encrypted SQLite Durability for Base Services. Status Final. Hanzo architectural specification.
+- [`hip-0305`](hip-0305.md) — HIP-305: esign: shared-DB tenancy via team-where, not file-per-tenant. Status Final. Hanzo architectural specification.
+- [`hip-0306`](hip-0306.md) — HIP-306: AML Transaction Monitoring, Screening and Case Management. Status Final. Hanzo architectural specification.
+- [`hip-0512`](hip-0512.md) — HIP-512: Experiment — The Evidence Plane. Status Final. Hanzo architectural specification.
+- [`hip-0519`](hip-0519.md) — HIP-519: One Identity Boundary. Status Final. Hanzo architectural specification.
+- [`hip-0520`](hip-0520.md) — HIP-520: Serving Topology — Three Tiers, Horizontally Scalable, Pinned Per Entity. Status Final. Hanzo architectural specification.
+- [`hip-1049`](hip-1049.md) — HIP-1049: Validator — A Token Redeemed for a Node. Status Final. Hanzo architectural specification.
+- [`hip-1060`](hip-1060.md) — HIP-1060: Pubsub — The Tenant Endpoint on the Bus. Status Final. Hanzo architectural specification.
+- [`hip-1061`](hip-1061.md) — HIP-1061: MQ — Queues and Streams. Status Final. Hanzo architectural specification.
+- [`hip-1062`](hip-1062.md) — HIP-1062: Workflow — The Durable Run. Status Final. Hanzo architectural specification.
+- [`hip-1100`](hip-1100.md) — HIP-1100: Ad — Paid Placement Under a Campaign. Status Final. Hanzo architectural specification.
+- [`hip-1101`](hip-1101.md) — HIP-1101: Allowance — The Free Lane's Ceiling. Status Final. Hanzo architectural specification.
+- [`hip-1103`](hip-1103.md) — HIP-1103: Audit — The Tamper-Evident Trail. Status Final. Hanzo architectural specification.
+- [`hip-1104`](hip-1104.md) — HIP-1104: Base — The Hosted Backend. Status Final. Hanzo architectural specification.
+- [`hip-1105`](hip-1105.md) — HIP-1105: Benchmark — The Measurement Arena. Status Final. Hanzo architectural specification.
+- [`hip-1107`](hip-1107.md) — HIP-1107: Bot — A Run on a Surface. Status Final. Hanzo architectural specification.
+- [`hip-1113`](hip-1113.md) — HIP-1113: Cloudflare — The Per-Org Asset Plane. Status Final. Hanzo architectural specification.
+- [`hip-1114`](hip-1114.md) — HIP-1114: Code — Search and Symbols. Status Final. Hanzo architectural specification.
+- [`hip-1117`](hip-1117.md) — HIP-1117: Crawl — A Page as Markdown. Status Final. Hanzo architectural specification.
+- [`hip-1122`](hip-1122.md) — HIP-1122: Deploy — The GitOps Plane. Status Final. Hanzo architectural specification.
+- [`hip-1123`](hip-1123.md) — HIP-1123: Domain — Name Registration. Status Final. Hanzo architectural specification.
+- [`hip-1124`](hip-1124.md) — HIP-1124: Engine — The Serving Runtime Lens. Status Final. Hanzo architectural specification.
+- [`hip-1127`](hip-1127.md) — HIP-1127: Gateway — Live Edge Policy. Status Final. Hanzo architectural specification.
+- [`hip-1132`](hip-1132.md) — HIP-1132: Index — Full-Text Search. Status Final. Hanzo architectural specification.
+- [`hip-1133`](hip-1133.md) — HIP-1133: Ingress — The Embedded Edge. Status Final. Hanzo architectural specification.
+- [`hip-1134`](hip-1134.md) — HIP-1134: KMS — Secret Custody. Status Final. Hanzo architectural specification.
+- [`hip-1140`](hip-1140.md) — HIP-1140: ML — Model Serving. Status Final. Hanzo architectural specification.
+- [`hip-1144`](hip-1144.md) — HIP-1144: Registry — The Artifact Control Plane. Status Final. Hanzo architectural specification.
+- [`hip-1145`](hip-1145.md) — HIP-1145: Research — The Experiment Record. Status Final. Hanzo architectural specification.
+- [`hip-1146`](hip-1146.md) — HIP-1146: Sandbox — A Lease on Isolated Compute. Status Final. Hanzo architectural specification.
+- [`hip-1151`](hip-1151.md) — HIP-1151: Settings — Per-Product Org Configuration. Status Final. Hanzo architectural specification.
+- [`hip-1152`](hip-1152.md) — HIP-1152: Share — A Public URL for a Local Service. Status Final. Hanzo architectural specification.
+- [`hip-1154`](hip-1154.md) — HIP-1154: Sync — Two Endpoints Kept in Step. Status Final. Hanzo architectural specification.
+- [`hip-1172`](hip-1172.md) — HIP-1172: Compute — Machines You Rent or Link. Status Draft. Hanzo architectural specification.
+- [`hip-1173`](hip-1173.md) — HIP-1173: Network — An Org-Scoped Overlay. Status Final. Hanzo architectural specification.
+- [`hip-1198`](hip-1198.md) — HIP-1198: Graph — The Assertion Plane. Status Final. Hanzo architectural specification.
+- [`hip-1211`](hip-1211.md) — HIP-1211: AI — The Model API. Status Draft. Hanzo architectural specification.
+- [`hip-1212`](hip-1212.md) — HIP-1212: Exec — The Code Interpreter. Status Final. Hanzo architectural specification.
+- [`hip-1213`](hip-1213.md) — HIP-1213: Tools — The Tool Plane. Status Final. Hanzo architectural specification.
+- [`hip-1230`](hip-1230.md) — HIP-1230: Platform — The Container Plane. Status Final. Hanzo architectural specification.
+- [`hip-1232`](hip-1232.md) — HIP-1232: Git — Repository Hosting. Status Final. Hanzo architectural specification.
+- [`hip-1240`](hip-1240.md) — HIP-1240: O11y — The Observability Plane. Status Final. Hanzo architectural specification.
+- [`hip-1241`](hip-1241.md) — HIP-1241: Metrics — One Native Store, Three Signals. Status Final. Hanzo architectural specification.
+- [`hip-1250`](hip-1250.md) — HIP-1250: Integrations — The Connection Registry. Status Final. Hanzo architectural specification.
+- [`hip-1251`](hip-1251.md) — HIP-1251: Websearch — The Live Web. Status Final. Hanzo architectural specification.
+- [`hip-1252`](hip-1252.md) — HIP-1252: Meet — The Join Decision. Status Final. Hanzo architectural specification.
+- [`hip-1253`](hip-1253.md) — HIP-1253: Explorer — Chain Data. Status Final. Hanzo architectural specification.
+- [`hip-1310`](hip-1310.md) — HIP-1310: Webhook — Delivery to an Endpoint You Own. Status Final. Hanzo architectural specification.
+- [`hip-1313`](hip-1313.md) — HIP-1313: Usage — The Metered Record. Status Final. Hanzo architectural specification.
+- [`hip-1320`](hip-1320.md) — HIP-1320: Admin — The Operator Console. Status Final. Hanzo architectural specification.
+- [`hip-1321`](hip-1321.md) — HIP-1321: DNS — Zones and Records. Status Final. Hanzo architectural specification.
+- [`hip-1323`](hip-1323.md) — HIP-1323: Kafka — A Wire Onto the One Bus. Status Final. Hanzo architectural specification.
+- [`hip-1324`](hip-1324.md) — HIP-1324: KV — Buckets of Versioned Values. Status Final. Hanzo architectural specification.
+- [`hip-1325`](hip-1325.md) — HIP-1325: Node — A Machine an Org Owns. Status Final. Hanzo architectural specification.
+- [`hip-1326`](hip-1326.md) — HIP-1326: AMQP — Exchanges, Queues and Bindings Onto the One Bus. Status Final. Hanzo architectural specification.
+- [`hip-1328`](hip-1328.md) — HIP-1328: Forge — The Meta Code Host. Status Draft. Hanzo architectural specification.
+- [`hip-1330`](hip-1330.md) — HIP-1330: Dev — The Agent Loop. Status Draft. Hanzo architectural specification.
+- [`hip-1333`](hip-1333.md) — HIP-1333: Train — One Endpoint for Training. Status Draft. Hanzo architectural specification.
+- [`hip-1334`](hip-1334.md) — HIP-1334: Research — The Unified Research Runtime. Status Draft. Hanzo architectural specification.
+- [`hip-1335`](hip-1335.md) — HIP-1335: Listings — One Market for Apps, Skills, Mods, Plugins, Automations and Packs. Status Draft. Hanzo architectural specification.
+- [`hip-1337`](hip-1337.md) — HIP-1337: Space — Sovereign Organization Workspaces, Virtual Drives & File Namespaces. Status Final. Hanzo architectural specification.
+- [`hip-1339`](hip-1339.md) — HIP-1339: Environment — Codebase Pre-Flight Environments, Sandboxed Scripts & Scoped Secrets. Status Final. Hanzo architectural specification.
+- [`hip-1342`](hip-1342.md) — HIP-1342: Disk — A Filesystem on an Object Store. Status Draft. Hanzo architectural specification.
+- [`hip-1343`](hip-1343.md) — HIP-1343: Visor — The Sandbox Runtime. Status Draft. Hanzo architectural specification.
+- [`hip-1344`](hip-1344.md) — HIP-1344: Agent-Optimized Storage and Recovery. Status Draft. Hanzo architectural specification.
+- [`hip-1345`](hip-1345.md) — HIP-1345: Agent-Aware Model Serving and Cache Reuse. Status Draft. Hanzo architectural specification.
+- [`hip-1403`](hip-1403.md) — HIP-1403: Autonomous Scientific Research Protocol. Status Draft. Hanzo architectural specification.
+
+### Standards: Interfaces & Realtime Protocols
+- [`hip-0004`](hip-0004.md) — HIP-4: LLM Gateway - Unified AI Provider Interface. Status Final. Hanzo architectural specification.
+- [`hip-0010`](hip-0010.md) — HIP-10: Model Context Protocol (MCP) Integration Standards. Status Final. Hanzo architectural specification.
+- [`hip-0015`](hip-0015.md) — HIP-15: Computer Control Standard. Status Final. Hanzo architectural specification.
+- [`hip-0018`](hip-0018.md) — HIP-18: Payment Processing Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0038`](hip-0038.md) — HIP-38: Admin Console Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0040`](hip-0040.md) — HIP-40: Multi-Language SDK Standard. Status Final. Hanzo architectural specification.
+- [`hip-0041`](hip-0041.md) — HIP-41: The Hanzo CLI — a Projection of the Served API. Status Final. Hanzo architectural specification.
+- [`hip-0044`](hip-0044.md) — HIP-44: Answer — Budget, Policy, Audit, Search, KB and Graph in Three SDKs. Status Draft. Hanzo architectural specification.
+- [`hip-0045`](hip-0045.md) — HIP-45: Documentation Framework Standard. Status Final. Hanzo architectural specification.
+- [`hip-0061`](hip-0061.md) — HIP-61: Notification & Messaging Service Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0063`](hip-0063.md) — HIP-63: Feature Flags Standard. Status Final. Hanzo architectural specification.
+- [`hip-0126`](hip-0126.md) — HIP-126: Integrations, Connectors & the Extension Runtime — One Registry, One Way. Status Final. Hanzo architectural specification.
+- [`hip-0300`](hip-0300.md) — HIP-300: Unified MCP — one endpoint, and local servers that forward to it. Status Final. Hanzo architectural specification.
+- [`hip-0504`](hip-0504.md) — HIP-504: Unified Cross-Platform Design System. Status Final. Hanzo architectural specification.
+- [`hip-0518`](hip-0518.md) — HIP-518: AML — The Obligation Plane. Status Final. Hanzo architectural specification.
+- [`hip-0528`](hip-0528.md) — HIP-528: Mods — The App SDK. Status Draft. Hanzo architectural specification.
+- [`hip-0529`](hip-0529.md) — HIP-529: Unified Settings — One Control Plane for Hanzo. Status Draft. Hanzo architectural specification.
+- [`hip-1020`](hip-1020.md) — HIP-1020: Chain Registry. Status Final. Hanzo architectural specification.
+- [`hip-1021`](hip-1021.md) — HIP-1021: Chain JSON-RPC Endpoint. Status Final. Hanzo architectural specification.
+- [`hip-1022`](hip-1022.md) — HIP-1022: Native Balance Reads. Status Final. Hanzo architectural specification.
+- [`hip-1030`](hip-1030.md) — HIP-1030: OpenAPI — The Served Contract. Status Final. Hanzo architectural specification.
+- [`hip-1032`](hip-1032.md) — HIP-1032: Errors — The Fault Lens. Status Final. Hanzo architectural specification.
+- [`hip-1040`](hip-1040.md) — HIP-1040: Appearance. Status Final. Hanzo architectural specification.
+- [`hip-1042`](hip-1042.md) — HIP-1042: Avatar. Status Final. Hanzo architectural specification.
+- [`hip-1063`](hip-1063.md) — HIP-1063: Auto — Flows That Run Themselves. Status Final. Hanzo architectural specification.
+- [`hip-1064`](hip-1064.md) — HIP-1064: Flow — The Canvas Plane. Status Final. Hanzo architectural specification.
+- [`hip-1066`](hip-1066.md) — HIP-1066: Transport — One Inbox. Status Final. Hanzo architectural specification.
+- [`hip-1067`](hip-1067.md) — HIP-1067: Destination — An Event Translated to a Sink. Status Final. Hanzo architectural specification.
+- [`hip-1069`](hip-1069.md) — HIP-1069: Tel — Numbers, Calls and Messages. Status Final. Hanzo architectural specification.
+- [`hip-1102`](hip-1102.md) — HIP-1102: Ask — The Grounded Answer. Status Final. Hanzo architectural specification.
+- [`hip-1106`](hip-1106.md) — HIP-1106: Blueprint — The Priced Stack. Status Final. Hanzo architectural specification.
+- [`hip-1110`](hip-1110.md) — HIP-1110: Campaign — One Push Across Channels. Status Final. Hanzo architectural specification.
+- [`hip-1111`](hip-1111.md) — HIP-1111: Captable — Who Owns What. Status Final. Hanzo architectural specification.
+- [`hip-1112`](hip-1112.md) — HIP-1112: Catalog — Cross-Org Discovery. Status Final. Hanzo architectural specification.
+- [`hip-1115`](hip-1115.md) — HIP-1115: Compliance — Verification of Record. Status Final. Hanzo architectural specification.
+- [`hip-1116`](hip-1116.md) — HIP-1116: Content — The Marketing Loop. Status Final. Hanzo architectural specification.
+- [`hip-1120`](hip-1120.md) — HIP-1120: CRM — The Sales Pipeline. Status Final. Hanzo architectural specification.
+- [`hip-1121`](hip-1121.md) — HIP-1121: Dataroom — Documents Shared by Link. Status Final. Hanzo architectural specification.
+- [`hip-1125`](hip-1125.md) — HIP-1125: Esign — Documents Out for Signature. Status Final. Hanzo architectural specification.
+- [`hip-1130`](hip-1130.md) — HIP-1130: Guide — The Launch Journey. Status Final. Hanzo architectural specification.
+- [`hip-1131`](hip-1131.md) — HIP-1131: Help — The Support Desk. Status Final. Hanzo architectural specification.
+- [`hip-1135`](hip-1135.md) — HIP-1135: Legal — Documents Drafted, Signed and Filed. Status Final. Hanzo architectural specification.
+- [`hip-1136`](hip-1136.md) — HIP-1136: Marketing — Lifecycle Email. Status Final. Hanzo architectural specification.
+- [`hip-1137`](hip-1137.md) — HIP-1137: Marketplace — Listings and Installs. Status Final. Hanzo architectural specification.
+- [`hip-1141`](hip-1141.md) — HIP-1141: Pref — One Document Per Person. Status Final. Hanzo architectural specification.
+- [`hip-1142`](hip-1142.md) — HIP-1142: Prompt — A Named, Versioned Value. Status Final. Hanzo architectural specification.
+- [`hip-1143`](hip-1143.md) — HIP-1143: Referral — An Edge From Referrer to Referee. Status Final. Hanzo architectural specification.
+- [`hip-1147`](hip-1147.md) — HIP-1147: Search — Hybrid Retrieval. Status Final. Hanzo architectural specification.
+- [`hip-1150`](hip-1150.md) — HIP-1150: SEO — Search Visibility as Data. Status Final. Hanzo architectural specification.
+- [`hip-1153`](hip-1153.md) — HIP-1153: Social — Publishing to Connected Transports. Status Final. Hanzo architectural specification.
+- [`hip-1155`](hip-1155.md) — HIP-1155: Taxonomy — The Catalogue's Shape. Status Final. Hanzo architectural specification.
+- [`hip-1156`](hip-1156.md) — HIP-1156: Template — A Deploy Cut From a Catalog. Status Final. Hanzo architectural specification.
+- [`hip-1311`](hip-1311.md) — HIP-1311: Experiment — Arms, Assignment, a Verdict. Status Final. Hanzo architectural specification.
+- [`hip-1322`](hip-1322.md) — HIP-1322: Skills — The Discovery Catalogue. Status Final. Hanzo architectural specification.
+
+### Standards: Security, IAM & Cryptography
+- [`hip-0005`](hip-0005.md) — HIP-5: Post-Quantum Security for AI Infrastructure. Status Final. Hanzo architectural specification.
+- [`hip-0026`](hip-0026.md) — HIP-26: Identity & Access Management Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0027`](hip-0027.md) — HIP-27: Secrets Management Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0054`](hip-0054.md) — HIP-54: Zero Trust Architecture Standard. Status Draft. Hanzo architectural specification.
+- [`hip-0084`](hip-0084.md) — HIP-84: Pulsar-M — Threshold ML-DSA DKG & Signing. Status Final. Hanzo architectural specification.
+- [`hip-0085`](hip-0085.md) — HIP-85: Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID). Status Final. Hanzo architectural specification.
+- [`hip-0086`](hip-0086.md) — HIP-86: TxAuthEnvelope (typed PQ transaction signing). Status Final. Hanzo architectural specification.
+- [`hip-0087`](hip-0087.md) — HIP-87: PQ Permit (replaces EIP-2612). Status Final. Hanzo architectural specification.
+- [`hip-0088`](hip-0088.md) — HIP-88: Session KEM (ML-KEM-768/1024 for P2P). Status Final. Hanzo architectural specification.
+- [`hip-0089`](hip-0089.md) — HIP-89: DRBG / Randomness Beacon (SP 800-90A/B). Status Final. Hanzo architectural specification.
+- [`hip-0098`](hip-0098.md) — HIP-98: Governance / Upgrade Keys (ML-DSA-87 / SLH-DSA cold roots). Status Final. Hanzo architectural specification.
+- [`hip-0111`](hip-0111.md) — HIP-111: Hanzo IAM Authentication Standard. Status Final. Hanzo architectural specification.
+- [`hip-0118`](hip-0118.md) — HIP-118: SuperAdmin & Tenant Isolation Model. Status Final. Hanzo architectural specification.
+- [`hip-0143`](hip-0143.md) — HIP-143: Egress — The Outbound Trust Boundary. Status Final. Hanzo architectural specification.
+- [`hip-0521`](hip-0521.md) — HIP-521: Org Hierarchy. Status Final. Hanzo architectural specification.
+- [`hip-0527`](hip-0527.md) — HIP-527: Tenancy. Status Draft. Hanzo architectural specification.
+- [`hip-1004`](hip-1004.md) — HIP-1004: Licensing — Signed Tokens for Paid Binaries. Status Final. Hanzo architectural specification.
+- [`hip-1041`](hip-1041.md) — HIP-1041: Authz. Status Final. Hanzo architectural specification.
+- [`hip-1043`](hip-1043.md) — HIP-1043: CSRF. Status Final. Hanzo architectural specification.
+- [`hip-1044`](hip-1044.md) — HIP-1044: Org Settings. Status Final. Hanzo architectural specification.
+- [`hip-1045`](hip-1045.md) — HIP-1045: Orgs. Status Final. Hanzo architectural specification.
+- [`hip-1047`](hip-1047.md) — HIP-1047: Security Scanning. Status Final. Hanzo architectural specification.
+- [`hip-1065`](hip-1065.md) — HIP-1065: Connectors — A User's Own Credentials. Status Final. Hanzo architectural specification.
+- [`hip-1340`](hip-1340.md) — HIP-1340: Principal — Cryptographic Identity Statements & Authorization Clearance Plane. Status Final. Hanzo architectural specification.
+- [`hip-1341`](hip-1341.md) — HIP-1341: Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity. Status Draft. Hanzo architectural specification.
+- [`hip-1348`](hip-1348.md) — HIP-1348: Reliable, Economical and Verifiable AI Infrastructure. Status Draft. Hanzo architectural specification.
+
+### Standards: Platform & Applications
+- [`hip-0124`](hip-0124.md) — HIP-124: Bring-Your-Own Provider & AI — Unified Dashboard and Usage. Status Final. Hanzo architectural specification.
+- [`hip-0400`](hip-0400.md) — HIP-400: Service CRD. Status Final. Hanzo architectural specification.
+- [`hip-0401`](hip-0401.md) — HIP-401: Datastore CRD. Status Final. Hanzo architectural specification.
+- [`hip-0402`](hip-0402.md) — HIP-402: SQL CRD. Status Final. Hanzo architectural specification.
+- [`hip-0403`](hip-0403.md) — HIP-403: KV CRD. Status Final. Hanzo architectural specification.
+- [`hip-0404`](hip-0404.md) — HIP-404: DocDB CRD. Status Final. Hanzo architectural specification.
+- [`hip-0405`](hip-0405.md) — HIP-405: S3 CRD. Status Final. Hanzo architectural specification.
+- [`hip-0406`](hip-0406.md) — HIP-406: DNS CRD. Status Final. Hanzo architectural specification.
+- [`hip-0407`](hip-0407.md) — HIP-407: Base CRD. Status Final. Hanzo architectural specification.
+- [`hip-0408`](hip-0408.md) — HIP-408: IAM CRD. Status Final. Hanzo architectural specification.
+- [`hip-0409`](hip-0409.md) — HIP-409: KMS CRD. Status Final. Hanzo architectural specification.
+- [`hip-0410`](hip-0410.md) — HIP-410: LLM CRD. Status Final. Hanzo architectural specification.
+- [`hip-0411`](hip-0411.md) — HIP-411: Ingress CRD. Status Final. Hanzo architectural specification.
+- [`hip-0412`](hip-0412.md) — HIP-412: Gateway CRD. Status Final. Hanzo architectural specification.
+- [`hip-0413`](hip-0413.md) — HIP-413: MPC CRD. Status Final. Hanzo architectural specification.
+- [`hip-0414`](hip-0414.md) — HIP-414: Network CRD. Status Final. Hanzo architectural specification.
+- [`hip-0418`](hip-0418.md) — HIP-418: Indexer CRD. Status Final. Hanzo architectural specification.
+- [`hip-0419`](hip-0419.md) — HIP-419: Explorer CRD. Status Final. Hanzo architectural specification.
+- [`hip-0449`](hip-0449.md) — HIP-449: hanzo-login. Status Final. Hanzo architectural specification.
+- [`hip-0506`](hip-0506.md) — HIP-506: Hanzo Studio — Agentic Multi-Modal Creative Runtime. Status Final. Hanzo architectural specification.
+- [`hip-1000`](hip-1000.md) — HIP-1000: Author — A Royalty Bound to a Repository. Status Final. Hanzo architectural specification.
+- [`hip-1001`](hip-1001.md) — HIP-1001: Ledger — The Double-Entry Ledger. Status Final. Hanzo architectural specification.
+- [`hip-1046`](hip-1046.md) — HIP-1046: Risk. Status Final. Hanzo architectural specification.
+- [`hip-1048`](hip-1048.md) — HIP-1048: Team. Status Final. Hanzo architectural specification.
+- [`hip-1160`](hip-1160.md) — HIP-1160: Task — The Work Item Board. Status Final. Hanzo architectural specification.
+- [`hip-1162`](hip-1162.md) — HIP-1162: World — The News Feed. Status Final. Hanzo architectural specification.
+- [`hip-1200`](hip-1200.md) — HIP-1200: Account — The Caller's Own Surface. Status Final. Hanzo architectural specification.
+- [`hip-1201`](hip-1201.md) — HIP-1201: Admission — Launch Control. Status Final. Hanzo architectural specification.
+- [`hip-1202`](hip-1202.md) — HIP-1202: Entitlement — What an Org May Run. Status Final. Hanzo architectural specification.
+- [`hip-1203`](hip-1203.md) — HIP-1203: Affiliate — Commission on Referred Spend. Status Final. Hanzo architectural specification.
+- [`hip-1210`](hip-1210.md) — HIP-1210: Agents — Define, Run, Keep the Run. Status Final. Hanzo architectural specification.
+- [`hip-1214`](hip-1214.md) — HIP-1214: LSP — Live Code Intelligence. Status Final. Hanzo architectural specification.
+- [`hip-1220`](hip-1220.md) — HIP-1220: Commerce — The Merchant Half. Status Final. Hanzo architectural specification.
+- [`hip-1221`](hip-1221.md) — HIP-1221: Treasury — The Reserve Fund. Status Final. Hanzo architectural specification.
+- [`hip-1222`](hip-1222.md) — HIP-1222: Pricing — The Price List and Who May See It. Status Final. Hanzo architectural specification.
+- [`hip-1231`](hip-1231.md) — HIP-1231: Projects — The Site Store. Status Final. Hanzo architectural specification.
+- [`hip-1242`](hip-1242.md) — HIP-1242: Leaderboard — Who Uses AI Most. Status Final. Hanzo architectural specification.
+- [`hip-1260`](hip-1260.md) — HIP-1260: Knowledge — Wiki and Agent Memory. Status Final. Hanzo architectural specification.
+- [`hip-1261`](hip-1261.md) — HIP-1261: Label — Ground Truth. Status Final. Hanzo architectural specification.
+- [`hip-1262`](hip-1262.md) — HIP-1262: Reference — Lookup Sets. Status Final. Hanzo architectural specification.
+- [`hip-1312`](hip-1312.md) — HIP-1312: Company — The Formation Machine. Status Final. Hanzo architectural specification.
+- [`hip-1331`](hip-1331.md) — HIP-1331: Patrol — Standing Watch Over an Estate. Status Final. Hanzo architectural specification.
+- [`hip-1336`](hip-1336.md) — HIP-1336: Patent — Inventorship Conception Provenance & Tamper-Evident Conception Ledger. Status Final. Hanzo architectural specification.
+- [`hip-1338`](hip-1338.md) — HIP-1338: Tax — Informational Returns, Tax Profiles & Form 1099 Compliance. Status Final. Hanzo architectural specification.
+- [`hip-1347`](hip-1347.md) — HIP-1347: Event-Driven Agent Reliability. Status Draft. Hanzo architectural specification.
+- [`hip-1349`](hip-1349.md) — HIP-1349: Sensei — L1–L9 Certification Standard, sensei.group Gate & Agent-to-Human Hiring Protocol. Status Draft. Hanzo architectural specification.
