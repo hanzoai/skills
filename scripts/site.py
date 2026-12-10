@@ -1005,13 +1005,22 @@ def skills_index(root, source=SOURCE):
             name = front(raw.decode("utf-8")).get("name")
         except ValueError:
             continue
-        sources.setdefault(name, set()).add(raw)
+        # A checkout may hand us CRLF: git's `core.autocrlf` rewrites the sources on a
+        # Windows checkout, while the served copy below is written with newline="\n".
+        # Digest the LF form so a skill has one digest whichever line ending the
+        # checkout used, and so the index stops churning on every Windows run.
+        sources.setdefault(name, set()).add(raw.replace(b"\r\n", b"\n"))
     skills = []
     for name in sorted(n for n in sources if isinstance(n, str)):
         served = os.path.join(root, name + ".md")
         if not SKILL_NAME.match(name) or len(name) > 64 or not os.path.isfile(served):
             continue
         raw = open(served, "rb").read()
+        # The served copy may be CRLF on a Windows checkout, while the sources above
+        # are compared in LF form. Fold the line endings before both the membership
+        # test and the digest: a skill then has one digest whichever line ending the
+        # checkout used, and the index matches the committed file byte for byte.
+        raw = raw.replace(b"\r\n", b"\n")
         if raw not in sources[name]:
             continue
         text = raw.decode("utf-8")
