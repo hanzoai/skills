@@ -1,4 +1,4 @@
-# Hanzo Platform & Cloud (170 skills)
+# Hanzo Platform & Cloud (173 skills)
 
 > Core Hanzo stack, native Go/Rust/C++ services, Base, Cloud, CLI, MCP, and migration guides.
 > Tier 0 catalog: [llms.txt](https://hanzoskills.com/llms.txt) · [catalog.json](https://hanzoskills.com/catalog.json) · [JSON](https://hanzoskills.com/categories/hanzo.json)
@@ -103,6 +103,7 @@ Fetch a single skill on demand: `curl -fsSL https://hanzoskills.com/skills/<id>/
 - [hanzo-mugen](https://hanzoskills.com/skills/hanzo-mugen/SKILL.md) — Mugen is a PyTorch framework for deep learning research on audio generation.
 - [hanzo-nchain](https://hanzoskills.com/skills/hanzo-nchain/SKILL.md) — Nchain is a Kubernetes operator for deploying and scaling blockchain nodes.
 - [hanzo-network](https://hanzoskills.com/skills/hanzo-network/SKILL.md) — Hanzo Network enables distributed AI agent execution across heterogeneous devices (M1 MacBooks, NVIDIA GPUs, Linux servers, Raspberry Pis, etc.) with automatic peer discovery, device capability detection, and intelligent
+- [hanzo-network-earn](https://hanzoskills.com/skills/hanzo-network-earn/SKILL.md) — Link an MCP host as device + agent onto hanzo.network over zero-trust ZAP/Mesh, opt in (default-off, HIP-1475) to share idle compute across pools, and earn rewards.
 - [hanzo-node](https://hanzoskills.com/skills/hanzo-node/SKILL.md) — Install and manage Hanzo AI compute nodes. Cross-platform installer for the Rust-based hanzo-node binary with version management.
 - [hanzo-numscript](https://hanzoskills.com/skills/hanzo-numscript/SKILL.md) — Numscript is a domain-specific language for modeling complex financial transactions.
 - [hanzo-o11y](https://hanzoskills.com/skills/hanzo-o11y/SKILL.md) — Hanzo O11y is the full-stack observability platform for logs, metrics, and traces.
@@ -123,7 +124,9 @@ Fetch a single skill on demand: `curl -fsSL https://hanzoskills.com/skills/<id>/
 - [hanzo-registry](https://hanzoskills.com/skills/hanzo-registry/SKILL.md) — Hanzo Registry is a private Docker container registry running Docker Distribution (registry:2) on hanzo-k8s, authenticated via Hanzo IAM token-based auth.
 - [hanzo-relay](https://hanzoskills.com/skills/hanzo-relay/SKILL.md) — Hanzo Relay (crate name: hanzo-relay, internally hanzo-tunnel) is a Rust library that connects any local Hanzo app (dev, node, desktop, bot, extension) to the cloud relay at api.hanzo.ai for remote management and multipl
 - [hanzo-repl](https://hanzoskills.com/skills/hanzo-repl/SKILL.md) — Interactive AI REPL for Hanzo — Claude Code-like terminal experience with IPython, TUI, voice, and MCP tool integration.
+- [hanzo-runtime](https://hanzoskills.com/skills/hanzo-runtime/SKILL.md) — HIP-1476 unified Rust agent runtime (hanzo-mcp / libhanzo_mcp): shell-first exec, native Rust CDP/ZAP browser, native OS computer I/O, runtime permissions and SecretScrubber, with MCP interop edge.
 - [hanzo-s3](https://hanzoskills.com/skills/hanzo-s3/SKILL.md) — Manage object storage with Hanzo S3. List, stat, delete, and presign objects in S3-compatible buckets via the hanzo-s3 Python SDK.
+- [hanzo-science-bench](https://hanzoskills.com/skills/hanzo-science-bench/SKILL.md) — Run the zero-Python 1->19 MCP tool ablation sweep via native hanzo-mcp bench or hanzod/HTTP/ZAP APIs and submit signed Pareto receipts to /v1/research.
 - [hanzo-sdk](https://hanzoskills.com/skills/hanzo-sdk/SKILL.md) — Hanzo SDK is a unified multi-language SDK and CLI (@hanzo/cli) that wraps Python, TypeScript, Rust, and Go implementations into a single hanzo command.
 - [hanzo-search](https://hanzoskills.com/skills/hanzo-search/SKILL.md) — Hanzo Search is a high-performance search engine built as a Rust workspace with 22 crates.
 - [hanzo-search-go](https://hanzoskills.com/skills/hanzo-search-go/SKILL.md) — Go client library for Hanzo Search (Meilisearch compatible).
