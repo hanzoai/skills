@@ -20,7 +20,7 @@ import (
 	"net/http"
 	"time"
 
-	metric "github.com/luxfi/metric"
+	metric "lux.network/metric"
 	"github.com/shirou/gopsutil/v3/cpu"
 	"github.com/shirou/gopsutil/v3/mem"
 )

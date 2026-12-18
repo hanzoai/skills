@@ -25,7 +25,7 @@ import (
 	"runtime"
 	"time"
 
-	metric "github.com/luxfi/metric"
+	metric "lux.network/metric"
 )
 
 // ============================================================================
