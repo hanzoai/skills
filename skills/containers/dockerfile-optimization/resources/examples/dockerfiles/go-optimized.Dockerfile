@@ -2,7 +2,7 @@
 # Demonstrates: Scratch base, static binary, minimal image size
 
 # Build stage
-FROM golang:1.21-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
 

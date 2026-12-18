@@ -1,6 +1,6 @@
 module github.com/example/raft-client
 
-go 1.21
+go 1.27.1
 
 require (
 	go.etcd.io/etcd/client/v3 v3.5.10
